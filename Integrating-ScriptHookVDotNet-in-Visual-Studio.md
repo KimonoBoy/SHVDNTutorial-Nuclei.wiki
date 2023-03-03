@@ -14,4 +14,9 @@ We’re almost there, but in order for our IDE to understand our ScriptHookVDotN
 ![image](https://user-images.githubusercontent.com/126190439/222803471-27d1cf9c-d449-4853-97df-9ccb71beb4ba.png)  
 **Note**: _If you accidentally closed your **Solution Explorer** you can open it again by going to **View > Solution Exploderer**_  
 ![image](https://user-images.githubusercontent.com/126190439/222803740-186495e1-d9b3-40e4-8b25-be73f6337321.png)  
+6. **Right-Click** **References** in the **Solution Explorer** under your Project (Nuclei)  
+![image](https://user-images.githubusercontent.com/126190439/222812398-4be7762f-4a50-45e8-92e9-d2f3a6a16b38.png)  
+7. Click **Add Reference...**
+8. Under **Assemblies** click the **Search Bar** and search for **System.Windows.Forms** and check it and hit **OK**  
+![image](https://user-images.githubusercontent.com/126190439/222812264-42fdbc16-b406-4326-ac89-a89e534c85db.png)  
 Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet** now the tedious part is over and you're ready to develop your first mod.  
