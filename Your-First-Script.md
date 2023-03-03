@@ -33,7 +33,20 @@ namespace Nuclei
 ## Building The Script
 Every time we make changes to our code and we want to update the game with the new Script, we'll have to build it.
 
-To build the Script is easy.
-1. Click Build -> Build Solution
+To build the Script is easy.  
+1. Click Build -> Build Solution (or hit CTRL + SHIFT + B)  
+![image](https://user-images.githubusercontent.com/126190439/222813312-6f3de668-2f19-4083-b80e-9e3a0210b14c.png)  
+
+### Locating the build **.dll** File
+1. Right-Click your **Project (Nuclei)** -> **Open Folder in File Explorer**  
+2. Go to the **bin** -> **debug** and your path should look something like the following:  
+**C:\Users\username\Desktop\GTA V Mod Tutorials\Tutorial\Nuclei\Nuclei\bin\Debug**
 
 ## Testing The Script
+1. If GTA V is running, close it.
+2. Copy the files inside the **bin/debug** folder.
+3. Navigate to your GTA V folder.
+4. Go to the **scripts** folder inside the GTA V folder, if **scripts** does not already exist, create a new folder named **scripts**
+5. Inside the **scripts** folder place all the files you've copied.
+6. Start GTA V Story Mode.
+7. Press T and you should see the following
