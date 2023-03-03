@@ -4,4 +4,4 @@ Nuclei is a modification or "mod" for the video game Grand Theft Auto V. It is c
 
 The aim of Nuclei and its accompanying wiki is to educate and assist individuals who are interested in creating mods for Grand Theft Auto V, but lack the knowledge or experience to get started or perform more complex scripting. The wiki provides a navigation menu on the right side of the page to help users access relevant information and resources.  
 
-[Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
+[Next - Installing ScriptHookV](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
