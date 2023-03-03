@@ -23,4 +23,4 @@ Normally I prefer **Rider** (by JetBrains), however for developing mods for Gran
 9. Once created you should be taken to **Class1**
 
 ## Conclusion
-In this section we've setup **Visual Studio** - this is where all our code is produced. As we begin to develop our **Scrip** we'll go through the features used in **Visual Studio** throughout this course.
+In this section we've set up **Visual Studio** - this is where all our code is produced. As we begin to develop our **Scrip** we'll go through the features used in **Visual Studio** throughout this course.
