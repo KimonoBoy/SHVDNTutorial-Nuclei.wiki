@@ -1,0 +1,22 @@
+# Development Environment
+Your game is ready to accept scripts, but we also need some software to develop these scripts. There are a lot of powerful tools out there called IDE’s (Integrated Development Environment). For our specific purpose of developing GTA V Scripts using **ScriptHookVDotNet** I recommend:  
+
+• Free: [Microsoft Visual Studio](https://visualstudio.microsoft.com/free-developer-offers/)  
+
+**Note**: _Microsoft often change their URL route for downloading Visual Studio so if the link is broken search for “Visual Studio Community Edition” on Google and find the link from Microsoft._  
+
+Normally I prefer **Rider** (by JetBrains), however for developing mods for Grand Theft Auto V, Visual Studio seems like the overall better pick that helps speed up the process of building scripts directly into our GTA V ‘scrips’ folder. The team behind **ScriptHookVDotNet** also recommends **Visual Studio**, and Visual Studio Community is 100% Free for private developers or open-source code.
+
+## Setting up Visual Studio
+1. Run the Visual Studio Installer you've just downloaded.
+2. In the **Available** tab find **Visual Studio Community** and select **Install**.
+![image](https://user-images.githubusercontent.com/126190439/222792495-3b21f627-4d44-48ed-8f03-d9abbe2a8c9e.png)
+3. A new window appears, under the **Workloads** section find **.NET Desktop Development** and select it. You can unselect any of the other **Workloads** if some are selected. Then **Install**
+![image](https://user-images.githubusercontent.com/126190439/222792714-96600286-415e-4887-87c9-de8c1be3bb5f.png)
+4. **IMPORTANT!**: While installing **Visual Studio**, go grab some **coffee** or some snacks.
+5. Once installed, open **Visual Studio** and select **Create a new project**
+6. A huge list of different templates to base your project on is now available. To narrow it down select **C#** from the **Languages** dropdown, **Windows** from the **Platforms** dropdown and **Library** from the **Project Types** dropdown(see image in next step, you can also search for the library)
+7. Select the template **Class Library (.NET Framework)** and hit **Next**
+![image](https://user-images.githubusercontent.com/126190439/222793366-9543e94c-3ade-493c-9bf0-b6775803dc06.png)
+8. Give the Project a **name**, select a **location**(select a location that is easy for you to find), select the **.NET Framework** that was installed previously in the **Requirements** section (in my case **.NET Framework 4.8**) and hit **Create**
+![image](https://user-images.githubusercontent.com/126190439/222793658-5f00eaf7-ef52-4721-9f30-898ae6ab853b.png)
