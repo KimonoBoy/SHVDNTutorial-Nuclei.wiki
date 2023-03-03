@@ -1,1 +1,5 @@
-Welcome to the SHVDN-Tutorial wiki!
+# Nuclei
+
+Nuclei is a modification or "mod" for the video game Grand Theft Auto V. It is created using a combination of three different tools, ScriptHookV, ScriptHookVDotNet, and LemonUI. This mod menu provides users with a user-friendly interface for accessing various custom scripts and modifications within the game.
+
+The aim of Nuclei and its accompanying wiki is to educate and assist individuals who are interested in creating mods for Grand Theft Auto V, but lack the knowledge or experience to get started or perform more complex scripting. The wiki provides a navigation menu on the right side of the page to help users access relevant information and resources.
