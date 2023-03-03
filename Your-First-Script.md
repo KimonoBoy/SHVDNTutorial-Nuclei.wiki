@@ -49,4 +49,5 @@ To build the Script is easy.
 4. Go to the **scripts** folder inside the GTA V folder, if **scripts** does not already exist, create a new folder named **scripts**
 5. Inside the **scripts** folder place all the files you've copied.
 6. Start GTA V Story Mode.
-7. Press T and you should see the following
+7. Press T and you should see the following  
+![image](https://user-images.githubusercontent.com/126190439/222815261-2124450e-89f6-41ca-b15c-e8266cf3e963.png)  
