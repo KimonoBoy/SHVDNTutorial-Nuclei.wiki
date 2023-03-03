@@ -1,7 +1,7 @@
 # First Script
 We'll create a very basic script that simply displays the message: "Hello GTA V" as a notification in the game.
 
-## Class1
+## The Code
 Open your **Class1.cs** file. (We don't care about the Class name for now)
 
 Type in the following code in the **Class1.cs**
