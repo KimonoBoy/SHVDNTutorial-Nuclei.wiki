@@ -19,7 +19,7 @@ Normally I prefer **Rider** (by JetBrains), however for developing mods for Gran
 7. Select the template **Class Library (.NET Framework)** and hit **Next**
 ![image](https://user-images.githubusercontent.com/126190439/222793366-9543e94c-3ade-493c-9bf0-b6775803dc06.png)
 8. Give the Project a **name**, select a **location**(select a location that is easy for you to find), select the **.NET Framework** that was installed previously in the **Requirements** section (in my case **.NET Framework 4.8**) and hit **Create**
-![Create Project](https://user-images.githubusercontent.com/126190439/222796457-dbea12c9-834b-4874-b999-43ad1fcae311.png)
+![Create Project](https://user-images.githubusercontent.com/126190439/222807412-63d54586-b5aa-43d1-8d12-fce3d1c8ff84.png)
 9. Once created you should be taken to **Class1**
 
 ## Conclusion
