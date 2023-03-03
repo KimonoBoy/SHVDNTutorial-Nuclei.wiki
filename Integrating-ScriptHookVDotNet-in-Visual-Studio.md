@@ -14,4 +14,4 @@ We’re almost there, but in order for our IDE to understand our ScriptHookVDotN
 ![image](https://user-images.githubusercontent.com/126190439/222803471-27d1cf9c-d449-4853-97df-9ccb71beb4ba.png)
 **Note**: _If you accidentally closed your **Solution Explorer** you can open it again by going to **View > Solution Exploderer**_
 ![image](https://user-images.githubusercontent.com/126190439/222803740-186495e1-d9b3-40e4-8b25-be73f6337321.png)
-Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet** now tedious part is over and you're ready to develop your first mod.
+Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet** now the tedious part is over and you're ready to develop your first mod.
