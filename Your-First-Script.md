@@ -39,6 +39,7 @@ To build the Script is easy.
 
 ### Locating the build **.dll** File
 1. Right-Click your **Project (Nuclei)** -> **Open Folder in File Explorer**  
+![image](https://user-images.githubusercontent.com/126190439/222816054-cbe63993-e483-49ad-afb5-a962a6665d34.png)  
 2. Go to the **bin** -> **debug** and your path should look something like the following:  
 **C:\Users\username\Desktop\GTA V Mod Tutorials\Tutorial\Nuclei\Nuclei\bin\Debug**
 
