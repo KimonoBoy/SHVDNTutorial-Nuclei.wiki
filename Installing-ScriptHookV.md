@@ -25,4 +25,6 @@ For others, look up your default install location on Google.
 ## Test
 To ensure that the installation was successful, start **GTA V** and enter **Story Mode**.
 
-Once the game has loaded, hit the **F4** key to bring up the **NativeTrainer**. If the Menu appears the installation was successful.
+Once the game has loaded, hit the **F4** key to bring up the **NativeTrainer**. If the Menu appears the installation was successful.  
+
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet
