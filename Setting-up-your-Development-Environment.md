@@ -21,3 +21,6 @@ Normally I prefer **Rider** (by JetBrains), however for developing mods for Gran
 8. Give the Project a **name**, select a **location**(select a location that is easy for you to find), select the **.NET Framework** that was installed previously in the **Requirements** section (in my case **.NET Framework 4.8**) and hit **Create**
 ![Create Project](https://user-images.githubusercontent.com/126190439/222796457-dbea12c9-834b-4874-b999-43ad1fcae311.png)
 9. Once created you should be taken to **Class1**
+
+## Conclusion
+In this section we've setup **Visual Studio** - this is where all our code is produced. As we begin to develop our **Scrip** we'll go through the features used in **Visual Studio** throughout this course.
