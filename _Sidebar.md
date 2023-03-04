@@ -15,3 +15,4 @@
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
 
 ## Making our life easier
+[Speed up your development process](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process)
