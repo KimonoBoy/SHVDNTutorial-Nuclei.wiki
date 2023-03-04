@@ -22,4 +22,5 @@
 ### Creating a Fix Player Script
 [Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
 
-### Ticks Explained
+## The real Jouney
+[Introduction to developing our mod]
