@@ -22,4 +22,9 @@ Another neat thing we can do to help speed up our implementation stage, is to bu
 3. Navigate to your **scripts** folder inside your **Grand Theft Auto V** folder and select the **scripts** folder.
 4. Hit **CTRL + S** to save the file and close the **ProjectName (Nuclei)** tab.
 
+### Test
+1. Make the following changes to your **First Script**
+```C#
+
+```
 Now try make changes to your code, display the message: **Hello World** instead of **Hello GTA V**, hit **CTRL + SHIFT + B**, tab into **GTA V**, hit **Insert** and press **T** - the message should now have changed.
