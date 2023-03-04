@@ -202,11 +202,36 @@ Loops are used to repeat a block of code multiple times. C# supports three types
 
 ### For Loop
 The for loop is used to execute a block of code a specified number of times.
+
+Open your **Class1** from your **First Script** and type the following
 ```C#
-for (int i = 0; i < 10; i++)
+using System.Windows.Forms;
+using GTA;
+using GTA.UI;
+
+namespace Nuclei
 {
-    Notification.Show(i.ToString());
+    public class Class1 : Script
+    {
+        public Class1()
+        {
+            KeyDown += OnKeyDown;
+        }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.T)
+            {
+                for (var i = 0; i < 10; i++)
+                {
+                    Notification.Show(i.ToString());
+                }
+            }
+        }
+    }
 }
 ```  
-As you can see in the image below, it ran the code 10 times, starting at index 0, counting up 1 for each time.
+Restart GTA 5 and press **T**  
+As you can see in the image below, it ran the code 10 times, starting at index 0, counting up 1 for each time.  
+
 ![image](https://user-images.githubusercontent.com/126190439/222923193-e47ce219-334a-454c-b34b-e1f01ae40678.png)
