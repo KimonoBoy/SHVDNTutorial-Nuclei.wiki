@@ -232,6 +232,14 @@ namespace Nuclei
 }
 ```  
 Restart GTA 5 and press **T**  
+
+Consider the below part
+```C#
+for (var i = 0; i < 10; i++)
+{
+    Notification.Show(i.ToString());
+}
+```
 As you can see in the image below, it ran the code 10 times, starting at index 0, counting up 1 for each time.  
 
 ![image](https://user-images.githubusercontent.com/126190439/222923193-e47ce219-334a-454c-b34b-e1f01ae40678.png)
