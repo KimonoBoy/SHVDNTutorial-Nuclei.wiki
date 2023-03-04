@@ -170,3 +170,25 @@ else
     Notification.Show("Health is less than 80");
 }
 ```
+### Switch Statement
+Just like the if-else statement, the Switch statement is a conditional statement. Both have their advantages and disadvantages, but you will see both being used in almost any piece of software.
+
+```C#
+int day = 3;
+
+switch (day)
+{
+    case 1:
+        Notification.Show("Monday");
+        break;
+    case 2:
+        Notification.Show("Tuesday");
+        break;
+    case 3:
+        Notification.Show("Wednesday"); // This is the one that will be executed.
+        break;
+    default:
+        Notification.Show("Invalid day");
+        break;
+}
+```
