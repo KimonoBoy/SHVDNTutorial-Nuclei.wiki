@@ -54,7 +54,11 @@ In C#, comments are used to provide explanations and notes within the source cod
 ```
 
 Comments should be easy to read and simple. Explaining your entire code is bad, explain only code that are not self-explanatory or code that can be tough
-to digest.
+to digest. As you become more familiar with coding, you'll learn that you can make the method names (Methods are covered later) self-explanatory. For instance, consider the **First Script** example from previous
+```C#
+Notification.Show("Hello GTA V");
+```
+This code is self-explanatory, this will Show a notification in-game saying **Hello GTA V**. But don't spend too much time thinking about this, if you're learning to code, don't worry about writing too many comments, you're learning, so code however you please.
 
 ## Operators and Expressions 
 Operators are used to perform operations on variables, such as addition, subtraction, multiplication, and division. C# supports a wide range of operators, including arithmetic, comparison, logical, and more. Here are some examples of common operators in C#:
