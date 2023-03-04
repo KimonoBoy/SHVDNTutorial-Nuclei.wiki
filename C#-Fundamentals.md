@@ -198,7 +198,7 @@ switch (day)
 By using conditional statements, you can control the flow of your program and make it respond to different conditions and inputs in the way that you want.
 
 ## Loops
-Loops are used to repeat a block of code multiple times. C# supports three types of loops: for and for each loops, while loops and do-while loops.  
+Loops are used to repeat a block of code multiple times. C# supports three types of loops: for and for-each loops (Covered later), while loops and do-while loops.  
 
 (I won't cover Do-While loops, never used them, probably never will, but if you want to learn about them - see [Iteration Statements - Microsoft](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements) to get more information about loops)
 
