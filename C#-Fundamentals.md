@@ -170,6 +170,9 @@ else
     Notification.Show("Health is less than 80");
 }
 ```
+
+**Note**: You can have as many else if statements inside an if-code-block, and the **else** is the code that is being run when none of the conditions are met.
+
 ### Switch Statement
 Just like the if-else statement, the Switch statement is a conditional statement. Both have their advantages and disadvantages, but you will see both being used in almost any piece of software.
 
