@@ -19,7 +19,6 @@
 
 [C# Fundamentals](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals)  
 * [Comments](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#comments)
- * Ok
 * [Variables & Data Types](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#variables-and-data-types)
 * [Operators & Expressions](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#operators-and-expressions)
 * [Conditional Statements](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#conditional-statements)
