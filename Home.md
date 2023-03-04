@@ -6,7 +6,7 @@ The aim of Nuclei and its accompanying wiki is to educate and assist individuals
 
 ## Requirements
 * Basic Programming Knowledge
-* * Data Types
+  * Data Types
 * * Classes/Objects
 * * Loops
 * * Arrays and Collections  
