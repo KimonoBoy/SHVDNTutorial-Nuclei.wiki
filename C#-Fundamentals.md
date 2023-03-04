@@ -10,30 +10,124 @@ int age = 28;
 ```
 **double**: Used to store floating-point numbers.  
 ```C#
- double height = 5.9;
+double height = 5.9;
 ```  
 **string**: Used to store sequences of characters.   
 ```C#
- string name = "John Doe";
+string name = "John Doe";
 ```  
 **bool**: Used to store Boolean values (true or false).
 ```C#
- bool isMarried = false;
+bool isMarried = false;
 ```
 **char**: Used to store a single character. 
 ```C#
- char initial = 'J';
+char initial = 'J';
 ```
 
-There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the [Next Section - Object Oriented Programming in C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Object-Oriented-Programming-(OOP)-in-C%23) 
+There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the [Next Section - Object Oriented Programming in C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Object-Oriented-Programming-(OOP)-in-C%23)  
+
+### Comments
+In C#, comments are used to provide explanations and notes within the source code of a program. They are ignored by the compiler and do not affect the execution of the program, but they can be helpful for other developers who are reading the code, as well as for yourself when you come back to the code later.
+
+#### Single-Line Comments
+```C#
+// This is a single line comment
+```
+```C#
+// You can have
+// as many single line comments
+// as you like
+```
+
+#### Multi-Line Comments
+```C#
+/*
+ * You can also use multi-line comments,
+ * these comments can spand forever.
+ * Sometimes creating one big multi-line comment is more readable
+ * than dozens of single-line comments in a row.
+ * 
+ * But be sparse and precise with comments, as helpful as they can be, just as
+ * annoying can they become.
+ */
+```
+
+Comments should be easy to read and simple. Explaining your entire code is bad, explain only code that are not self-explanatory or code that can be tough
+to digest.
 
 ## Operators and Expressions 
 Operators are used to perform operations on variables, such as addition, subtraction, multiplication, and division. C# supports a wide range of operators, including arithmetic, comparison, logical, and more. Here are some examples of common operators in C#:
 
-Arithmetic Operators:
+### Arithmetic Operators:
 
-**+**: Adds two values. For example, int result = 5 + 10; (result is 15)
-**-**: Subtracts one value from another. For example, int result = 10 - 5; (result is 5)
-*****: Multiplies two values. For example, int result = 5 * 10; (result is 50)
-/: Divides one value by another. For example, int result = 10 / 5; (result is 2)
-%: Returns the remainder after dividing one value by another. For example, int result = 10 % 3; (result is 1)
+**+**: Adds two values.  
+```C#
+int result = 5 + 10; // result is 15
+```
+**-**: Subtracts one value from another.  
+```C#
+int result = 10 - 5; // result is 5
+```
+*: Multiplies two values.  
+```C#
+int result = 5 * 10; // result is 50
+```
+**/**: Divides one value by another.  
+```C#
+int result = 10 / 5; // result is 2
+```
+**%**: Returns the remainder after dividing one value by another.  
+```C#
+int result = 10 % 3; // result is 1
+```
+
+### Comparison Operators
+**==**: Returns true if two values are equal.  
+```C#
+bool result = 5 == 5; // result is true
+```
+```C#
+bool result = 5 == 8; // result is false
+```
+**!=**: Returns true if two values are not equal. 
+```C#
+bool result = 5 != 10; // result is true  
+```
+```C#
+bool result = 10 != 10; // result is false (10 is actually equal to 10)
+```
+**>**: Returns true if the left value is greater than the right value.  
+```C#
+bool result = 5 > 3; // result is true  
+```
+```C#
+bool result = 5 > 6; // result is false
+```
+**<**: Returns true if the left value is less than the right value. 
+```C#
+bool result = 5 < 10; // result is true  
+```
+```C#
+bool result = 15 < 10; // result is false
+```
+**>=**: Returns true if the left value is greater than or equal to the right value.
+```C#
+bool result = 5 >= 5; // result is true  
+```
+```C#
+bool result = 8 >= 5; // result is true  
+```
+```C#
+bool result = 3 >= 5; // result is false
+```
+**<=**: Returns true if the left value is less than or equal to the right value. 
+```C#
+bool result = 5 <= 10; // result is true  
+```
+```C#
+bool result = 5 <= 5; // result is true  
+```
+```C#
+bool result = 5 <= 2; // result is false
+```
