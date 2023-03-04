@@ -53,7 +53,7 @@ In C#, comments are used to provide explanations and notes within the source cod
  */
 ```
 
-Comments should be easy to read and simple. Explaining your entire code is bad, explain only code that are not self-explanatory or code that can be tough
+Comments should be easy to read and simple to understand. Explaining your entire code is bad, explain only code that are not self-explanatory or code that can be tough
 to digest. As you become more familiar with coding, you'll learn that you can make the method names (Methods are covered later) self-explanatory. For instance, consider the **First Script** example from previous
 ```C#
 Notification.Show("Hello GTA V");
@@ -134,4 +134,18 @@ bool result = 5 <= 5; // result is true
 ```
 ```C#
 bool result = 5 <= 2; // result is false
+```  
+
+### Logical Operators
+**&&**: Returns true if both operands are true. 
+```C#
+bool result = (5 == 5) && (10 > 5); // result is true
+```
+**||**: Returns true if either operand is true.
+```C#
+bool result = (5 == 5) || (10 < 5); // result is true
+```
+**!**: Negates a boolean value.
+```C#
+bool result = !(5 == 5); // result is false
 ```
