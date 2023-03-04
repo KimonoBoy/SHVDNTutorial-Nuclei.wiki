@@ -14,10 +14,12 @@
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
 
-## Making our life easier
+### Making our life easier
 [Speed up your development process](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process)
 * [Reloading Scripts with a Hotkey](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#reloading-scripts-hotkey)
 * [Building directly into the scripts folder](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#building-directly-to-your-scripts-folder)  
 
-## Creating a Fix Player Script
+### Creating a Fix Player Script
 [Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
+
+### Ticks Explained
