@@ -18,11 +18,13 @@ int age = 28;
 ```  
 **bool**: Used to store Boolean values (true or false).
 ```C#
- bool isMarried = false
+ bool isMarried = false;
 ```
 **char**: Used to store a single character. 
 ```C#
  char initial = 'J';
 ```
 
-There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the next section.
+There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the next section (Object Oriented Programming in C#).
+
+## 
