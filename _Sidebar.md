@@ -20,3 +20,4 @@
 * [Building directly into the scripts folder](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#building-directly-to-your-scripts-folder)  
 
 ## Creating a Fix Player Script
+[Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
