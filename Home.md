@@ -7,8 +7,9 @@ The aim of Nuclei and its accompanying wiki is to educate and assist individuals
 ## Requirements
 * Basic Programming Knowledge
   * Data Types
-* * Classes/Objects
-* * Loops
-* * Arrays and Collections  
+  * Classes/Objects
+  * Loops
+  * Arrays and Collections  
+* Coffee
 
 [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
