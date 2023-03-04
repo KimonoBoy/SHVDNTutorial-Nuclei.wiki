@@ -2,7 +2,7 @@
 C# is a modern, object-oriented programming language developed by Microsoft as part of its .NET framework. It is designed to be easy to learn and use, while still providing the power and versatility needed for complex software development. C# is used to build a wide range of applications, including desktop applications, web applications, mobile applications, and more. Some of the key features of C# include its strong type system, automatic memory management, and support for component-based development. Whether you are a beginner or an experienced programmer, C# is a great choice for building robust and scalable applications.
 
 ## Key Features of C#
-**Note:** Don't expect to understand everything if you've never programmed before, but you can always revisit this Wiki at a later timer. Don't let the below overwhelm you, if you have a hard time grasping the concepts ignore it for now.  
+**Note:** Don't expect to understand everything if you've never programmed before, but you can always revisit this Wiki at a later time. Don't let the below overwhelm you, if you have a hard time grasping the concepts ignore it for now.  
 
 C# is a modern, object-oriented programming language that has many key features that make it a popular choice for software development. Some of the most notable features of C# include:
 
