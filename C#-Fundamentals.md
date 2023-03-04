@@ -195,3 +195,4 @@ switch (day)
         break;
 }
 ```
+By using conditional statements, you can control the flow of your program and make it respond to different conditions and inputs in the way that you want.
