@@ -12,4 +12,6 @@
 [Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Integrating-ScriptHookVDotNet-in-Visual-Studio)  
 
 ## Creating a Mod
-[Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)
+[Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
+
+## Making our life easier
