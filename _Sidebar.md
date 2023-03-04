@@ -16,3 +16,4 @@
 
 ## Making our life easier
 [Speed up your development process](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process)
+* [Reloading Scripts with a Hotkey](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#reloading-scripts-hotkey)
