@@ -25,6 +25,28 @@ Another neat thing we can do to help speed up our implementation stage, is to bu
 ### Test
 1. Make the following changes to your **First Script**
 ```C#
+using System.Windows.Forms;
+using GTA;
+using GTA.UI;
 
-```
-Now try make changes to your code, display the message: **Hello World** instead of **Hello GTA V**, hit **CTRL + SHIFT + B**, tab into **GTA V**, hit **Insert** and press **T** - the message should now have changed.
+namespace Nuclei
+{
+    public class Class1 : Script
+    {
+        public Class1()
+        {
+            KeyDown += OnKeyDown;
+        }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.T) Notification.Show("Hello GTA V - Adele Mania");
+        }
+    }
+}
+```  
+2. **Build** the script - hit **CTRL + SHIFT + B** or **build** it from the **build** panel at the top.
+3. Tab back in to **GTA V** and hit **Insert**
+4. Press **T** - the game will freeze for a very short period (scripts are reloading) and then should display the new notification message.  
+
+
