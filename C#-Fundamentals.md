@@ -27,4 +27,13 @@ int age = 28;
 
 There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the [Next Section - Object Oriented Programming in C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Object-Oriented-Programming-(OOP)-in-C%23) 
 
-## 
+## Operators and Expressions 
+Operators are used to perform operations on variables, such as addition, subtraction, multiplication, and division. C# supports a wide range of operators, including arithmetic, comparison, logical, and more. Here are some examples of common operators in C#:
+
+Arithmetic Operators:
+
+**+**: Adds two values. For example, int result = 5 + 10; (result is 15)
+**-**: Subtracts one value from another. For example, int result = 10 - 5; (result is 5)
+*****: Multiplies two values. For example, int result = 5 * 10; (result is 50)
+/: Divides one value by another. For example, int result = 10 / 5; (result is 2)
+%: Returns the remainder after dividing one value by another. For example, int result = 10 % 3; (result is 1)
