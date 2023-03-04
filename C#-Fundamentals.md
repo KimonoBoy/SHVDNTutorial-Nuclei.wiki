@@ -187,7 +187,7 @@ switch (day)
     case 3:
         Notification.Show("Wednesday"); // This is the one that will be executed.
         break;
-    default:
+    default: // The default is the same as the "else" - if the value of day doesn't match any of the cases, return the default state.
         Notification.Show("Invalid day");
         break;
 }
