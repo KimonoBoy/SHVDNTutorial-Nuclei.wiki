@@ -15,4 +15,6 @@
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)
 
 ## C#
-[Introduction to C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Introduction-to-C%23)
+[Introduction to C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Introduction-to-C%23)  
+
+[C# Fundamentals]
