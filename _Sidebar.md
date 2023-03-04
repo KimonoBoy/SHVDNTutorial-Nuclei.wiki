@@ -19,3 +19,4 @@
 
 [C# Fundamentals](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals)  
 * [Comments](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#comments)
+* [Variables & Data Types](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#variables-and-data-types)
