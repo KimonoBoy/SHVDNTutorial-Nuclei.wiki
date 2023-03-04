@@ -196,3 +196,17 @@ switch (day)
 }
 ```
 By using conditional statements, you can control the flow of your program and make it respond to different conditions and inputs in the way that you want.
+
+## Loops
+Loops are used to repeat a block of code multiple times. C# supports three types of loops: for, while, and do-while.
+
+### For Loop
+The for loop is used to execute a block of code a specified number of times.
+```C#
+for (int i = 0; i < 10; i++)
+{
+    Notification.Show(i.ToString());
+}
+```  
+As you can see in the image below, it ran the code 10 times, starting at index 0, counting up 1 for each time.
+![image](https://user-images.githubusercontent.com/126190439/222923193-e47ce219-334a-454c-b34b-e1f01ae40678.png)
