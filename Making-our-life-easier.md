@@ -1,0 +1,2 @@
+# Easy there Adele
+You can probably imagine that having to **build** the **script**, **copy** the **files**, **paste** the **files** in your **GTA V** **scripts** folder and **restarting** the **game** every time we make changes to our code is a tideous and time consuming task, but there's hope, we don't actually have to do any of the above.
