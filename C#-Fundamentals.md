@@ -149,3 +149,24 @@ bool result = (5 == 5) || (10 < 5); // result is true
 ```C#
 bool result = !(5 == 5); // result is false
 ```
+## Conditional Statements
+Conditional statements are used to control the flow of your program based on certain conditions. The two most common types of conditional statements in C# are the if-else statement and the switch statement.
+
+### if-else Statement
+The if-else statement is used to execute a block of code if a condition is true, and another block of code if the condition is false.
+```C#
+int health = 80;
+
+if (health >= 90)
+{
+    Notification.Show("Health is >= 90");
+}
+else if (health >= 80)
+{
+    Notification.Show("Health is >= 80"); // This is the one that will be executed.
+}
+else
+{
+    Notification.Show("Health is less than 80");
+}
+```
