@@ -25,6 +25,6 @@ int age = 28;
  char initial = 'J';
 ```
 
-There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the next section (Object Oriented Programming in C#).
+There are many more simple data types, we can also define our own "Data Types" called objects/classes, which will be explained in the [Next Section - Object Oriented Programming in C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Object-Oriented-Programming-(OOP)-in-C%23) 
 
 ## 
