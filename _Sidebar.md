@@ -17,4 +17,5 @@
 ## C#
 [Introduction to C#](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Introduction-to-C%23)  
 
-[C# Fundamentals](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals)
+[C# Fundamentals](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals)  
+    [Comments](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/C%23-Fundamentals#comments)
