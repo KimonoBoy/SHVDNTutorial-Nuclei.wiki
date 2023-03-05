@@ -53,3 +53,5 @@ To build the Script is easy.
 6. Start **GTA V** in **Story Mode**.
 7. Press **T** and you should see the following  
 ![image](https://user-images.githubusercontent.com/126190439/222815261-2124450e-89f6-41ca-b15c-e8266cf3e963.png)  
+
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Integrating-ScriptHookVDotNet-in-Visual-Studio) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process)
