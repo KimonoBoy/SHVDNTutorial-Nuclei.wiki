@@ -125,7 +125,7 @@ if (action != null)
 
 ***
 
-##### Implementing the MenuBase
+##### Creating a Menu using the new MenuBase class
 1. **Create** a new **Class** called **MainMenu.cs**
 2. **Copy** and **Paste** the below code
 ```C#
