@@ -31,3 +31,4 @@
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
 * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
+  * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#breakdown)
