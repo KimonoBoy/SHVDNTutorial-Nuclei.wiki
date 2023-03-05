@@ -47,7 +47,9 @@ I prefer to use the latest stable version of C# for all of my projects. You don'
 5. **Visual Studio** will now prompt you for making changes outside the environment, click the **Reload All**  
 ![image](https://user-images.githubusercontent.com/126190439/222962955-f65cf665-7313-4f84-9f1f-f687cd0c82ae.png)
 
-**C#** is now updated to the latest version.
+**C#** is now updated to the latest version.  
+
+## Integrating ScriptHookVDotNet in Visual Studio
 
 ## Conclusion
 In this section we've set up **Visual Studio** - this is where all our code is produced. As we begin to develop our **Scrip** we'll go through the features used in **Visual Studio** throughout this course.
