@@ -124,7 +124,7 @@ We tell our pool to **Process** our items inside it. We call it inside a **Tick*
         if (e.KeyCode == Keys.F5) _menu.Visible = !_menu.Visible;
     }
 ```  
-This is a KeyEvent, we'll cover more about **Events** later, for now, just know that we're checking if a KeyPress is happening and if that KeyPress is equal to **F5**, if it is and the _menu is not **Visible** set it to **Visible**, if it is **Visible** set it to not **Visible** - the ```_menu.Visible = !_menu.Visible``` is basically setting the **Visible** state of the menu to what it is currently not. The below code would have the same result  
+This is a KeyEvent, we'll cover more about **Events** later, for now, just know that we're checking if a KeyPress is happening and if that KeyPress is equal to **F5** - if it is, and the _menu is not currently **Visible** set it to **Visible**, if it is **Visible** set it to not **Visible** - the ```_menu.Visible = !_menu.Visible``` is basically setting the **Visible** state of the menu to what it is currently not. The below code would have the same result as the above  
 ```C#
     private void OnKeyDown(object sender, KeyEventArgs e)
     {
