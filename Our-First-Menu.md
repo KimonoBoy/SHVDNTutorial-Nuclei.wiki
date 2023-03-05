@@ -40,7 +40,7 @@ Where your class is surrounded by curly braces ```{}``` - if you want to update 
 
 See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)  
 
-## The Code
+## The First Menu
 Below is my code shown. Write the same in your **Main.cs** file.
 
 ```C#
@@ -82,7 +82,7 @@ public class Main : Script
 3. Hit **F5** and you should now see the following menu appear
 ![image](https://user-images.githubusercontent.com/126190439/222964862-7bad66f9-2ff8-47eb-8b3d-f442a81bebdb.png)  
 
-### Breakdown
+### Code Breakdown
 Let's have a look at what's going on here.
 
 ```C#
@@ -140,4 +140,52 @@ This is a KeyEvent, we'll cover more about **Events** later, for now, just know 
         }
     }
 ```
-***
+***  
+
+## Adding an Item to our menu
+We can Toggle our menu on and off, but it doesn't really do anything. Let's start adding items to the menu. There are a bunch of different items, we'll go through them all, but let's create the simplest of them all first.
+
+### NativeItem
+The NativeItem is an item that contains a Title, OPTIONAL: AltTitle, OPTIONAL: Description, and which can only be activated. It's not a toggle and cannot be turned on or off.
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using LemonUI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    private readonly NativeItem _itemFixPlayer = new("Fix Player", "Restores Player's Health and Armor.");
+    private readonly NativeMenu _menu = new("Nuclei", "Main Menu");
+    private readonly ObjectPool _pool = new();
+
+    public Main()
+    {
+        _pool.Add(_menu);
+
+        _itemFixPlayer.Activated += OnFixPlayerActivated;
+        _menu.Add(_itemFixPlayer);
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnFixPlayerActivated(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        _pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _menu.Visible = !_menu.Visible;
+    }
+}
+```
