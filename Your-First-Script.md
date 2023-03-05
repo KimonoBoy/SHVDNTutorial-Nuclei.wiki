@@ -44,12 +44,12 @@ To build the Script is easy.
 **C:\Users\username\Desktop\GTA V Mod Tutorials\Tutorial\Nuclei\Nuclei\bin\Debug**
 
 ## Testing The Script
-1. If GTA V is running, close it.
-2. Copy the files inside the **bin/debug** folder.
-3. Navigate to your GTA V folder.
+1. If **GTA V** is running, close it.
+2. **Copy** the files inside the **bin/debug** folder.
+3. **Navigate** to your **GTA V** folder.
 4. Go to the **scripts** folder inside the GTA V folder.  
 **Note**: _if **scripts** does not already exist, create a new folder named **scripts**_
 5. Inside the **scripts** folder place all the files you've copied.
-6. Start GTA V Story Mode.
-7. Press T and you should see the following  
+6. Start **GTA V** in **Story Mode**.
+7. Press **T** and you should see the following  
 ![image](https://user-images.githubusercontent.com/126190439/222815261-2124450e-89f6-41ca-b15c-e8266cf3e963.png)  
