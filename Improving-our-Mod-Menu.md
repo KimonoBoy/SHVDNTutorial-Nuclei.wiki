@@ -223,7 +223,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 #### Adding NativeCheckboxItem & NativeListItem Methods
 We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
 
-#### Adding Invincible Checkbox Item
+#### NativeCheckboxItem
 ```C#
     /// <summary>
     ///     Adds a new checkbox item to the menu.
@@ -247,7 +247,7 @@ We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling
 ```
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-To try out the checkbox
+##### Invincible Checkbox Item
 1. Go to **MainMenu.cs** and add the following 
 ```C#
 using GTA;
