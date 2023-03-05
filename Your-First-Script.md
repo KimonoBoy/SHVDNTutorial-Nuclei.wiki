@@ -1,4 +1,4 @@
-# First Script
+# Hello GTA V
 We'll create a very basic script that simply displays the message: "Hello GTA V" as a notification in the game.
 
 ## The Code
