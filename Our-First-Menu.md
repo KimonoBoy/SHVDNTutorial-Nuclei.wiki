@@ -113,4 +113,4 @@ Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool
         _pool.Process();
     }
 ```
-We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered soon) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. **Short Note**: _The Tick is a continious Loop which runs, at average, between 60 times a second. Making menu interaction fluid._
+We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered soon) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted.  **QuickNote**: _The Tick is a continious Loop which runs, at average, between 60 times a second. Making menu interaction fluid._
