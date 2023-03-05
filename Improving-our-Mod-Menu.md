@@ -212,7 +212,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 **Title**: _Fix Player_  
 **Description**: _Restores Player's Health and Armor back to full._  
 **Action**: _() => { someCode }_  
-**Note**: _Actions can perform any code blocks, it can call a method directly ```() => FixPlayer()``` or it can call many methods and do any other task at one call 
+**Note**: _Actions can perform any code blocks, it can call a method directly ```() => FixPlayer()``` or it can call many methods and do any other task at one call_  
 ```C#
 () => { 
     FixPlayer(); 
