@@ -50,4 +50,14 @@
 * [Abstract Classes]
 * [Services]
 * [Enums]
-* [Custom Events]
+* [Custom Events]  
+* [Extension Methods]  
+
+[Improving Functionality]
+* [Native Calls]
+* [Ticks Explained]  
+* [Custom Timers]
+* [Save & Load]
+
+[Completing the Mod]
+(Here all the features will be added as bullet points, from FixPlayer, to adjusting vehicle modifications, animations and much more.)
