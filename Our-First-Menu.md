@@ -1,6 +1,11 @@
 # First Mod Menu
 In this section we'll set up our very first menu.
 
+## Useful Resources
+[ScriptHookVDotNet Documentation](https://nitanmarcel.github.io/scripthookvdotnet/scripting_v2/GTA.html)  
+[LemonUI Documentation](https://github.com/LemonUIbyLemon/LemonUI)  
+**Note**: _LemonUI is not very well documented yet. You are probably better off looking through the LemonUI library in code._
+
 ## Main Class
 First let's create a class called **Main.cs** this can be considered our entry point for our mod.  
 
