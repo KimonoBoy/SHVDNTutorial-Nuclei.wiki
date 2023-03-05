@@ -48,7 +48,7 @@
 
 [Improving Our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
 * [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)  
-  * [Defining an Abstract Class as a Blueprint]
+  * [Abstract Menu]
 * [Services]
 * [Enums]
 * [Custom Events]  
