@@ -28,6 +28,6 @@ namespace Nuclei
 protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
 ```
 **protected**: _This keyword marks the class as protected, meaning that only classes that directly extends this class can access it_  
-Learn more about access modifiers at [Access Modifiers](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/access-modifiers) 
+**Note**: _Learn more about access modifiers at [Access Modifiers](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/access-modifiers)_ 
 
 **: base("Nuclei", subtitle, description)**: _We are extending the **base** class which is of type **NativeMenu** - we want the **title** to be **Nuclei** for all menus (the "Header") and only define the **subtitle** and the **description** of each menu_  
