@@ -12,20 +12,21 @@ You can read more about Abstract Classes here [Abstract Classes](https://learn.m
 1. **Add** a new Class named **MenuBase** to your **Project**
 2. **Copy** and **Paste** the code below into your new class  
 ```C#
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using LemonUI.Menus;
 
 namespace Nuclei
 {
     public abstract class MenuBase : NativeMenu
     {
-        protected MenuBase(string title, string subtitle, string description) : base(title, subtitle, description)
+        protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
         {
         }
     }
 }
 ```
+```C#
+protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+```
+**protected**: _This keyword marks the class as protected, meaning that only classes that directly extends this class can access it_
+** : base("Nuclei", subtitle, description)**: _We are extending the **base** class which is of type **NativeMenu** - we want the **title** to be **Nuclei** for all menus (the "Header") and only define the **subtitle** and the **description** of each menu_
+
