@@ -34,4 +34,6 @@ namespace Nuclei
 2. Tab in to **GTA V** and **Reload** the script **Insert**
 3. Press **T**
 
-Your character's health and armor should now replenish.
+Your character's health and armor should now replenish.  
+
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)
