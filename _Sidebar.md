@@ -10,7 +10,7 @@
 [Setting up your Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)  
 * [What is a Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#development-environment)  
 * [Setting up Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#setting-up-visual-studio)  
-* [Applying the latest C# language support](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support)  
+* [OPTIONAL: Applying the latest C# language support](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support)  
 * [Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#integrating-scripthookvdotnet-in-visual-studio)
 
 ## Creating a Mod
