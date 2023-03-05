@@ -80,6 +80,7 @@ public class Main : Script
 1. **Build** the script (**CTRL + SHIFT + B**)
 2. **Reload** the script in **GTA V** by pressing **Insert** or whatever key you've set.
 3. Hit **F5** and you should now see the following menu appear
+**Note**: _From now on I won't explain the build and reload process anymore, just remember that we have to do this, EVERY time we make changes to our code._
 ![image](https://user-images.githubusercontent.com/126190439/222964862-7bad66f9-2ff8-47eb-8b3d-f442a81bebdb.png)  
 
 ### Code Breakdown
@@ -189,6 +190,7 @@ public class Main : Script
     }
 }
 ```
+![image](https://user-images.githubusercontent.com/126190439/222967886-21bdb7d7-fecd-4ba3-8b9d-813ab5285d23.png)
 
 #### Code Breakdown
 ```C#
