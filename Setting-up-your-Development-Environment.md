@@ -24,3 +24,5 @@ Normally I prefer **Rider** (by JetBrains), however for developing mods for Gran
 
 ## Conclusion
 In this section we've set up **Visual Studio** - this is where all our code is produced. As we begin to develop our **Scrip** we'll go through the features used in **Visual Studio** throughout this course.
+
+[Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Integrating-ScriptHookVDotNet-in-Visual-Studio)
