@@ -439,4 +439,16 @@ This **Event** is triggered whenever the value of the list item changes, e.g. fr
         Game.Player.WantedLevel = wantedLevel.Object;
     }
 ```  
-We then handle the event and set the **Game.Player.WantedLevel** to be equal to that of the value of the item - the **.Object** represents the value, but you could also call **.Index** to get the position of the item in the list and use that to perform some logic.
+We then handle the event and set the **Game.Player.WantedLevel** to be equal to that of the value of the item - the **.Object** represents the value, but you could also call **.Index** to get the position of the item in the list and use that to perform some logic.  
+
+***
+
+```C#
+_menu.Add(_listItemWantedLevel);
+```  
+As usual we add the new item to the **_menu**
+
+#### Conclusion
+We've added a List Item to our Menu, the List Item changes the Player's Wanted Level whenever the user changes the value of the List Item (Right or Left).
+
+***
