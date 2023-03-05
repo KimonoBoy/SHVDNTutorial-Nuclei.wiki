@@ -165,8 +165,6 @@ We can Toggle our menu on and off, but it doesn't really do anything. Let's star
 ### NativeItem
 The NativeItem is an item that contains a Title, OPTIONAL: AltTitle, OPTIONAL: Description, and which can only be activated. It's not a toggle and cannot be turned on or off. 
 
-***
-
 ```C#
 using System;
 using System.Windows.Forms;
@@ -254,9 +252,7 @@ We've added an item to our menu that can be activated. When the item is activate
 ***
 
 ### Checkbox Item
-The Checkbox Item is used to Toggle a function on or off. It can be either Checked or Unchecked and our code should respond accordingly.
-
-***
+The Checkbox Item is used to Toggle a function on or off. It can be either Checked or Unchecked and our code should respond accordingly.  
 
 ```C#
 using System;
