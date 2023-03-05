@@ -13,8 +13,6 @@
 * [Applying the latest C# language support](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support)  
 * [Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#integrating-scripthookvdotnet-in-visual-studio)
 
-[Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Integrating-ScriptHookVDotNet-in-Visual-Studio)  
-
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
 
