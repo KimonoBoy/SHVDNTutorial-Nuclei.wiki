@@ -27,4 +27,4 @@ We’re almost there, but in order for our IDE to understand our ScriptHookVDotN
 8. Under **Assemblies** click the **Search Bar** and search for **System.Windows.Forms** and check it and hit **OK**  
 ![image](https://user-images.githubusercontent.com/126190439/222812264-42fdbc16-b406-4326-ac89-a89e534c85db.png)  
 
-Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet** now the tedious part is over and you're ready to develop your first mod.  
+Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet**, now the most tedious part is over and you're ready to develop your first mod.  
