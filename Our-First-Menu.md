@@ -248,8 +248,6 @@ _menu.Add(_itemFixPlayer);
 ```
 Now we have defined our item, we have also defined it's functionality, so all there is left to do is to add the newly created item (**_itemFixPlayer** in our case) to our menu.  
 
-***  
-
 #### Conclusion
 We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.  
 
@@ -345,7 +343,8 @@ _menu.Add(_checkBoxInvincible);
 ```  
 Once again we add the new item to the menu.
 
-***
-
 #### Conclusion  
-We've created a checkbox item that toggles the player character invincible. 
+We've created a checkbox item that toggles the player character invincible.  
+
+***  
+
