@@ -85,6 +85,12 @@ public abstract class MenuBase : NativeMenu
 
 ##### Code Breakdown
 All that new stuff happening here, huh?! I'll break it down for you.
+```C#
+protected NativeItem AddItem(string text, string description = "", Action action = null)
+```
+Something new is going on here - **parameters** with assigned values, these assigned values are the default values of e.g. description, if no value is specified when calling the method. You can read more about optional parameters at [Named & Optional Parameters](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)  
+
+***
 
 ```C#
 Pool.Add(this);
