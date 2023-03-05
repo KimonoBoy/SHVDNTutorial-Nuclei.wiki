@@ -219,3 +219,58 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
     Notification.Show("Player Fixed!"); 
 }
 ```
+
+#### Adding the rest NativeItem Methods to the MenuBase
+We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
+
+#### NativeCheckboxItem
+```C#
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string text, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(text, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+```
+The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
+
+To try out the checkbox
+1. Go to **MainMenu.cs** and add the following 
+```C#
+using GTA;
+
+namespace Nuclei;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+            Game.Player.Character.Armor = Game.Player.MaxArmor;
+        });
+
+        AddCheckbox("Invincible", "Set the Player Invincible.", false, (@checked) =>
+        {
+            Game.Player.Character.IsInvincible = @checked;
+        });
+    }
+}
+``` 
+![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
+
+In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked and unchecked are reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.
