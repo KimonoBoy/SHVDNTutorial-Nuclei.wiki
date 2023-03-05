@@ -59,5 +59,5 @@
 * [Custom Timers]
 * [Save & Load]
 
-[Completing the Mod]
+[Completing the Mod]  
 (Here all the features will be added as bullet points, from FixPlayer, to adjusting vehicle modifications, animations and much more.)
