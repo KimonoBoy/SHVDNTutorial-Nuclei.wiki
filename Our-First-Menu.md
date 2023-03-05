@@ -560,4 +560,8 @@ _pool.Add(_playerMenu);
 The **playerMenu** though a **SubMenu** is still a **Menu** and should therefore be added to the **_pool** as well.
 
 #### Conclusion
-We've created a **Sub Menu** and an associated **SubmenuItem** - we can now navigate to our Sub Menu by "activating" the SubmenuItem. We can add items to the Sub Menu just like we did to the **_menu** by calling **_playerMenu.Add('item goes here')**
+We've created a **Sub Menu** and an associated **SubmenuItem** - we can now navigate to our Sub Menu by "activating" the SubmenuItem. We can add items to the Sub Menu just like we did to the **_menu**  
+
+```C#
+_playerMenu.Add(_itemFixPlayer);
+```
