@@ -35,3 +35,4 @@
 * [Adding an Item to our Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#adding-an-item-to-our-menu)
   * [NativeItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#nativeitem)
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#nativeitem)
+    * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion)
