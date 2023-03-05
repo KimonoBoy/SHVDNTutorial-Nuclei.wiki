@@ -296,4 +296,4 @@ private readonly NativeCheckboxItem _checkBoxInvincible = new("Invincible", "Mak
 Just like we did with the **NativeItem**, we're instantiating a new **NativeCheckboxItem** with
 **Title**: _Invincible_  
 **Description**: _Makes the Player invincible._  
-**Note**: _See how we in variable to hold the value of the Checkbox Item we give it a suitable name - this makes it much easier for you to see what the variable is and what it does. Naming is important, and you should name with consistency!_
+**Note**: _See how we in the variable **_checkBoxInvincible** to hold the value of the Checkbox Item we give it a suitable name - this makes it much easier for you to see what the variable is and what it does. Naming is important, and you should name with consistency!_
