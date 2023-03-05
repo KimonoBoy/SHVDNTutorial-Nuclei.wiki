@@ -29,4 +29,4 @@ We’re almost there, but in order for our IDE to understand our ScriptHookVDotN
 
 Congratulations, you've now successfully setup **Visual Studio** to work with **ScriptHookVDotNet**, now the most tedious part is over and you're ready to develop your first mod.  
 
-[Previous] [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)
