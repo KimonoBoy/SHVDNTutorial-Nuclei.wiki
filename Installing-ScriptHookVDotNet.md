@@ -9,9 +9,9 @@ Head over to Crosires GitHub of ScriptHookVDotNet at:
 Scroll down to the **Requirements** section and install the necessary dependencies.
 
 ## Download
-1. Go to the releases page of **ScriptHookVDotNet** [here](https://github.com/crosire/scripthookvdotnet/releases).
-2. Select the latest stable **release**.
-3. Scroll to the bottom and download the **ScriptHookVDotNet.zip** file.
+1. **Go** to the releases page of **ScriptHookVDotNet** [here](https://github.com/crosire/scripthookvdotnet/releases).
+2. **Select** the latest stable **release**.
+3. **Scroll** to the **bottom** and **download** the **ScriptHookVDotNet.zip** file.
 
 Once downloaded, follow the installation process below.
 
