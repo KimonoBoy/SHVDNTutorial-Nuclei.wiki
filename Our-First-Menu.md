@@ -36,6 +36,6 @@ namespace Nuclei;
 }
 ```  
 
-Where your class is surrounded by curly braces ```{}``` - if you want to update to the latest **C#** version, go to [Update C# to latest version]
+Where your class is surrounded by curly braces ```{}``` - if you want to update to the latest **C#** version, go to [Update C# to latest version](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support), but you don't have to, just make sure you add the ```{}``` in your code, if you don't.
 
 See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
