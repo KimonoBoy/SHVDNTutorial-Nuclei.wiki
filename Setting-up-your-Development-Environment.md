@@ -27,7 +27,7 @@ I prefer to use the latest stable version of C# for all of my projects. You don'
 
 1. Locate your mod folder. e.g. _C:\Users\username\Desktop\GTA V Mod Tutorials\Tutorial\Nuclei\Nuclei_
 2. **Open** your **.csproj** file, in my case **Nuclei.csproj**
-3. Add the following **<LangVersion>11.0</LangVersion>** to the first **<PropertyGroup>** section, like so
+3. Add the following **```<LangVersion>11.0</LangVersion>```** to the first **```<PropertyGroup>```** section, like so
 ```XML
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
