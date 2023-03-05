@@ -200,7 +200,7 @@ public class MainMenu : MenuBase
 2. **Build** and **Reload** your script and hit **F5**  
 ![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)
 
-####### Code Breakdown
+###### Code Breakdown
 ```C#
 AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
         {
