@@ -330,7 +330,7 @@ This is another **Event** this event is triggered when the Checkbox Item that ca
     }
 ```  
 So when the checkbox is being changed, we call this method, which will set the character's **Invincible** state to be equal to that of the **_checkBoxInvincible.Checked** state. So if it's checked, the character will be invincible, if it's unchecked the character will not be invincible.  
-**Note**: _Later we will cover how to keep the state on reloading the **script** - at the moment if you check it, reload the script, the character will still be invincible, but the _checkBoxInvincible will be unchecked._
+**Note**: _Later we will cover how to keep the state on reloading the **script** - at the moment if you check it, reload the script, the character will still be invincible, but the checkBoxInvincible will be unchecked. The same is true if you switch between characters - e.g. from Franklin to Michael._
 
 ***
 
