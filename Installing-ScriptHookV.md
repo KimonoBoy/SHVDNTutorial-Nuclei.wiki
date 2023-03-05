@@ -15,7 +15,7 @@ ScriptHookV is a popular tool used for developing scripts for the game Grand The
    **Steam**: C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V  
    **Epic Games**: C:\Program Files\Epic Games\GTAV  
 
--- For others, look up your default install location on Google.
+   For others, look up your default install location on Google.
 
 3. Place your copied files to the Grand Theft Auto V Folder.
 
