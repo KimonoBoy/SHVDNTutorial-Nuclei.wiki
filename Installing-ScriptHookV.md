@@ -4,16 +4,16 @@ ScriptHookV is a popular tool used for developing scripts for the game Grand The
 #### Note: Download the _'Download'_ version, we don't need the _'Developer'_ version.
 
 ## Install
-1. Open the downloaded .Zip file, navigate to the bin folder and copy all three files:
+1. Open the .Zip file and navigate to the 'bin' folder. Copy the following three files:
 
 * **dinput8.dll**
 * **NativeTrainer.asi**
 * **ScriptHookV.dll**
 
-2. Navigate to your Grand Theft Auto folder. Unless you've made a custom install location you can find your Grand Theft Auto V folder at the following default location:
+2. **Locate** your **Grand Theft Auto V** folder.. Unless you've made a custom install location you can find your **Grand Theft Auto V** folder:  
 
-* **Steam**: C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V
-* **Epic Games**: C:\Program Files\Epic Games\GTAV
+  **Steam**: C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V  
+  **Epic Games**: C:\Program Files\Epic Games\GTAV  
 
 For others, look up your default install location on Google.
 
