@@ -220,6 +220,10 @@ So when the Item is activated, call the above. The above code does the following
 * **Armor**: The current Armor of your character.
 * **MaxArmor**: The Max Armor of the Player (Max Armor is related to your Player stats, not your current character)
 ***
+```C#
+_menu.Add(_itemFixPlayer);
+```
+Now we have defined our item, we have also defined it's functionality, so all there is left to do is to add the newly created item (**_itemFixPlayer** in our case) to our menu.  
 
 #### Conclusion
 We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.
