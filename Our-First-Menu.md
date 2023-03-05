@@ -200,3 +200,14 @@ We're creating a new **NativeItem** with a variable name called **_itemFixPlayer
 **Title**: _Fix Player_  
 **Description**: _Restores Player's Health and Amor._
 ***  
+```C#
+_itemFixPlayer.Activated += OnFixPlayerActivated;
+```  
+This is another **Event**, this **Event** is called whenever the selected item in the menu is **activated** (Typically by hitting **Enter/Return**). So when this event happends, we want to call the **EventHandler** **OnFixPlayerActivated** which is defined below  
+```C#
+    private void OnFixPlayerActivated(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+```
