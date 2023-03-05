@@ -46,8 +46,8 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#code-breakdown-4)
     * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion-3)  
 
-[Improving Our Mod Menu]
-* [Abstract Classes]
+[Improving Our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
+* [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)
 * [Services]
 * [Enums]
 * [Custom Events]  
