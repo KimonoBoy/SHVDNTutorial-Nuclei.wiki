@@ -22,4 +22,20 @@ public class Main
 }
 ```
 
+**Note**: You might not have changed your **C#** version to the latest. You might see the following code instead
+```C#
+namespace Nuclei;
+{
+    public class Main
+    {
+        public Main()
+        {
+
+        }
+    }
+}
+```  
+
+Where your class is surrounded by curly braces ```{}``` - if you want to update to the latest **C#** version, go to [Update C# to latest version]
+
 See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
