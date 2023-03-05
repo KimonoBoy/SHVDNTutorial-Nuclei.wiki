@@ -91,21 +91,29 @@ public class Main : Script
 ### Code Breakdown
 Let's have a look at what's going on here.
 
+***
+
 ```C#
 public class Main : Script
 ```  
 In **C#** we can extend other classes/objects by the **:** operator. We're basically telling our **Main** class that whatever this **Script** class can do, we want to do as well.
+
 ***
+
 ```C#
 private readonly NativeMenu _menu = new("Nuclei", "Main Menu");
 ```  
 The **NativeMenu** is a class from the **LemonUI** framework - the **NativeMenu** is the menu we're displaying on screen.  
-***
+
+***  
+
 ```C#
 private readonly ObjectPool _pool = new();
 ```  
 The **ObjectPool** is also part of the **LemonUI** library. You can define a bunch of different **Object Pools**, each **Pool** can hold different **LemonUI** items, such as **Menus** or other elements. Consider the **ObjectPool** to be a collection of elements.  
-***
+
+***  
+
 ```C#
 _pool.Add(_menu);
 ```
@@ -122,6 +130,7 @@ Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool
 We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered in the section about **Events** later) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. 
  
 **QuickNote**: _The Tick is a continious loop which runs, at average, around 60 times a second - making menu interaction fluid._  
+
 ***
 
 ```C#
@@ -131,6 +140,7 @@ We tell our pool to **Process** our items inside it. We call it inside a **Tick*
     }
 ```  
 This is a KeyEvent, we'll cover more about **Events** later, for now, just know that we're checking if a KeyPress is happening and if that KeyPress is equal to **F5** - if it is, and the _menu is not currently **Visible** set it to **Visible**, if it is **Visible** set it to not **Visible** - the ```_menu.Visible = !_menu.Visible``` is basically setting the **Visible** state of the menu to what it is currently not. The below code would have the same result as the above  
+
 ```C#
     private void OnKeyDown(object sender, KeyEventArgs e)
     {
@@ -146,13 +156,17 @@ This is a KeyEvent, we'll cover more about **Events** later, for now, just know 
         }
     }
 ```
+
 ***  
 
 ## Adding an Item to our menu
 We can Toggle our menu on and off, but it doesn't really do anything. Let's start adding items to the menu. There are a bunch of different items, we'll go through the most common ones.
 
 ### NativeItem
-The NativeItem is an item that contains a Title, OPTIONAL: AltTitle, OPTIONAL: Description, and which can only be activated. It's not a toggle and cannot be turned on or off.
+The NativeItem is an item that contains a Title, OPTIONAL: AltTitle, OPTIONAL: Description, and which can only be activated. It's not a toggle and cannot be turned on or off. 
+
+***
+
 ```C#
 using System;
 using System.Windows.Forms;
@@ -204,7 +218,9 @@ private readonly NativeItem _itemFixPlayer = new("Fix Player", "Restores Player'
 We're creating a new **NativeItem** with a variable name called **_itemFixPlayer** (PS: in C#, this is called instantiation), we define a  
 **Title**: _Fix Player_  
 **Description**: _Restores Player's Health and Amor._
+
 ***  
+
 ```C#
 _itemFixPlayer.Activated += OnFixPlayerActivated;
 ```  
@@ -224,11 +240,15 @@ So when the Item is activated, call the above. The above code does the following
 * **MaxHealth**: The maximum Health capacity this character has.
 * **Armor**: The current Armor of your character.
 * **MaxArmor**: The Max Armor of the Player (Max Armor is related to your Player stats, not your current character)
+
 ***
+
 ```C#
 _menu.Add(_itemFixPlayer);
 ```
 Now we have defined our item, we have also defined it's functionality, so all there is left to do is to add the newly created item (**_itemFixPlayer** in our case) to our menu.  
+
+***  
 
 #### Conclusion
 We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.  
@@ -237,6 +257,8 @@ We've added an item to our menu that can be activated. When the item is activate
 
 ### Checkbox Item
 The Checkbox Item is used to Toggle a function on or off. It can be either Checked or Unchecked and our code should respond accordingly.
+
+***
 
 ```C#
 using System;
@@ -299,5 +321,7 @@ Just like we did with the **NativeItem**, we're instantiating a new **NativeChec
 **Title**: _Invincible_  
 **Description**: _Makes the Player invincible._  
 **Note**: _See how we in the variable **_checkBoxInvincible** to hold the value of the Checkbox Item we give it a suitable name - this makes it much easier for you to see what the variable is and what it does. Naming is important, and you should name with consistency!_  
+
+***
 
 #### Conclusion
