@@ -1,7 +1,7 @@
 # ScriptHookV
 ScriptHookV is a popular tool used for developing scripts for the game Grand Theft Auto V (GTA V). It is an open-source and free alternative to other similar tools available in the market. To obtain ScriptHookV, you can download it from the official website by clicking [here](http://www.dev-c.com/gtav/scripthookv/). It was developed by Alexander Blade.
 
-#### Note: For this purpose you should just download the _'Download'_ version and not the _'Developer'_ version.
+#### Note: Download the _'Download'_ version, we don't need the _'Developer'_ version.
 
 ## Install
 1. Open the downloaded .Zip file, navigate to the bin folder and copy all three files:
