@@ -122,3 +122,5 @@ Would yield the same result as
 if (action != null)
    action();
 ```
+
+***
