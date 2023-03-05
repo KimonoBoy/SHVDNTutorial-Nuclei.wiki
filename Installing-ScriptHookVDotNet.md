@@ -25,4 +25,4 @@ To close the console hit **F4** again or **Escape**
 
 **Note**: _We'll get rid of the **NativeTrainer** later, for now just ignore it._
 
-[Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)
