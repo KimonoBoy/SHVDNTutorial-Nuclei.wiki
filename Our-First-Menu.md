@@ -10,6 +10,16 @@ First let's create a class called **Main.cs** this can be considered our entry p
 3. A new window appears. **Select** **Class** and give it a **Name** in our case **Main.cs** and click **Add**  
 ![image](https://user-images.githubusercontent.com/126190439/222961256-08bd3c09-55dc-4099-87c2-8a0dbd836162.png)
 4. You should now have the class **Main.cs** with the following content  
-![image](https://user-images.githubusercontent.com/126190439/222961301-37b748c5-36cc-4e36-94dd-ec10e5269f03.png)
+```C#
+namespace Nuclei;
+
+public class Main
+{
+    public Main()
+    {
+
+    }
+}
+```
 
 See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
