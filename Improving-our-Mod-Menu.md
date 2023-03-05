@@ -89,9 +89,23 @@ All that new stuff happening here, huh?! I'll break it down for you.
 ```C#
 Pool.Add(this);
 ``` 
-The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the static **Pool** we defined.
+The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the static **Pool** we defined.  
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)
 
 ```C#
+    protected NativeItem AddItem(string text, string description = "", Action action = null)
+    {
+        var item = new NativeItem(text, description);
 
+        // anonymous method to handle the event
+        item.Activated += (sender, args) =>
+        {
+            action?.Invoke();
+        };
+
+        Add(item);
+        return item;
+    }
 ```
+Above is the new **Method** we defined. This **Method** creates a new **NativeItem**, assigns an **Action** to the **Activated** **Event**, then adds the **NativeItem** to **this** (the **Menu**) and returns the **NativeItem**.  
+**Note**: _You can learn more about **Anonymous Methods** at [Delegates and Anonymous Methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/delegate-operator)  
