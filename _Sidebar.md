@@ -38,4 +38,7 @@
     * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion)  
   * [NativeCheckboxItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#checkbox-item)
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#code-breakdown-2)
-    * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion-1)
+    * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion-1)  
+  * [NativeListItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#list-item)
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#code-breakdown-3)
+    * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#conclusion-2)
