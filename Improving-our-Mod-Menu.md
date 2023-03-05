@@ -167,3 +167,8 @@ public class Main : Script
     }
 }
 ```
+4. **Build** your code and **reload** it.
+5. Hit **F5** and the **_mainMenu** should now appear  
+![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
+
+
