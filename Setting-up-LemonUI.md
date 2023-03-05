@@ -9,9 +9,9 @@ We've already implemented **ScriptHookVDotNet** using **NuGet Package Manager**,
 1. **Tools** -> **NuGet Package Manager** -> **Manage NuGet Packages for Solution...**  
 ![image](https://user-images.githubusercontent.com/126190439/222960251-793a31c3-406a-4c0f-952e-2d1611a09f3c.png)  
 
-2. In the **Browse** tab, **search** for **LemonUI**  
-3. **Select** the **LemonUI.SHVDN3**  
-4. In the **Window** to the right, **Check** the **Project** (Nuclei in my case) and hit **Install**  
+2. In the **Browse** tab, **search** for **LemonUI** (See image below)  
+3. **Select** the **LemonUI.SHVDN3** (See image below)  
+4. In the **Window** to the right, **Check** the **Project** (Nuclei in my case) and hit **Install** (See image below)  
 
 ![image](https://user-images.githubusercontent.com/126190439/222960366-d1b45e6c-00d2-4eec-a9bd-85f3d2ef46e9.png)
 
