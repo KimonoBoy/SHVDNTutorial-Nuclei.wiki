@@ -24,4 +24,4 @@
 
 ## The real Jouney
 [Introduction to developing our mod](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
-* [Installing LemonUI]()
+* [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI)
