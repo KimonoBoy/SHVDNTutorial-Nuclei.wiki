@@ -1,5 +1,5 @@
 # LemonUI
-**LemonUI** is a library for **ScriptHookVDotNet** developed by **Guad**. **LemonUI** is free, open-source and in my opinion one of the best and easiest ways to create a modern **Menu** in **Grand Theft Auto V**
+**LemonUI** is a library for **ScriptHookVDotNet** developed by **Lemon** based on the **NativeUI** by **Guad**. **LemonUI** is free, open-source and in my opinion one of the best and easiest ways to create a modern **Menu** in **Grand Theft Auto V**
 
 You can see more at [LemonUI](https://github.com/LemonUIbyLemon/LemonUI)  
 
