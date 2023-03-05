@@ -30,5 +30,7 @@
   * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI)  
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
-* [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
+* [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
   * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#breakdown)
+* [Adding an Item to our Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#adding-an-item-to-our-menu)
+  * [NativeItem]()
