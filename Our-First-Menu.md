@@ -113,6 +113,15 @@ Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool
         _pool.Process();
     }
 ```
-We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered soon) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. 
+We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered in the section about **Events** later) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. 
  
-**QuickNote**: _The Tick is a continious Loop which runs, at average, around 60 times a second - making menu interaction fluid._
+**QuickNote**: _The Tick is a continious loop which runs, at average, around 60 times a second - making menu interaction fluid._  
+***
+
+```C#
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _menu.Visible = !_menu.Visible;
+    }
+```  
+This is a KeyEvent, we'll cover more about **Events** later, for now, just know that we're checking if a KeyPress is happening and if that KeyPress is equal to **F5**, if it is and the _menu is not **Visible** set it to **Visible**, if it is **Visible** set it to not **Visible** - the ```_menu.Visible = !_menu.Visible``` is basically setting the **Visible** state of the menu to what it is currently not.
