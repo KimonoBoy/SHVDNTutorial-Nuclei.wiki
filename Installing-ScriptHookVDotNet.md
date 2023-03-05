@@ -1,5 +1,5 @@
 # ScriptHookVDotNet
-ScriptHookVDotNet is a free, open-source library developed by Crosire to help users develop Grand Theft Auto V Mods in a more user-friendly manor using the popular **.NET Framework**. For this project we'll be developing our Mod Menu using **C#** and the **.NET Framework**. 
+**ScriptHookVDotNet** is a free and open-source library that was created by **Crosire** to help users develop **Grand Theft Auto V** mods in a more user-friendly manner. The library is built using the popular **.NET Framework** and mods can be created using **C#** programming language.
 
 ## Requirements
 Head over to Crosires GitHub of ScriptHookVDotNet at:  
@@ -9,17 +9,20 @@ Head over to Crosires GitHub of ScriptHookVDotNet at:
 Scroll down to the **Requirements** section and install the necessary dependencies.
 
 ## Download
-1. Navigate to the releases page of **ScriptHookVDotNet** at: [Releases](https://github.com/crosire/scripthookvdotnet/releases)
-2. Select the latest stable release.
-3. Scroll to the bottom and download the **ScriptHookVDotNet.zip**
+1. Go to the releases page of **ScriptHookVDotNet** [here](https://github.com/crosire/scripthookvdotnet/releases).
+2. Select the latest stable **release**.
+3. Scroll to the bottom and download the **ScriptHookVDotNet.zip** file.
 
 Once downloaded, follow the installation process below.
 
 ## Install
-1. Copy the following files from the .Zip: **ScriptHookVDotNet.ini**, **ScriptHookVDotNet3.dll**, **ScriptHookVDotNet.asi**
-2. Navigate to your **Grand Theft Auto V** folder (just like you did in the previous section of this guide.)
-3. Paste the files into your **Grand Theft Auto V** folder.
-4. Boot up your game (Story Mode) and hit **F4**. (If you see a Console appear, you've installed ScriptHookVDotNet successfully)
+1. **Copy** the following files from the downloaded .Zip:  
+   **ScriptHookVDotNet.ini**,  
+   **ScriptHookVDotNet3.dll**,  
+   **ScriptHookVDotNet.asi** 
+2. **Locate** your **Grand Theft Auto V** folder (just like you did in the previous section of this guide).
+3. **Paste** the copied files into your **Grand Theft Auto V** folder.
+4. **Start** the game (**Story Mode**) and press the **F4** key. If you see a console appear, it means that you have installed **ScriptHookVDotNet** successfully.
 
 To close the console hit **F4** again or **Escape**
 
