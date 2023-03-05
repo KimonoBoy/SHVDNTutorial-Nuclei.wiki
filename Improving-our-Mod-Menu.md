@@ -31,4 +31,57 @@ protected MenuBase(string subtitle, string description) : base("Nuclei", subtitl
 **Note**: _Learn more about access modifiers at [Access Modifiers](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/access-modifiers)_ 
 
 **: base("Nuclei", subtitle, description)**: _We are extending the **base** class which is of type **NativeMenu** - we want the **title** to be **Nuclei** for all menus (the "Header") and only define the **subtitle** and the **description** of each menu_  
-**Note**: _You can learn more about **base** classes and **derived** classes at [base](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base)_
+**Note**: _You can learn more about **base** classes and **derived** classes at [base](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base)_  
+
+#### Making our MenuBase functional
+Let's start by adding a few key features to our **MenuBase** to make it more functional.
+
+```C#
+using System;
+using LemonUI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    /// The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///    Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string text, string description = "", Action action = null)
+    {
+        var item = new NativeItem(text, description);
+        
+        // anonymous method to handle the event
+        item.Activated += (sender, args) =>
+        {
+            if (action != null)
+                action();
+        };
+
+        Add(item);
+        return item;
+    }
+}
+```  
+
+##### Code Breakdown
