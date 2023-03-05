@@ -453,7 +453,7 @@ We've added a List Item to our Menu, the List Item changes the Player's Wanted L
 
 ***
 
-### NativeSubmenuItem && SubMenus
+### SubMenus
 We can create **SubMenus** that can be opened from within another **Menu**.
 
 ```C#
@@ -477,7 +477,6 @@ public class Main : Script
 
     private readonly NativeMenu _playerMenu = new("Nuclei", "Player Menu");
     private readonly ObjectPool _pool = new();
-    private readonly NativeSubmenuItem _subMenuItemPlayer;
 
     public Main()
     {
@@ -492,8 +491,8 @@ public class Main : Script
         _listItemWantedLevel.ItemChanged += OnWantedLevelItemChanged;
         _menu.Add(_listItemWantedLevel);
 
-        _subMenuItemPlayer = new NativeSubmenuItem(_playerMenu, _menu);
-        _menu.Add(_subMenuItemPlayer);
+        var subMenuItemPlayer = new NativeSubmenuItem(_playerMenu, _menu);
+        _menu.Add(subMenuItemPlayer);
         _pool.Add(_playerMenu);
 
         KeyDown += OnKeyDown;
@@ -531,3 +530,31 @@ public class Main : Script
 
 ![image](https://user-images.githubusercontent.com/126190439/222978033-ad89b161-35ee-4174-a8f9-ad68588a5129.png)
 
+### Code Breakdown
+```C#
+private readonly NativeMenu _playerMenu = new("Nuclei", "Player Menu");
+```
+Just like we did with the **Main Menu (_menu)** we're instantiating a new **NativeMenu** called **_playerMenu**  
+**Title**: _Nuclei (We want the "Header" of all our menus to be the same, and only the sub-category to change)_  
+**SubTitle**: _The title to be displayed beneath the "Header"._  
+
+***
+
+```C#
+var subMenuItemPlayer = new NativeSubmenuItem(_playerMenu, _menu);
+```
+The **NativeSubmenuItem** to be added to the **Main Menu**, where **_playerMenu** is the **SubMenu** the **subMenuItemPlayer** should access.
+
+***
+
+```C#
+_menu.Add(subMenuItemPlayer);
+```  
+We add the **NativeSubmenuItem** to the **_menu**, just like we do any other item.
+
+***
+
+```C#
+_pool.Add(_playerMenu);
+```
+The **playerMenu** though a **SubMenu** is still a **Menu** and should therefore be added to the **_pool** as well.
