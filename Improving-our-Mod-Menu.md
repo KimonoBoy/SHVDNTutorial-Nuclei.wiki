@@ -273,4 +273,118 @@ public class MainMenu : MenuBase
 ``` 
 ![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
 
-In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked and unchecked are reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.
+In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked and unchecked are reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
+
+#### NativeListItem
+The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
+
+In **MenuBase.cs**
+```C#
+using System;
+using LemonUI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    ///     The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string text, string description = "", Action action = null)
+    {
+        var item = new NativeItem(text, description);
+
+        // anonymous method to handle the event
+        item.Activated += (sender, args) => { action?.Invoke(); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string text, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(text, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string text, string description = "", Action<T, int> action = null,
+        params T[] items)
+    {
+        var item = new NativeListItem<T>(text, description, items);
+        item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        Add(item);
+        return item;
+    }
+}
+```
+**T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the **MainMenu.cs** and type in the following  
+```C#
+using GTA;
+
+namespace Nuclei;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+            Game.Player.Character.Armor = Game.Player.MaxArmor;
+        });
+
+        AddCheckbox("Invincible", "Set the Player Invincible.", false,
+            @checked => { Game.Player.Character.IsInvincible = @checked; });
+
+        AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
+        {
+            Game.Player.WantedLevel = item;
+        }, 0, 1, 2, 3, 4, 5);
+    }
+}
+```
+Now the type of **T** becomes an **int**  
+![image](https://user-images.githubusercontent.com/126190439/222993089-b6190d35-b496-49a6-b2bf-d343a0b5ffe2.png)
