@@ -34,7 +34,7 @@ namespace Nuclei
 Every time we make changes to our code and we want to update the game with the new Script, we'll have to build it.
 
 To build the Script is easy.  
-1. Click **Build** -> **Build Solution** (or hit CTRL + SHIFT + B)  
+1. Click **Build** -> **Build Solution** (or hit **CTRL + SHIFT + B**)  
 ![image](https://user-images.githubusercontent.com/126190439/222813312-6f3de668-2f19-4083-b80e-9e3a0210b14c.png)  
 
 ### Locating the build **.dll** File
