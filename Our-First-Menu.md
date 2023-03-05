@@ -345,7 +345,9 @@ We've created a checkbox item that toggles the player character invincible.
 ***  
 
 ### List Item
-The purpose of the **NativeListItem** is to select between a bunch of different values. The List Item can hold any value, from **strings** to **ints* to **floats** to **enums**, you can even specify the items to be **dynamic** and have the List Item determine it's value type at runtime. We'll make use of different list items throughout this course, but for now we'll work with the Player's Wanted Level - which in our case is represented by an **int**.
+The purpose of the **NativeListItem** is to select between a bunch of different values. The List Item can hold any value, from **strings** to **ints** to **floats** to **enums**, you can even specify the items to be **dynamic** and have the List Item determine it's value type at runtime.  
+
+We'll make use of different list items throughout this course, but for now we'll work with the Player's Wanted Level - which in our case is represented by an **int**.
 
 ```C#
 
