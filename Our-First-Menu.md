@@ -219,3 +219,7 @@ So when the Item is activated, call the above. The above code does the following
 * **MaxHealth**: The maximum Health capacity this character has.
 * **Armor**: The current Armor of your character.
 * **MaxArmor**: The Max Armor of the Player (Max Armor is related to your Player stats, not your current character)
+***
+
+#### Conclusion
+We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.
