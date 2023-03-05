@@ -177,4 +177,39 @@ public class Main : Script
 5. Hit **F5** and the **_mainMenu** should now appear  
 ![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
 
+##### Adding Fix Player item 
+We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
+1. **Open** your **MainMenu.cs** file and replace it with the following 
+```C#
+using GTA;
 
+namespace Nuclei;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+            Game.Player.Character.Armor = Game.Player.MaxArmor;
+        });
+    }
+}
+```
+2. **Build** and **Reload** your script and hit **F5**  
+![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)
+
+####### Code Breakdown
+```C#
+AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+            Game.Player.Character.Armor = Game.Player.MaxArmor;
+        });
+````
+The **AddItem** **Method** defined in our MenuBase takes 3 arguments  
+**Title**: _Fix Player_  
+**Description**: _Restores Player's Health and Armor back to full._  
+**Action**: _() => { someCode }_  
+**Note**: _Actions can perform any code blocks, it can call a method directly ```() => FixPlayer()``` or it can call many methods and do any other task at one call ```() => { FixPlayer(); Notification.Show("Player Fixed!"); }```
