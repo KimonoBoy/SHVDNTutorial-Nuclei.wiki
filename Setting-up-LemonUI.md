@@ -18,4 +18,4 @@ We've already implemented **ScriptHookVDotNet** using **NuGet Package Manager**,
 Once **installed** ensure that the **LemonUI** is properly implemented by **clicking** the **Reference Arrow** in the **Solution Explorer**
 ![image](https://user-images.githubusercontent.com/126190439/222960468-15c29ff2-0105-4d2c-ba5f-5c9a267299d4.png)
 
-Congratulations, **LemonUI** is now correctly installed. 
+Congratulations, **LemonUI** is now implemented.
