@@ -220,7 +220,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-#### Adding the rest NativeItem Methods to the MenuBase
+#### Adding NativeCheckboxItem & NativeListItem Methods
 We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
 
 #### Adding Invincible Checkbox Item
