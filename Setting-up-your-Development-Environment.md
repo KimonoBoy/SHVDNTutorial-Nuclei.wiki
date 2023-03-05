@@ -50,7 +50,6 @@ I prefer to use the latest stable version of C# for all of my projects. You don'
 **C#** is now updated to the latest version.  
 
 ## Integrating ScriptHookVDotNet in Visual Studio
-# Visual Studio and NuGet Packages
 We’re almost there, but in order for our IDE to understand our ScriptHookVDotNet library, we need to add some reference to it – there are a few ways to add reference to external libraries, but we’ll use something called **NuGet Package Manager** which is a built in tool for **Visual Studio**.
 
 ### Implementing ScriptHookVDotNet Library
