@@ -1,7 +1,7 @@
 # First Mod Menu
 In this section we'll set up our very first menu.
 
-## The Code
+## Main Class
 First let's create a class called **Main.cs** this can be considered our entry point for our mod.  
 
 1. In your **Solution Explorer**, **right-click** on **Class1.cs** and select **Delete** (or select it and hit **Del**)  
@@ -38,4 +38,79 @@ namespace Nuclei;
 
 Where your class is surrounded by curly braces ```{}``` - if you want to update to the latest **C#** version, go to [Update C# to latest version](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support), but you don't have to, just make sure you add the ```{}``` in your code, if you don't.
 
-See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)
+See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)  
+
+## The Code
+Below is my code shown. Write the same in your **Main.cs** file.
+
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using LemonUI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    ObjectPool _pool = new ObjectPool();
+    NativeMenu _menu = new NativeMenu("Nuclei", "Main Menu");
+    public Main()
+    {
+        _pool.Add(_menu);
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        _pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5)
+        {
+            _menu.Visible = !_menu.Visible;
+        }
+    }
+}
+```
+1. **Build** the script (**CTRL + SHIFT + B**)
+2. **Reload** the script in **GTA V** by pressing **Insert** or whatever key you've set.
+3. Hit **F5** and you should now see the following menu appear
+![image](https://user-images.githubusercontent.com/126190439/222964862-7bad66f9-2ff8-47eb-8b3d-f442a81bebdb.png)  
+
+### Breakdown
+Let's have a look at what's going on here.
+
+```C#
+public class Main : Script
+```  
+In **C#** we can extend other classes/objects by the **:** operator. We're basically telling our **Main** class that whatever this **Script** class can do, we want to do as well.
+***
+```C#
+private readonly NativeMenu _menu = new("Nuclei", "Main Menu");
+```  
+The **NativeMenu** is a class from the **LemonUI** framework - the **NativeMenu** is the menu we're displaying on screen.  
+***
+```C#
+private readonly ObjectPool _pool = new();
+```  
+The **ObjectPool** is also part of the **LemonUI** library. You can define a bunch of different **Object Pools**, each **Pool** can hold different **LemonUI** items, such as **Menus** or other elements. Consider the **ObjectPool** to be a collection of elements.  
+***
+```C#
+_pool.Add(_menu);
+```
+Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool **_pool** we've mentioned ealier.
+
+***
+
+```C#
+    private void OnTick(object sender, EventArgs e)
+    {
+        _pool.Process();
+    }
+```
+We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered soon) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. **Short Note**: _The Tick is a continious Loop which runs, at average, between 60 times a second. Making menu interaction fluid._
