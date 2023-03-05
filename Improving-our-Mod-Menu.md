@@ -74,8 +74,7 @@ public abstract class MenuBase : NativeMenu
         // anonymous method to handle the event
         item.Activated += (sender, args) =>
         {
-            if (action != null)
-                action();
+            action?.Invoke();
         };
 
         Add(item);
@@ -85,3 +84,9 @@ public abstract class MenuBase : NativeMenu
 ```  
 
 ##### Code Breakdown
+All that new stuff happening here, huh?! I'll break it down for you.
+
+```C#
+Pool.Add(this);
+``` 
+The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the **Pool** 
