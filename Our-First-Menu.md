@@ -233,6 +233,8 @@ Now we have defined our item, we have also defined it's functionality, so all th
 #### Conclusion
 We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.  
 
+***
+
 ### Checkbox Item
 The Checkbox Item is used to Toggle a function on or off. It can be either Checked or Unchecked and our code should respond accordingly.
 
