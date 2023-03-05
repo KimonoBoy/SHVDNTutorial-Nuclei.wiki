@@ -190,3 +190,8 @@ public class Main : Script
 }
 ```
 #### Code Breakdown
+```C#
+private readonly NativeItem _itemFixPlayer = new("Fix Player", "Restores Player's Health and Armor.");
+```  
+We're creating a new **NativeItem** with a variable name called **_itemFixPlayer** (PS: in C#, this is called instantiation), we define a **Title**: _Fix Player_ and a **Description** _Restores Player's Health and Amor. 
+***  
