@@ -211,3 +211,11 @@ This is another **Event**, this **Event** is called whenever the selected item i
         Game.Player.Character.Armor = Game.Player.MaxArmor;
     }
 ```
+So when the Item is activated, call the above. The above code does the following:
+* **Game**: Is refering to the Game.
+* **Player**: Is refering to the Player (You)
+* **Character**: Is refering to the character the Player (You) is currently playing on. (Also known as the **Ped**)
+* **Health**: The current Health of your character.
+* **MaxHealth**: The maximum Health capacity this character has.
+* **Armor**: The current Armor of your character.
+* **MaxArmor**: The Max Armor of the Player (Max Armor is related to your Player stats, not your current character)
