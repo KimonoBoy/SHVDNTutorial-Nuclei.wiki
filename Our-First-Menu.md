@@ -143,7 +143,7 @@ This is a KeyEvent, we'll cover more about **Events** later, for now, just know 
 ***  
 
 ## Adding an Item to our menu
-We can Toggle our menu on and off, but it doesn't really do anything. Let's start adding items to the menu. There are a bunch of different items, we'll go through them all, but let's create the simplest of them all first.
+We can Toggle our menu on and off, but it doesn't really do anything. Let's start adding items to the menu. There are a bunch of different items, we'll go through them all.
 
 ### NativeItem
 The NativeItem is an item that contains a Title, OPTIONAL: AltTitle, OPTIONAL: Description, and which can only be activated. It's not a toggle and cannot be turned on or off.
@@ -189,3 +189,4 @@ public class Main : Script
     }
 }
 ```
+#### Code Breakdown
