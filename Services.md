@@ -9,7 +9,7 @@ In your **Services/Player** folder create a new class **PlayerService.cs**
 ![image](https://user-images.githubusercontent.com/126190439/223262604-8dceb820-670e-4f12-a0b6-a616a5096f32.png)  
 
 ### Interfaces
-Interfaces are "classes" with no functionality, they cannot be instantiated and do absolutely nothing - however they can define a blueprint for key features of the class deriving from it. Everything defined inside a **Interface**, the **class** inheriting from it must implement their own version of it  
+Interfaces are "classes" with no functionality, they cannot be instantiated and do absolutely nothing - however they can define a blueprint for key features of the class deriving from it. Everything defined inside a **Interface** must be implemented by the **class** inheriting from it  
 
 It's easier to grasp with an example
 
@@ -48,4 +48,6 @@ public class PlayerService : IPlayerService
 ![image](https://user-images.githubusercontent.com/126190439/223260861-a61171bc-3386-4b85-9186-b9ef20508cf3.png)  
 
 #### Conclusion
-So the **Interface** defines the blueprint and the class implements the functionality of this blueprint.
+So the **Interface** defines the blueprint and the class implements the functionality of this blueprint.  
+
+### Implementation
