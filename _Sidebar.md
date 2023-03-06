@@ -59,7 +59,7 @@
       * [NativeListItem<T>](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#nativelistitem)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-3)  
       * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#sub-menus)  
-        * [Code Breakdown]()  
+        * [PlayerMenu as Submenu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#playermenu-as-submenu)    
 * [File Structure]
 * [Services]  
 * [Extension Methods]  
