@@ -52,10 +52,12 @@
     * [Making our Abstract MenuBase functional](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#making-our-menubase-functional)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#making-our-menubase-functional)  
       * [Creating a Menu using the new MenuBase class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#creating-a-menu-using-the-new-menubase-class)  
-      * [Adding NativeItem to our MenuBase](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#adding-fix-player-item)  
+      * [NativeItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#adding-fix-player-item)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-1)  
       * [NativeCheckboxItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#invincible-checkbox-item)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-2)  
+      * [NativeListItem<T>](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#nativelistitem)  
+        * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-3)  
 * [Services]
 * [Enums]
 * [Custom Events]  
