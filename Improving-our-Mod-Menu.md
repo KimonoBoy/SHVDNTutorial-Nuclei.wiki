@@ -181,6 +181,13 @@ public class Main : Script
 5. Hit **F5** and the **_mainMenu** should now appear  
 ![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
 
+###### Code Breakdown
+Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
+```C#
+MenuBase.Pool.Process();
+```
+Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
+
 ##### Adding Fix Player item 
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
 1. **Open** your **MainMenu.cs** file and replace it with the following 
