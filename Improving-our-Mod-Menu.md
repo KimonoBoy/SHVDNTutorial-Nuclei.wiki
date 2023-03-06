@@ -418,3 +418,13 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
             Game.Player.WantedLevel = item;
         });
 ```
+
+***
+
+```C#
+(item, index) =>
+        {
+            Game.Player.WantedLevel = item;
+        }
+```
+This is another action call, this time the action takes two arguments - the item and the index of the item. The **Item** can be any type we define, the index will always represent the position of the item in the list.
