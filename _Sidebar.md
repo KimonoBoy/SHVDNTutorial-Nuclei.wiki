@@ -60,6 +60,7 @@
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-3)  
       * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#sub-menus)  
         * [Code Breakdown]()  
+* [File Structure]
 * [Services]  
 * [Extension Methods]  
 * [Enums]
