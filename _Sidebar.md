@@ -60,6 +60,7 @@
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-3)  
       * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#sub-menus)  
         * [PlayerMenu as Submenu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#playermenu-as-submenu)    
+        * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-5)  
 * [File Structure]
 * [Services]  
 * [Extension Methods]  
