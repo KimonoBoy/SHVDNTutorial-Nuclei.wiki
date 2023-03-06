@@ -9,6 +9,7 @@ An abstract class, in **C#**, is a class which cannot be instantiated - meaning 
 You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)  
 
 ## Actions
+We'll also begin using Actions when defining our items.
 Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
 
 ### Abstract Menu Class
