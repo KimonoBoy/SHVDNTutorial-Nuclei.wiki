@@ -552,4 +552,74 @@ public abstract class MenuBase : NativeMenu
         return subMenuItem;
     }
 ```
-We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS** at last we return the item (so that we can reference it later, if needed)
+We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
+
+###### PlayerMenu as SubMenu
+1. Create a new class **PlayerMenu.cs**
+2. Move the three items from the **MainMenu.cs** into the **PlayerMenu.cs** like so they look like the following  
+**MainMenu.cs**
+```C#
+namespace Nuclei;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddPlayerMenu();
+    }
+
+    private void AddPlayerMenu()
+    {
+        var playerMenu = new PlayerMenu("Player", "Everything associated with the Player and its Character.");
+        AddMenu(playerMenu);
+    }
+}
+```
+
+**PlayerMenu.cs**
+```C#
+using GTA;
+using GTA.UI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public class PlayerMenu : MenuBase
+{
+    public PlayerMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+            Game.Player.Character.Armor = Game.Player.MaxArmor;
+        });
+
+        AddCheckbox("Invincible", "Set the Player Invincible.", false,
+            @checked => { Game.Player.Character.IsInvincible = @checked; });
+
+        AddListItem("Wanted Level", "Adjust Player's Wanted Level.",
+            (item, index) => { Game.Player.WantedLevel = item; }, 0, 1, 2, 3, 4, 5);
+    }
+}
+```
+3. **Build** and **Reload** and your Menu should now look like the following  
+![image](https://user-images.githubusercontent.com/126190439/223232796-8d75db90-e0c1-46fc-b6c5-1430e059de47.png)  
+![image](https://user-images.githubusercontent.com/126190439/223232920-24c811ef-9683-4f0a-b235-a843d941e02c.png)  
+
+See how powerful our MenuBase is actually becoming?  
+
+###### Code Breakdown  
+For the **PlayerMenu** we basically just moved everything from the **MainMenu** to it. Nothing really changed here. So let's just have a look at our **MainMenu**
+
+```C#
+var playerMenu = new PlayerMenu("Player", "Everything associated with the Player and its Character.");
+```
+We instantiate a new **PlayerMenu**, which derives from our **MenuBase**, just like the **MainMenu** also does  
+
+```C#
+AddMenu(playerMenu);
+```
+We call the **AddMenu** (defined in our **MenuBase**) which takes one parameter/argument of type **MenuBase** and since **PlayerMenu** is derived from **MenuBase** it's considered a valid argument and can therefore be passed in.
+
+###### Conclusion
+We've set up a basic Abstract Menu Class that other Menus can derive from, this allows us to split responsibility between **Menus** while keep their overall structure equal. This is just the beginning, we'll further improve our Menu and it's behavior as we go.
