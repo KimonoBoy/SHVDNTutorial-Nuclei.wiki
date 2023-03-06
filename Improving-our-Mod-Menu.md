@@ -8,6 +8,9 @@ An abstract class, in **C#**, is a class which cannot be instantiated - meaning 
 
 You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)  
 
+## Actions
+Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
+
 ### Abstract Menu Class
 1. **Add** a new Class named **MenuBase** to your **Project**
 2. **Copy** and **Paste** the code below into your new class  
