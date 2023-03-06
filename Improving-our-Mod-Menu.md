@@ -410,4 +410,11 @@ Meaning that this would yield the same result
             Game.Player.WantedLevel = item;
         }, 0, 1, 2, 3, 4, 5);
 ```
-
+Making the ```<int>``` redundant. However, if you create the **NativeListItem** with no items added on instantiation and you want to **Add** the items later, maybe when clicking a button, you have to explicitly define the type of values the array can hold. For instance  
+```C#
+        // The type <int> must be explicitly defined.
+        AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
+        {
+            Game.Player.WantedLevel = item;
+        });
+```
