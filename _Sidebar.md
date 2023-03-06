@@ -58,6 +58,8 @@
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-2)  
       * [NativeListItem<T>](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#nativelistitem)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-3)  
+      * [Sub Menus]()
+        * [Code Breakdown]()
 * [Services]
 * [Enums]
 * [Custom Events]  
