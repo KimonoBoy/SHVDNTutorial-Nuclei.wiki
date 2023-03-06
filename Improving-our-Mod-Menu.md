@@ -361,7 +361,8 @@ public abstract class MenuBase : NativeMenu
         return item;
     }
 }
-```
+```  
+
 **T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the **MainMenu.cs** and type in the following  
 ```C#
 using GTA;
@@ -387,6 +388,26 @@ public class MainMenu : MenuBase
         }, 0, 1, 2, 3, 4, 5);
     }
 }
-```
-Now the type of **T** becomes an **int**  
+```  
+
 ![image](https://user-images.githubusercontent.com/126190439/222993089-b6190d35-b496-49a6-b2bf-d343a0b5ffe2.png)
+
+###### Code Breakdown
+
+```C#
+        AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
+        {
+            Game.Player.WantedLevel = item;
+        }, 0, 1, 2, 3, 4, 5);
+```
+```<int>``` specifies the type, in this case an **int** - the type of **T** from the **MenuBase.cs** is now defined as an **int** for this specific List Item.
+**Note**: _You might not have to explicitly define the type inside ```<int>```, the compiler can infere what **Type** the values of the list item are once they are specified ```0, 1, 2, 3, 4, 5```._  
+
+Meaning that this would yield the same result  
+```C#
+        AddListItem("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
+        {
+            Game.Player.WantedLevel = item;
+        }, 0, 1, 2, 3, 4, 5);
+```
+
