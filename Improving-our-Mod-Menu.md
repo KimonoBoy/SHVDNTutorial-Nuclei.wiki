@@ -554,7 +554,7 @@ public abstract class MenuBase : NativeMenu
 ```
 We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
 
-###### PlayerMenu as SubMenu
+##### PlayerMenu as SubMenu
 1. Create a new class **PlayerMenu.cs**
 2. Move the three items from the **MainMenu.cs** into the **PlayerMenu.cs** like so they look like the following  
 **MainMenu.cs**
