@@ -146,4 +146,32 @@ public class PlayerScript : Script
     }
 }
 ```  
-**Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable. In short: Ticks is an event that is updated each frame, meaning roughly 60 times per second._
+**Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable. In short: Ticks is an event that is updated each frame, meaning roughly 60 times per second._  
+4. Update your **PlayerMenu.cs** class to reflect the changes, by passing the state of the item to the **PlayerService**  
+```C#
+using GTA;
+using Nuclei.Services.Player;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Menus.Player;
+
+public class PlayerMenu : MenuBase
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
+        {
+            // Implemented later
+        });
+
+        AddCheckbox("Invincible", "Set the Player Invincible.", false,
+            @checked => { _playerService.SetInvincible(@checked); });
+
+        AddListItem("Wanted Level", "Adjust Player's Wanted Level.",
+            (item, index) => { _playerService.SetWantedLevel(item); }, 0, 1, 2, 3, 4, 5);
+    }
+}
+```  
+With this code, our Menu Class references the **PlayerService.Instance**, we then set the **State** of the **PlayerService** through the **PlayerMenu** and our **PlayerScript** performs the logic depending on the state of the **PlayerService** - we can also send updates back to the menu from the **PlayerScript** to reflect the changes in the **PlayerService**, we'll cover that later.
