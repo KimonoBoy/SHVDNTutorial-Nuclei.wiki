@@ -19,6 +19,6 @@ public interface IPlayerService
     void SetWantedLevel(int wantedLevel);
 }
 ```  
-**PlayerService.cs**
+**PlayerService.cs**  
 Your **PlayerService** now complains about not implementing all **Interface Members** so implement them by putting your cursor at the red suickly line, wait for the **icon** to the left to appear, click it and select **Implement Missing Members**
 2. I
