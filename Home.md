@@ -12,6 +12,9 @@ The aim of Nuclei and its accompanying wiki is to educate and assist individuals
   * Arrays and Collections  
 * Coffee
 
-You can learn more about all of the above at: [C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/) - there are also videos to help you get started.
+You can learn more about all of the above at: [C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/) - there are also videos to help you get started.  
+
+### Note
+Please note that this is still under development and some of the links may not be functional. The information presented on each Wiki page is just a preliminary draft. If you wish to see the complete Wiki, please wait for the official release of the Mod Menu.
 
 [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
