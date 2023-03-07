@@ -5,7 +5,7 @@ To create an event, you first declare a delegate, which is like a blueprint for 
 
 You can learn more about events at [Events & Delegates](https://learn.microsoft.com/en-us/dotnet/csharp/events-overview)  
 
-## Our First Custom Event
+## Our First Event
 We'll create a very basic **Custom Event** that notifies the **PlayerScript** class when the **Fix Player** item has been activated, and then the **PlayerScript** class will react on this and **Restore Player Health and Armor**  
 
 1. **Add** the following code to your **IPlayerService.cs** class  
