@@ -51,3 +51,4 @@ public class PlayerService : IPlayerService
 So the **Interface** defines the blueprint and the class implements the functionality of this blueprint.  
 
 ### Implementation
+The **Service** main purpose in our case is to just 
