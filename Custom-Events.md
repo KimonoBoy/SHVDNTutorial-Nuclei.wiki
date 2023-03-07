@@ -11,9 +11,13 @@ We'll create a very basic **Custom Event** that notifies the **PlayerScript** cl
 1. **Add** the following code to your **IPlayerService.cs** class  
 **IPlayerService.cs**  
 ```C#
+using System;
+
+namespace Nuclei.Services.Player;
+
 public interface IPlayerService
 {
-    event EventHandler FixPlayerActivated;
+    event EventHandler PlayerFixed;
     void FixPlayer();
     void SetInvincible(bool isInvincible);
     void SetWantedLevel(int wantedLevel);
