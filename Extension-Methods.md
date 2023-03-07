@@ -5,4 +5,75 @@ You can read more about Extension Methods at [Extension Methods](https://learn.m
 
 To get a better understanding of **Extension Methods** let's go through an example  
 
-## Example of a Extension Method
+## Example of a TeleportToBlip Entity Extension
+1. **Create** a new file called **EntityExtensions.cs** in your **Helpers/Extensions** folder  
+
+![image](https://user-images.githubusercontent.com/126190439/223432707-47656046-118d-4828-bf76-925d08e6209b.png)  
+
+2. **Update** the **EntityExtensions.cs** with the following  
+**EntityExtensions.cs**
+```C#
+using System.Linq;
+using GTA;
+using GTA.Math;
+
+namespace Nuclei.Helpers.ExtensionMethods;
+
+public static class EntityExtensions
+{
+    /// <summary>
+    ///     Teleport to a map blip.
+    /// </summary>
+    /// <param name="entity">The entity to teleport.</param>
+    /// <param name="blipSprite">The blip to teleport to. (e.g. BlipSprite.Waypoint)</param>
+    /// <returns>Whether or not the teleport was successful.</returns>
+    public static bool TeleportToBlip(this Entity entity, BlipSprite blipSprite)
+    {
+        var blip = World
+            .GetAllBlips()
+            .FirstOrDefault(b => b.Sprite == blipSprite);
+
+        if (blip == null) return false;
+
+        var blipPos = blip.Position;
+        var zCoords = 0.0f;
+
+        entity.Position = new Vector3(blipPos.X, blipPos.Y, zCoords);
+        Script.Wait(200);
+
+        if (entity.IsInWater) return true;
+
+        var antiFreezeCounter = 0;
+
+        while (entity.Position.Z < World.GetGroundHeight(entity.Position) ||
+               World.GetGroundHeight(entity.Position) == 0)
+        {
+            antiFreezeCounter++;
+            entity.Position = new Vector3(entity.Position.X, entity.Position.Y, zCoords += 3.0f);
+
+            if (antiFreezeCounter <= 20) continue;
+            Script.Yield();
+            antiFreezeCounter = 0;
+        }
+
+        return true;
+    }
+}
+```
+We'll break down how this **Teleport Script** works at a later time, for now we'll only care about the extension part.
+
+### Code Breakdown
+```C#
+public static class EntityExtensions
+```
+Defines a **Static* class named **EntityExtensions**  
+
+```C#
+ public static bool TeleportToBlip(this Entity entity, BlipSprite blipSprite)
+```  
+Here we use the **static** again, this is needed for creating an extension method as described in the [Extension Methods](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods) mentioned earlier, we use the **this** keyword before the parameter to tell that the **class/object** we wish to extend is of type **Entity**  
+
+### Result
+In **ScriptHookVDotNet** **Entity** is a **Super-/Parent Class**, and **Sub-/Children classes** derive from this **Entity** for instance the **Vehicle**, **Ped** and **Prop** are all children of **Entity** meaning they share the same functionality +their own extensions, this means that the **TeleportToBlip** method can now be called from **Peds, Vehicles and Props** like so  
+**Ped**: _e.g. ```Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);```_
+**Vehicle**: _ e.g. ```Game.Player.Character.CurrentVehicle.TeleportToBlip(BlipSprite.Waypoint);```_
