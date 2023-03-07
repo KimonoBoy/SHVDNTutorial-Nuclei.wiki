@@ -75,5 +75,5 @@ Here we use the **static** again, this is needed for creating an extension metho
 
 ### Result
 In **ScriptHookVDotNet** **Entity** is a **Super-/Parent Class**, and **Sub-/Children classes** derive from this **Entity** for instance the **Vehicle**, **Ped** and **Prop** are all children of **Entity** meaning they share the same functionality +their own extensions, this means that the **TeleportToBlip** method can now be called from **Peds, Vehicles and Props** like so  
-**Ped**: _e.g. ```Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);```_
-**Vehicle**: _ e.g. ```Game.Player.Character.CurrentVehicle.TeleportToBlip(BlipSprite.Waypoint);```_
+**Ped**: _e.g._ ```Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);```  
+**Vehicle**: _e.g._ ```Game.Player.Character.CurrentVehicle.TeleportToBlip(BlipSprite.Waypoint);```    
