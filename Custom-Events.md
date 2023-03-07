@@ -54,14 +54,14 @@ public class PlayerService : IPlayerService
     /// <summary>
     ///   An event that is invoked when the player is fixed.
     /// </summary>
-    public event EventHandler FixPlayerActivated;
+    public event EventHandler PlayerFixed;
 
     /// <summary>
     ///     A method that fixes the player.
     /// </summary>
     public void FixPlayer()
     {
-        FixPlayerActivated?.Invoke(this, EventArgs.Empty);
+        PlayerFixed?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
