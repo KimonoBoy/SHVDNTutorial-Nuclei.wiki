@@ -3,10 +3,11 @@ In C#, an enum (short for enumeration) is a value type that is used to represent
 
 You can read more about Enums at [Enums](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/enum)  
 
-## Optimizing Code with Enums
-Let's start by making a very simple **Enum** collection called **MenuTitles** - this collection holds all the **Titles** of our **Menus** e.g. **MainMenu**, **PlayerMenu** or any other menu.  
+## Organizing Code with Enums
+Let's start by making a very simple **Enum** collection called **MenuTitles** - this collection holds all the **Titles** of our **Menus** e.g. **MainMenu**, **PlayerMenu** or any other menu. Just tag along, you'll see very soon why this is a powerful way to organize and improve code readability  
 
 1.  **Create** a new file and replace it with the following content  
+**MenuTitles.cs**
 ```C#
 namespace Nuclei.Enums;
 
@@ -17,4 +18,126 @@ public enum MenuTitles
     VehicleMenu,
     WeaponMenu,
 }
+```  
+
+2. **Update** the **SubTitles** of each **Menu** to use the **Enum** values instead  
+**Main.cs**
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using Nuclei.Enums;
+using Nuclei.UI.Menus.Abstracts;
+using MainMenu = Nuclei.UI.Menus.MainMenu;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    private readonly MainMenu _mainMenu = new(MenuTitles.Main.ToString(), "The main menu of Nuclei.");
+
+    public Main()
+    {
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        MenuBase.Pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
+    }
+}
 ```
+```C#
+private readonly MainMenu _mainMenu = new(MenuTitles.Main.ToString(), "The main menu of Nuclei.");
+```
+We call the **MenuTitles.MainMenu** and then **.ToString()** to convert the value to a string.  
+
+**MainMenu.cs**
+```C#
+using Nuclei.UI.Menus.Abstracts;
+using Nuclei.UI.Menus.Player;
+
+namespace Nuclei.UI.Menus;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddPlayerMenu();
+    }
+
+    private void AddPlayerMenu()
+    {
+        var playerMenu = new PlayerMenu(MenuTitles.Player.ToString(), "Everything associated with the Player and its Character.");
+        AddMenu(playerMenu);
+    }
+}
+```  
+We did the same as we did in the **Main.cs** file.  
+
+3. **Build** and **Test** your update and you should see the same result as  
+
+![image](https://user-images.githubusercontent.com/126190439/223576306-bf02ac1a-6f69-40a8-8cb8-fc3f2b8b530a.png)  
+
+### Adding Description to Enums
+We can give **Enums** descriptions - e.g. for the **Player** "Everything associated with the Player and its Character.", let's have a look  
+1. **Update** your **MenuTitles.cs** to the following  
+```C#
+using System.ComponentModel;
+
+namespace Nuclei.Enums;
+
+public enum MenuTitles
+{
+    [Description("One Menu to Rule them all.")]
+    Main,
+    [Description("Everything associated with the Player and its Character.")]
+    Player,
+    [Description("Everything associated with Vehicles.")]
+    Vehicle,
+    [Description("Everything associated with Weapons.")]
+    Weapon
+}
+```  
+
+2. **Create** a new file inside **Helpers/ExtensionMethods** named **EnumExtensions.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/223578254-2a9cc7bb-85bf-4c90-8802-682e07225b81.png)  
+
+3. **Update** it with the following code  
+```C#
+using System;
+using System.ComponentModel;
+using System.Linq;
+
+namespace Nuclei.Helpers.ExtensionMethods;
+
+public static class EnumExtensions
+{
+    /// <summary>
+    ///     Gets the description Attribute value associated with the enum.
+    ///     If no description attribute is found, the enum.ToString() value is returned.
+    /// </summary>
+    /// <param name="enum">The enum to get the description attribute from.</param>
+    /// <returns>The description of the enum.</returns>
+    public static string GetDescription(this Enum @enum)
+    {
+        var genericEnumType = @enum.GetType();
+        var memberInfo = genericEnumType.GetMember(@enum.ToString());
+        if (memberInfo.Length > 0)
+        {
+            var attributes = memberInfo[0].GetCustomAttributes(typeof(DescriptionAttribute), false);
+            if (attributes.Any()) return ((DescriptionAttribute)attributes.ElementAt(0)).Description;
+        }
+
+        return string.Empty;
+    }
+}
+```  
+**Note**: _The **Wiki** for this code will be updated at a later time, just add it._
