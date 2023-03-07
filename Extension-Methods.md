@@ -134,4 +134,4 @@ Now when you **Reload** your mod, place a **Waypoint** on your map and hit **CTR
 **Note**: _Later we'll be making a TeleportScript class that can determine whether the **Entity** to teleport is either a **Vehicle** or a **Character** - we will remove the **Teleport** from the **PlayerScript** as **Teleporting** really has nothing to do with the **Player Character** but rather an **Entity** as we want the **Teleport** method to be applicable to all **Entities**_  
 
 #### Conclusion
-We've created a simple **Teleport Method** (which we'll cover later) using **Extension Methods** - 
+We've created a simple **Teleport Method** (which we'll cover later) using **Extension Methods** - we learned how the **Extension Methods** can improve the functionality of a class from outside the class. We'll cover more about **Extension Methods** later, but for now just know that they can help us do things in certain situations.
