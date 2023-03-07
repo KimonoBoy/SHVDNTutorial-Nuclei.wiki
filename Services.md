@@ -146,4 +146,4 @@ public class PlayerScript : Script
     }
 }
 ```  
-**Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable._
+**Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable. In short: Ticks is an event that is updated each frame, meaning roughly 60 times per second._
