@@ -63,9 +63,9 @@
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-5)  
 * [File Structure](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/File-Structure)  
 * [Services](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services)  
+* [Custom Events] 
 * [Extension Methods]  
 * [Enums]
-* [Custom Events]  
 
 [Improving Functionality]
 * [Native Calls]
