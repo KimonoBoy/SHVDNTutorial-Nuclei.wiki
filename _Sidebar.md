@@ -62,7 +62,7 @@
         * [PlayerMenu as Submenu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#playermenu-as-submenu)    
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-5)  
 * [File Structure](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/File-Structure)  
-* [Services]  
+* [Services](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services)  
 * [Extension Methods]  
 * [Enums]
 * [Custom Events]  
