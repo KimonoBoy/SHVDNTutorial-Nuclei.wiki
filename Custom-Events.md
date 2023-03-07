@@ -110,4 +110,101 @@ public class PlayerMenu : MenuBase
             (item, index) => { _playerService.SetWantedLevel(item); }, 0, 1, 2, 3, 4, 5);
     }
 }
+```  
+4. Now we need to handle the logic associated with calling the **FixPlayer()** method in our service  
+```C#
+using System;
+using GTA;
+using Nuclei.Services.Player;
+
+namespace Nuclei.Scripts.Player;
+
+public class PlayerScript : Script
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerScript()
+    {
+        Tick += OnTick;
+        _playerService.PlayerFixed += OnPlayerFixed;
+    }
+
+    private void OnPlayerFixed(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        Invincible();
+        AdjustWantedLevel();
+    }
+
+    private void AdjustWantedLevel()
+    {
+        Game.Player.WantedLevel = _playerService.WantedLevel;
+    }
+
+    private void Invincible()
+    {
+        Game.Player.Character.IsInvincible = _playerService.IsInvincible;
+    }
+}
+```  
+### Code Breakdown
+**IPlayerService.cs**
+```C#
+event EventHandler PlayerFixed;
+void FixPlayer();
 ```
+The interface defines the **Methods** and the **events** all derived classes should implement  
+
+**PlayerService.cs**
+```C#
+    /// <summary>
+    ///   An event that is invoked when the player is fixed.
+    /// </summary>
+    public event EventHandler PlayerFixed;
+
+    /// <summary>
+    ///     A method that invokes the `PlayerFixed` event.
+    /// </summary>
+    public void FixPlayer()
+    {
+        PlayerFixed?.Invoke(this, EventArgs.Empty);
+    }
+```  
+The **PlayerService** implements the **event** and the **Method** that invokes the **event**
+
+**PlayerMenu.cs**
+```C#
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.",
+            () => { _playerService.FixPlayer(); });
+```
+The **PlayerMenu** calls the **FixPlayer()** method from the **PlayerService** when the item is **Activated**
+
+**PlayerScript.cs**
+```C#
+    public PlayerScript()
+    {
+        Tick += OnTick;
+        _playerService.PlayerFixed += OnPlayerFixed;
+    }
+
+    private void OnPlayerFixed(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+```
+The **PlayerScript** subscribes to the event ```_playerService.PlayerFixed += OnPlayerFixed```, basically saying that when the **_playerService.PlayerFixed** event is happening (in this case it's triggered when the **FixPlayer()** method is called), respond with the following  
+```C#
+    private void OnPlayerFixed(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+```  
+
+In short - **PlayerMenu** calls the **FixPlayer()** method from the **PlayerService**, the **FixPlayer()** **Method** triggers the **PlayerFixed** **event**, the **PlayerScript** listens on the **event** for changes, when changes is registered it performs something **OnPlayerFixed**
