@@ -106,4 +106,44 @@ namespace Nuclei.Services.Player
         }
     }
 }
-```
+```  
+2. In your **Scripts/Player** folder create a new file called **PlayerScript.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/223366811-d5c20811-1342-4f92-a185-0478c72cabab.png)  
+
+This **Script** is responsible for handling everything related to the **Player**  
+3. Add the following code to the **PlayerScript.cs**  
+```C#
+using System;
+using GTA;
+using Nuclei.Services.Player;
+
+namespace Nuclei.Scripts.Player;
+
+public class PlayerScript : Script
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerScript()
+    {
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        Invincible();
+        AdjustWantedLevel();
+    }
+
+    private void AdjustWantedLevel()
+    {
+        Game.Player.WantedLevel = _playerService.WantedLevel;
+    }
+
+    private void Invincible()
+    {
+        Game.Player.Character.IsInvincible = _playerService.IsInvincible;
+    }
+}
+```  
+**Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable._
