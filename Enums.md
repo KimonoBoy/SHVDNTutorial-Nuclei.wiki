@@ -140,4 +140,65 @@ public static class EnumExtensions
     }
 }
 ```  
-**Note**: _The **Wiki** for this code will be updated at a later time, just add it._
+**Note**: _The **Wiki** for this code will be updated at a later time, just add it._  
+
+4. Now update the description of **MainMenu** inside **Main.cs** and **PlayerMenu** inside **MainMenu.cs** to **MenuTitles.Name.GetDescription()** like so  
+
+**Main.cs**
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using Nuclei.Enums;
+using Nuclei.UI.Menus.Abstracts;
+using MainMenu = Nuclei.UI.Menus.MainMenu;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    private readonly MainMenu _mainMenu = new(MenuTitles.Main.ToString(), MenuTitles.Main.GetDescription());
+
+    public Main()
+    {
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        MenuBase.Pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
+    }
+}
+```  
+
+**MainMenu.cs**
+```C#
+using Nuclei.Enums;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.UI.Menus.Abstracts;
+using Nuclei.UI.Menus.Player;
+
+namespace Nuclei.UI.Menus;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+        AddPlayerMenu();
+    }
+
+    private void AddPlayerMenu()
+    {
+        var playerMenu = new PlayerMenu(MenuTitles.Player.ToString(),
+            MenuTitles.Player.GetDescription());
+        AddMenu(playerMenu);
+    }
+}
+```  
+
