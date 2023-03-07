@@ -207,4 +207,4 @@ The **PlayerScript** subscribes to the event ```_playerService.PlayerFixed += On
     }
 ```  
 
-In short - **PlayerMenu** calls the **FixPlayer()** method from the **PlayerService**, the **FixPlayer()** **Method** triggers the **PlayerFixed** **event**, the **PlayerScript** listens on the **event** for changes, when changes is registered it performs something **OnPlayerFixed**
+In short - **PlayerMenu** calls the **FixPlayer()** method from the **PlayerService**, the **FixPlayer()** **Method** triggers the **PlayerFixed** **event**, the **PlayerScript** listens on the **event** for changes, when changes is registered it handles the **event** and perform some action, in this case **OnPlayerFixed**
