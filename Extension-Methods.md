@@ -76,4 +76,62 @@ Here we use the **static** again, this is needed for creating an extension metho
 ### Result
 In **ScriptHookVDotNet** **Entity** is a **Super-/Parent Class**, and **Sub-/Children classes** derive from this **Entity** for instance the **Vehicle**, **Ped** and **Prop** are all children of **Entity** meaning they share the same functionality +their own extensions, this means that the **TeleportToBlip** method can now be called from **Peds, Vehicles and Props** like so  
 **Ped**: _e.g._ ```Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);```  
-**Vehicle**: _e.g._ ```Game.Player.Character.CurrentVehicle.TeleportToBlip(BlipSprite.Waypoint);```    
+**Vehicle**: _e.g._ ```Game.Player.Character.CurrentVehicle.TeleportToBlip(BlipSprite.Waypoint);```  
+
+Replace your **PlayerScript.cs** with the following  
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.Services.Player;
+using Keys = System.Windows.Forms.Keys;
+
+namespace Nuclei.Scripts.Player;
+
+public class PlayerScript : Script
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerScript()
+    {
+        Tick += OnTick;
+        KeyDown += OnKeyDown;
+        _playerService.PlayerFixed += OnPlayerFixed;
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.T && e.Control)
+            Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);
+    }
+
+    private void OnPlayerFixed(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        Invincible();
+        AdjustWantedLevel();
+    }
+
+    private void AdjustWantedLevel()
+    {
+        Game.Player.WantedLevel = _playerService.WantedLevel;
+    }
+
+    private void Invincible()
+    {
+        Game.Player.Character.IsInvincible = _playerService.IsInvincible;
+    }
+}
+```  
+
+Now when you **Reload** your mod, place a **Waypoint** on your map and hit **CTRL + T**, your **Character** will be moved to the new position.  
+**Note**: _Later we'll be making a TeleportScript class that can determine whether the **Entity** to teleport is either a **Vehicle** or a **Character** - we will remove the **Teleport** from the **PlayerScript** as **Teleporting** really has nothing to do with the **Player** but rather an **Entity**  
+
+#### Conclusion
+We've created a **Simple Teleport Method** (which we'll cover later) using **Extension Methods** - 
