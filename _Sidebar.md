@@ -68,6 +68,7 @@
 * [Enums]
 
 [Improving Functionality]
+* [LINQ-Expressions]
 * [Native Calls]
 * [Ticks Explained]  
 * [Custom Timers]
