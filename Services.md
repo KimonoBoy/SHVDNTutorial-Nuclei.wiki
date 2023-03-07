@@ -174,4 +174,7 @@ public class PlayerMenu : MenuBase
     }
 }
 ```  
-With this code, our Menu Class references the **PlayerService.Instance**, we then set the **State** of the **PlayerService** through the **PlayerMenu** and our **PlayerScript** performs the logic depending on the state of the **PlayerService** - we can also send updates back to the menu from the **PlayerScript** to reflect the changes in the **PlayerService**, we'll cover that later.
+With this code, our Menu Class references the **PlayerService.Instance**, we then set the **State** of the **PlayerService** through the **PlayerMenu** and our **PlayerScript** performs the logic depending on the state of the **PlayerService** - we can also send updates back from the **PlayerScript** to the **PlayerService** and then reflect the changes in the **PlayerMenu**, we'll cover that later.
+
+## Conclusion
+We've set up a **Service**, a **Script** and a **Menu** - now the **UI** communicates with the **Service** and the **Service** with the **Script** and vice versa. We'll further improve this layer communication as we continue our developing process.
