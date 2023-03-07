@@ -48,7 +48,7 @@ public class PlayerService : IPlayerService
 ![image](https://user-images.githubusercontent.com/126190439/223260861-a61171bc-3386-4b85-9186-b9ef20508cf3.png)  
 
 #### Conclusion
-So the **Interface** defines the structure of each class derived from it, and the class is the blueprint, when instantiating the class we're  the functionality of this blueprint.  
+So the **Interface** defines the structure of each class derived from it, and the class is the blueprint, when instantiating the class we're making the actual object and the functionality of this blueprint.  
 
 ### Implementation
 The **Service** main purpose in our case is to just handle and update states - it will only serve as a layer between the **Scripts** and their associated **Menus** but will perform no logic.
