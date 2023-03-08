@@ -65,7 +65,7 @@
 * [Services](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services)  
 * [Custom Events](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Custom-Events)  
 * [Extension Methods](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods)  
-* [Enums]
+* [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 
 [Improving Functionality]
 * [LINQ-Expressions]
