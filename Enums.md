@@ -292,17 +292,4 @@ Just like we did with **GetDescription()** we're extending the **Enum** with the
         var titleToRegex = Regex.Replace(title,
             "(?<=[a-zA-Z])(?=[0-9])|(?<=[0-9])(?=[A-Z])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ");
 ```
-First we take the Enum and convert it to a string.  
-
-The Regex.Replace() method is used to replace substrings in a string that match a specified pattern with another string. In this example, the first argument to Regex.Replace() is the string to be transformed (the string representation of the input enum), and the second argument is the pattern to match. The pattern being used in this example is a complex regular expression. It uses four separate regex patterns joined together by the | symbol, which acts as an OR operator. The (?<=) and (?=) syntax is called a "lookbehind" and "lookahead" respectively, and they define positive lookbehind and lookahead assertions.  
-
-The four patterns are:
-
-(?<=[a-zA-Z])(?=[0-9]): matches the boundary between a letter and a number.
-(?<=[0-9])(?=[A-Z]): matches the boundary between a number and a capital letter.
-(?<=[a-z])(?=[A-Z]): matches the boundary between a lowercase letter and a capital letter.
-(?<=[A-Z])(?=[A-Z][a-z]): matches the boundary between a capital letter and a sequence of two characters where the first is a capital letter and the second is a lowercase letter.  
-
-Each of these patterns matches the boundary between two types of characters, and when the Regex.Replace() method is called, it inserts a space character at each matched boundary. This transforms the input string into a more readable form.  
-
-To put it simply: The method splits the string into separate words when it encounters a transition from a capital letter to a lowercase letter, for example "Milk And Honey". It also splits the string into separate words when numbers are present, such as in "Milk 01 And Honey 20".  
+The method takes an enum and turns it into a string. It then uses a complex regular expression pattern to split the string into separate words where it sees a transition from a capital letter to a lowercase letter (e.g. "Milk And Honey") or when numbers are present (e.g. "Milk 01 And Honey 20"). This results in a more readable form of the original string.
