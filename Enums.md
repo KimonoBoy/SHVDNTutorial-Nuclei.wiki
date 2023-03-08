@@ -205,3 +205,14 @@ public class MainMenu : MenuBase
 }
 ```  
 
+![image](https://user-images.githubusercontent.com/126190439/223864303-8609a993-296f-4e6a-804a-7e4ddbacc728.png)  
+
+This doesn't seem like much yet, it's pretty much the same, yeah? You'll see why this is smart, once we updated a bit more of our code. Keep going, you're doing good!!  
+
+### Beautify our Enum Titles
+Imagine having an Enum named **FixPlayer** or **SpawnVehicle**, or the **PedHash.AmandaTownley** (Which is also a Enum) we ofcourse would like to represent this in a meaningful way in our menu - so that we'll get the following **Titles** displayed instead  
+**FixPlayer**: _Fix Player_  
+**SpawnVehicle**: _Spawn Vehicle_  
+**AmandaTownley**: _Amanda Townley_  
+
+You get the point. 
