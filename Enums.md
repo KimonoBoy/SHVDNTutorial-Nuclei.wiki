@@ -216,3 +216,93 @@ Imagine having an Enum named **FixPlayer** or **SpawnVehicle**, or the **PedHash
 **AmandaTownley**: _Amanda Townley_  
 
 You get the point. 
+
+#### Regular Expressions (Regex)
+A regular expression (Regex) is a sequence of characters that define a search pattern. It's mainly used for pattern matching with strings, or string matching, "search and replace" functions, and data validation. 
+
+In addition to simple string matching, regular expressions can also be used to match more complex patterns. For example, you could use the following pattern to match all email addresses in a given text:  
+
+```C#
+/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g
+```  
+
+You can learn about Regular Expressions here [Regular Expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference)  
+
+**Note**: _Regular Expressions is a very powerful tool, but also (in my opinion) a very complex subject, I do not expect you to understand any of it. So while I will cover the code used next, you don't have to learn anything about Regular Expressions, there are a lot of tools out there to help you generate Regular Expressions._
+
+#### Using Regular Expressions to Beautify our Enums
+Let's create another **Extension Method** in our **EnumExtensionMethods** like so  
+```C#
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace Nuclei.Helpers.ExtensionMethods;
+
+public static class EnumExtensions
+{
+    /// <summary>
+    ///     Takes an enum and convert it to a more suitable text string.
+    ///     e.g. "MyEnumValue01Cool" becomes "My Enum Value 01 Cool"
+    /// </summary>
+    /// <param name="enum">The enum to convert to a pretty string.</param>
+    /// <returns>A pretty string.</returns>
+    public static string ToPrettyString(this Enum @enum)
+    {
+        var title = @enum.ToString();
+
+        // Split the title string into readable words.
+        var titleToRegex = Regex.Replace(title,
+            "(?<=[a-zA-Z])(?=[0-9])|(?<=[0-9])(?=[A-Z])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ");
+
+        return titleToRegex;
+    }
+
+    /// <summary>
+    ///     Gets the description Attribute value associated with the enum.
+    ///     If no description attribute is found, the enum.ToString() value is returned.
+    /// </summary>
+    /// <param name="enum">The enum to get the description attribute from.</param>
+    /// <returns>The description of the enum.</returns>
+    public static string GetDescription(this Enum @enum)
+    {
+        var genericEnumType = @enum.GetType();
+        var memberInfo = genericEnumType.GetMember(@enum.ToString());
+        if (memberInfo.Length > 0)
+        {
+            var attributes = memberInfo[0].GetCustomAttributes(typeof(DescriptionAttribute), false);
+            if (attributes.Any()) return ((DescriptionAttribute)attributes.ElementAt(0)).Description;
+        }
+
+        return string.Empty;
+    }
+}
+```  
+##### Code Breakdown
+```C#
+public static string ToPrettyString(this Enum @enum)
+```
+Just like we did with **GetDescription()** we're extending the **Enum** with the **this** keyword and marking the **Method** as **static**  
+
+```C#
+        var title = @enum.ToString();
+
+        // Split the title string into readable words.
+        var titleToRegex = Regex.Replace(title,
+            "(?<=[a-zA-Z])(?=[0-9])|(?<=[0-9])(?=[A-Z])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ");
+```
+First we take the Enum and convert it to a string.  
+
+The Regex.Replace() method is used to replace substrings in a string that match a specified pattern with another string. In this example, the first argument to Regex.Replace() is the string to be transformed (the string representation of the input enum), and the second argument is the pattern to match. The pattern being used in this example is a complex regular expression. It uses four separate regex patterns joined together by the | symbol, which acts as an OR operator. The (?<=) and (?=) syntax is called a "lookbehind" and "lookahead" respectively, and they define positive lookbehind and lookahead assertions.  
+
+The four patterns are:
+
+(?<=[a-zA-Z])(?=[0-9]): matches the boundary between a letter and a number.
+(?<=[0-9])(?=[A-Z]): matches the boundary between a number and a capital letter.
+(?<=[a-z])(?=[A-Z]): matches the boundary between a lowercase letter and a capital letter.
+(?<=[A-Z])(?=[A-Z][a-z]): matches the boundary between a capital letter and a sequence of two characters where the first is a capital letter and the second is a lowercase letter.  
+
+Each of these patterns matches the boundary between two types of characters, and when the Regex.Replace() method is called, it inserts a space character at each matched boundary. This transforms the input string into a more readable form.  
+
+To put it simply: The method splits the string into separate words when it encounters a transition from a capital letter to a lowercase letter, for example "Milk And Honey". It also splits the string into separate words when numbers are present, such as in "Milk 01 And Honey 20".  
