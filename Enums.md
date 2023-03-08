@@ -292,4 +292,416 @@ Just like we did with **GetDescription()** we're extending the **Enum** with the
         var titleToRegex = Regex.Replace(title,
             "(?<=[a-zA-Z])(?=[0-9])|(?<=[0-9])(?=[A-Z])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ");
 ```
-The method takes an enum and turns it into a string. It then uses a complex regular expression pattern to split the string into separate words where it sees a transition from a capital letter to a lowercase letter (e.g. "Milk And Honey") or when numbers are present (e.g. "Milk 01 And Honey 20"). This results in a more readable form of the original string.
+The method takes an enum and turns it into a string. It then uses a complex regular expression pattern to split the string into separate words where it sees a transition from a capital letter to a lowercase letter (e.g. "Milk And Honey") or when numbers are present (e.g. "Milk 01 And Honey 20"). This results in a more readable form of the original string.  
+
+#### Updating our MenuBase
+We'll define a new **Constructor** that takes an **Enum** as parameter, rather than **SubTitle** and **Description** - we can keep the old **Constructor** as well  
+
+1. **Copy** and **Paste** the following code in **MenuBase.cs**  
+
+```C#
+using System;
+using GTA.UI;
+using LemonUI;
+using LemonUI.Menus;
+using Nuclei.Helpers.ExtensionMethods;
+
+namespace Nuclei.UI.Menus.Abstracts;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    ///     The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : base("Nuclei", @enum.ToPrettyString(), @enum.GetDescription())
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string title, string description = "", Action action = null)
+    {
+        var item = new NativeItem(title, description);
+
+        // anonymous method to handle the event
+        item.Activated += (sender, args) => { action?.Invoke(); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string title, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(title, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string title, string description = "", Action<T, int> action = null,
+        params T[] items)
+    {
+        var item = new NativeListItem<T>(title, description, items);
+        item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new submenu and associated item to the menu.
+    /// </summary>
+    /// <param name="subMenu">The Sub Menu to add.</param>
+    /// <returns>The item associated with the sub menu.</returns>
+    protected NativeSubmenuItem AddMenu(MenuBase subMenu)
+    {
+        var subMenuItem = AddSubMenu(subMenu);
+        subMenuItem.AltTitle = "Menu";
+        subMenuItem.AltTitleFont = Font.ChaletComprimeCologne;
+        return subMenuItem;
+    }
+}
+```  
+
+2. **Update** your **MainMenu.cs**  
+```C#
+using System;
+using Nuclei.Enums;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.UI.Menus.Abstracts;
+using Nuclei.UI.Menus.Player;
+
+namespace Nuclei.UI.Menus;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(Enum @enum) : base(@enum)
+    {
+        AddPlayerMenu();
+    }
+
+    private void AddPlayerMenu()
+    {
+        var playerMenu = new PlayerMenu(MenuTitles.Player);
+        AddMenu(playerMenu);
+    }
+}
+```  
+
+3. **Update** your **PlayerMenu.cs**  
+
+```C#
+using System;
+using Nuclei.Services.Player;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Menus.Player;
+
+public class PlayerMenu : MenuBase
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerMenu(Enum @enum) : base(@enum)
+    {
+        AddItem("Fix Player", "Restores Player's Health and Armor back to full.",
+            () => { _playerService.FixPlayer(); });
+
+        AddCheckbox("Invincible", "Set the Player Invincible.", false,
+            @checked => { _playerService.SetInvincible(@checked); });
+
+        AddListItem("Wanted Level", "Adjust Player's Wanted Level.",
+            (item, index) => { _playerService.SetWantedLevel(item); }, 0, 1, 2, 3, 4, 5);
+    }
+}
+```  
+
+4. **Update** your **Main.cs**  
+
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using Nuclei.Enums;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.UI.Menus.Abstracts;
+using MainMenu = Nuclei.UI.Menus.MainMenu;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    private readonly MainMenu _mainMenu = new(MenuTitles.Main);
+
+    public Main()
+    {
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        MenuBase.Pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
+    }
+}
+```  
+
+![image](https://user-images.githubusercontent.com/126190439/223872676-5a17bba9-293c-4db7-b88f-47caf54adcb2.png)  
+
+##### Code Breakdown
+
+**MenuBase.cs**
+```C#
+protected MenuBase(Enum @enum) : base("Nuclei", @enum.ToPrettyString(), @enum.GetDescription())
+```
+We've defined a new **Constructor** which takes an **enum** as a parameter, we then use the **@enum.ToPrettyString()** to define the **SubTitle** and **@enum.GetDescription()** to define the description. This means that all our **Menus** can now be defined by an associated **Enum**.
+
+**MainMenu.cs and PlayerMenu.cs**
+```C#
+ public MainMenu(Enum @enum) : base(@enum)
+    {
+        AddPlayerMenu();
+    }
+```  
+We've also updated our two **Menus** to reflect this change, now these menus can be generated simply by adding the **Enum** as the parameter. The current example is very basic, but think about how we can organize and make item & menu creation so much easier (Yes, we will apply the same to the different items in our MenuBase) - so for e.g. the **PlayerMenu** we could have a **Enum** collection named **PlayerTitles.cs** and define all functions associated with the **Player (and character)** and a description, and then when we add an item we only have to specify an **Enum** rather than typing out the **Title** and **Description** making our code much more manageable. 
+
+**Update** your **MenuBase.cs** to the following  
+
+```C#
+using System;
+using GTA.UI;
+using LemonUI;
+using LemonUI.Menus;
+using Nuclei.Helpers.ExtensionMethods;
+
+namespace Nuclei.UI.Menus.Abstracts;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    ///     The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : base("Nuclei", @enum.ToPrettyString(), @enum.GetDescription())
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string title, string description = "", Action action = null)
+    {
+        var item = new NativeItem(title, description);
+
+        // anonymous method to handle the event
+        item.Activated += (sender, args) => { action?.Invoke(); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///   Adds a new item to the menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(Enum @enum, Action action = null)
+    {
+        return AddItem(@enum.ToPrettyString(), @enum.GetDescription(), action);
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string title, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(title, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///   Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="defaultValue">The default checked state of the checkbox.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(Enum @enum, bool defaultValue = false, Action<bool> action = null)
+    {
+        return AddCheckbox(@enum.ToPrettyString(), @enum.GetDescription(), defaultValue, action);
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string title, string description = "", Action<T, int> action = null,
+        params T[] items)
+    {
+        var item = new NativeListItem<T>(title, description, items);
+        item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///  Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(Enum @enum, Action<T, int> action = null, params T[] items)
+    {
+        return AddListItem(@enum.ToPrettyString(), @enum.GetDescription(), action, items);
+    }
+
+    /// <summary>
+    ///     Adds a new submenu and associated item to the menu.
+    /// </summary>
+    /// <param name="subMenu">The Sub Menu to add.</param>
+    /// <returns>The item associated with the sub menu.</returns>
+    protected NativeSubmenuItem AddMenu(MenuBase subMenu)
+    {
+        var subMenuItem = AddSubMenu(subMenu);
+        subMenuItem.AltTitle = "Menu";
+        subMenuItem.AltTitleFont = Font.ChaletComprimeCologne;
+        return subMenuItem;
+    }
+}
+``` 
+
+##### Implementing the items
+
+1. In your Enums folder create a new class named **PlayerTitles.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/223874626-564afb7b-6dd1-4309-a00b-3747fddf03f1.png)
+
+2. Add the following Enums to **PlayerTitles**  
+```C#
+using System.ComponentModel;
+
+namespace Nuclei.Enums;
+
+public enum PlayerTitles
+{
+    [Description("Restores Player's Health and Armor.")]
+    FixPlayer,
+    [Description("Set the Player Invincible.")]
+    Invincible,
+    [Description("Adjust Player's Wanted Level.")]
+    WantedLevel
+}
+```
+
+Update your **PlayerMenu.cs** to the following  
+```C#
+using System;
+using Nuclei.Enums;
+using Nuclei.Services.Player;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Menus.Player;
+
+public class PlayerMenu : MenuBase
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerMenu(Enum @enum) : base(@enum)
+    {
+        AddItem(PlayerTitles.FixPlayer,
+            () => { _playerService.FixPlayer(); });
+
+        AddCheckbox(PlayerTitles.Invincible, false,
+            @checked => { _playerService.SetInvincible(@checked); });
+
+        AddListItem(PlayerTitles.WantedLevel,
+            (item, index) => { _playerService.SetWantedLevel(item); }, 0, 1, 2, 3, 4, 5);
+    }
+}
+``` 
+See how we can now keep our **Menus** really clean? 
