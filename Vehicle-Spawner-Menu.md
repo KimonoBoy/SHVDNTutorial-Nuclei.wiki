@@ -7,7 +7,8 @@ We'll use our knowledge to implement a **Vehicle Spawner Menu**
 ### The Menu
 
 1. In your **UI/Menus** folder create a new folder **Vehicle** and inside that folder create the following two files: **VehicleMenu.cs** and **VehicleSpawnerMenu**  
-![image](https://user-images.githubusercontent.com/126190439/224044972-a0fbb074-5225-4da4-bfa8-8c0c46d30224.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/224077038-088ffdd9-8eab-447e-b45a-7f09d8454be6.png)  
 
 2. Make both classes extend our **MenuBase** and implement the missing members like so  
 
