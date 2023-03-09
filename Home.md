@@ -17,4 +17,6 @@ You can learn more about all of the above at: [C# Documentation](https://learn.m
 ### Note
 Please note that this is still under development and some of the links may not be functional. The information presented on each Wiki page is just a preliminary draft. If you wish to see the complete Wiki, please wait for the official release of the Mod Menu.
 
+Also note that some of the things I covered was written using Resharper. Gonna have to revisit these areas, expecting newcomers not to have Resharper installed and won't expect people to pay for it - so we'll use the Visual Studio build in tools instead.
+
 [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
