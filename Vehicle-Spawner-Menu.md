@@ -126,4 +126,85 @@ If successful your menu should look like the following
 
 ![image](https://user-images.githubusercontent.com/126190439/224047459-426b5615-5a6f-4b4c-bb9f-48c570b16067.png)  
 
+6. **Create** another folder called **VehicleSpawner** and move your **VehicleSpawnerMenu.cs** to the newly created folder  
+
+![image](https://user-images.githubusercontent.com/126190439/224051108-ae75128f-c88b-4ab4-9782-29db327aaca8.png)  
+
+**Note**: _Remember to change the namespace of the **VehicleSpawnerMenu** after moving it_ ```namespace Nuclei.UI.Vehicle.VehicleSpawner;```
+
+7. **Create** another **Menu** inside your **VehicleSpawner** folder, this time we want to create one that represents a **Vehicle Class** e.g. **Super**, **Sports**, **SUV**, etc - this **Menu** should be considered a **Shared** menu that can be **Shared** between each **Vehicle Class** - let's name it **VehicleClassMenu.cs**  
+![image](https://user-images.githubusercontent.com/126190439/224051524-5d7efe40-e4b9-4ec3-83c0-621400bff774.png)
+
+8. In your **VehicleSpawnerMenu.cs** **Copy** and **Paste** the following (we'll break down the code later)  
+```C#
+using System;
+using GTA;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Vehicle.VehicleSpawner;
+
+public class VehicleSpawnerMenu : MenuBase
+{
+    public VehicleSpawnerMenu(Enum @enum) : base(@enum)
+    {
+        GenerateVehicleClassMenus();
+    }
+
+    private void GenerateVehicleClassMenus()
+    {
+        foreach (VehicleClass vehicleClass in Enum.GetValues(typeof(VehicleClass)))
+        {
+            var vehicleClassMenu = new VehicleClassMenu(vehicleClass);
+            var vehicleClassItem = AddMenu(vehicleClassMenu);
+        }
+    }
+}
+```
+
+9. In your **VehicleClassMenu.cs** **Copy** and **Paste** the following  
+```C#
+using System;
+using System.Linq;
+using GTA;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Vehicle.VehicleSpawner;
+
+public class VehicleClassMenu : MenuBase
+{
+    private readonly VehicleClass _vehicleClass;
+
+    public VehicleClassMenu(Enum @enum) : base(@enum)
+    {
+        _vehicleClass = (VehicleClass) @enum;
+        AddVehicles();
+    }
+
+    private void AddVehicles()
+    {
+        foreach (var vehicleHash in GTA.Vehicle.GetAllModelsOfClass(_vehicleClass).OrderBy(v => v.ToPrettyString()))
+        {
+            var itemSpawnVehicle = AddItem(vehicleHash, () =>
+            {
+                // Call the service here and spawn vehicle.
+            });
+        }
+    }
+}
+```
+
+Your **VehicleSpawnerMenu.cs** should now look like the following  
+
+![image](https://user-images.githubusercontent.com/126190439/224053042-ecb1312a-63a5-44d6-abd7-4476004dc173.png)  
+
+and each **VehicleClassMenu.cs** should now be filled with **Vehicles** of that **VehicleClass** like this  
+
+![image](https://user-images.githubusercontent.com/126190439/224053279-71c00c40-1673-45c6-9ebf-c626a0f5a096.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/224053391-e7a9fd98-b755-47f0-b939-12889a42f561.png)  
+
+Do you see the power of this?
+
+### Code Breakdown
 
