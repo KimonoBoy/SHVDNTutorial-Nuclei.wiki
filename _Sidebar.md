@@ -73,7 +73,8 @@
 * [LINQ-Expressions]
 * [Native Calls]
 * [Ticks Explained]  
-* [Custom Timers]
+* [Custom Timers]  
+* [Handling and Logging Errors and Exceptions]  
 * [Save & Load]
 
 [Completing the Mod]  
