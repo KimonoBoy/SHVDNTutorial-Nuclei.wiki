@@ -69,7 +69,7 @@
 * [Extension Methods](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods)  
 * [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
-* [Menu Toggle - To Always Display Latest Menu]()  
+* [Menu Toggle - To Always Display Latest Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle)  
 
 [Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
 * [LINQ-Expressions]
