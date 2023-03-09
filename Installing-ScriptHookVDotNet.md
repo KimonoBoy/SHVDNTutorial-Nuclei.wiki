@@ -22,7 +22,12 @@ Once downloaded, follow the installation process below.
    **ScriptHookVDotNet.asi** 
 2. **Locate** your **Grand Theft Auto V** folder (just like you did in the previous section of this guide).
 3. **Paste** the copied files into your **Grand Theft Auto V** folder.
-4. **Start** the game (**Story Mode**) and press the **F4** key. If you see a console appear, it means that you have installed **ScriptHookVDotNet** successfully.
+
+## Test
+1. **Start** the game (**Story Mode**)  
+2. **Press** the **F4** key.  
+
+If you see a console appear, it means that you have installed **ScriptHookVDotNet** successfully.
 
 To close the console hit **F4** again or **Escape**
 
