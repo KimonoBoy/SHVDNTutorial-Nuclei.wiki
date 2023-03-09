@@ -189,6 +189,7 @@ public class VehicleClassMenu : MenuBase
             {
                 // Call the service here and spawn vehicle.
             });
+            itemSpawnVehicle.Description = $"Spawn {vehicleHash.ToPrettyString()}";
         }
     }
 }
@@ -200,11 +201,7 @@ Your **VehicleSpawnerMenu.cs** should now look like the following
 
 and each **VehicleClassMenu.cs** should now be filled with **Vehicles** of that **VehicleClass** like this  
 
-![image](https://user-images.githubusercontent.com/126190439/224053279-71c00c40-1673-45c6-9ebf-c626a0f5a096.png)  
-
-![image](https://user-images.githubusercontent.com/126190439/224053391-e7a9fd98-b755-47f0-b939-12889a42f561.png)  
+![image](https://user-images.githubusercontent.com/126190439/224058840-55054fbb-b0d0-4a26-9fc5-801745947f3d.png)
 
 Do you see the power of this?
-
-### Code Breakdown
 
