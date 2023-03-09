@@ -37,3 +37,93 @@ public class VehicleSpawnerMenu : MenuBase
 }
 ```
 
+3. In our **MainMenu.cs** we'll create a new **Sub Menu** that is the **VehicleMenu** like so  
+
+```C#
+using System;
+using Nuclei.Enums;
+using Nuclei.UI.Menus.Abstracts;
+using Nuclei.UI.Menus.Player;
+using Nuclei.UI.Vehicle;
+
+namespace Nuclei.UI.Menus;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(Enum @enum) : base(@enum)
+    {
+        AddPlayerMenu();
+        AddVehicleMenu();
+    }
+
+    private void AddVehicleMenu()
+    {
+        var vehicleMenu = new VehicleMenu(MenuTitles.Vehicle);
+        AddMenu(vehicleMenu);
+    }
+
+    private void AddPlayerMenu()
+    {
+        var playerMenu = new PlayerMenu(MenuTitles.Player);
+        AddMenu(playerMenu);
+    }
+}
+```  
+
+3. In our **MenuTitles.cs** we add a new **MenuTitle** named **SpawnVehicle** and the **Description**: _Spawn any vehicle in the game._  
+
+```C#
+using System.ComponentModel;
+
+namespace Nuclei.Enums;
+
+public enum MenuTitles
+{
+    [Description("One Menu to Rule them all.")]
+    Main,
+
+    [Description("Everything associated with the Player and its Character.")]
+    Player,
+
+    [Description("Spawn Vehicles, Make Them Indestructible, Add Modifications and Much More")]
+    Vehicle,
+
+    [Description("Spawn any Vehicle in the game.")]
+    SpawnVehicle,
+
+    [Description("Everything associated with Weapons.")]
+    Weapon
+}
+```
+
+5. In our **VehicleMenu.cs** we create a new **VehicleSpawnerMenu** like so  
+
+```C#
+using System;
+using Nuclei.Enums;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Vehicle;
+
+public class VehicleMenu : MenuBase
+{
+    public VehicleMenu(Enum @enum) : base(@enum)
+    {
+        AddVehicleSpawnerMenu();
+    }
+
+    private void AddVehicleSpawnerMenu()
+    {
+        var vehicleSpawnerMenu = new VehicleSpawnerMenu(MenuTitles.SpawnVehicle);
+        AddMenu(vehicleSpawnerMenu);
+    }
+}
+```
+
+If successful your menu should look like the following  
+
+![image](https://user-images.githubusercontent.com/126190439/224047594-86d3c5a3-f6cd-468a-8ab3-197646fff8ed.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/224047459-426b5615-5a6f-4b4c-bb9f-48c570b16067.png)  
+
+
