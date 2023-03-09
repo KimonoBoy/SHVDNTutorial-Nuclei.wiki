@@ -67,7 +67,7 @@
 * [Extension Methods](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods)  
 * [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 
-[Improving Functionality]
+[Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
 * [LINQ-Expressions]
 * [Native Calls]
 * [Ticks Explained]  
