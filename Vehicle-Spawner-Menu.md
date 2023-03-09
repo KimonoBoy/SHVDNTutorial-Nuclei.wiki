@@ -1,5 +1,5 @@
 # Using what we've learned to our advantage
-In this section, we will demonstrate how to iterate through collections and create new sub-menus with relevant names using the techniques we have learned thus far. Specifically, we will create a "Spawn Vehicle Menu," which will be a sub-menu of our "Vehicle Menu," and we will utilize the string manipulation techniques discussed in the section on [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
+In this section, we will demonstrate how to iterate through collections and create new sub-menus with relevant names using the techniques we have learned thus far. Specifically, we will create a **Spawn Vehicle Menu**, which will be a sub-menu of our **Vehicle Menu**, and we will utilize the string manipulation techniques discussed in the section on [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 
 ## Implementing a Vehicle Spawner Menu
 1. In your **UI/Menus** folder create a new folder **Vehicle** and inside that folder create the following two files: **VehicleMenu.cs** and **VehicleSpawnerMenu**  
