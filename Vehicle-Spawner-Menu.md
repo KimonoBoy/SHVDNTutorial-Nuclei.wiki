@@ -6,7 +6,7 @@ We'll use our knowledge to implement a **Vehicle Spawner Menu**
 
 ### The Menu
 
-1. In your **UI/Menus** folder create a new folder **Vehicle** and inside that folder create the following two files: **VehicleMenu.cs** and **VehicleSpawnerMenu**  
+1. In your **UI/Menus** folder create a new folder **Vehicle** and inside that folder create the following two files: **VehicleMenu.cs** and **VehicleSpawnerMenu.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/224077038-088ffdd9-8eab-447e-b45a-7f09d8454be6.png)  
 
