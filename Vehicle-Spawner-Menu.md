@@ -299,6 +299,25 @@ We've setup a VehicleSpawnerMenu that triggers an **VehicleSpawned** event throu
 
 2. **Update** your **VehicleSpawnerScript** with the following code  
 ```C#
+using GTA;
+using Nuclei.Services.Vehicle.VehicleSpawner;
+
+namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
+
+public class VehicleSpawnerScript : Script
+{
+    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
+
+    public VehicleSpawnerScript()
+    {
+        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
+    }
+
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        SpawnVehicle(vehicleHash);
+    }
+
     /// <summary>
     ///     Spawns a Vehicle from the given VehicleHash.
     /// </summary>
@@ -320,6 +339,7 @@ We've setup a VehicleSpawnerMenu that triggers an **VehicleSpawned** event throu
         // Remove the model from resources.
         vehicleModel.MarkAsNoLongerNeeded();
     }
+}
 ```
 
 ![image](https://user-images.githubusercontent.com/126190439/224065315-00577f4c-ba2b-41ea-be11-9ad1afb7125e.png)
