@@ -342,5 +342,7 @@ public class VehicleSpawnerScript : Script
 }
 ```
 
+We're putting the functionality inside a **SpawnVehicle(VehicleHash vehicleHash)** method, because we want to use this method for other purposes as well, e.g. from a favorites list or when the player pushes a button  
+
 ![image](https://user-images.githubusercontent.com/126190439/224065315-00577f4c-ba2b-41ea-be11-9ad1afb7125e.png)
 
