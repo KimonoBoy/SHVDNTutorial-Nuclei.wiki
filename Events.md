@@ -1,4 +1,3 @@
-# Events
 In C#, events are a communication mechanism between objects, where one object (the publisher) notifies other objects (the subscribers) of something important. Events allow objects to communicate without being tightly coupled to each other.  
 
 To create an event, you first declare a delegate, which is like a blueprint for a function. The delegate defines the signature of the methods that will handle the event. Next, you declare an event based on that delegate. When the publisher raises the event, all of the subscribers are notified and their event handlers are executed.  
