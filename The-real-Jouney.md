@@ -24,7 +24,11 @@ Once **installed** ensure that the **LemonUI** is properly implemented by **clic
 Congratulations, **LemonUI** is now implemented.  
 
 # Creating a Simple Menu
-In this section we'll set up our very first menu.
+In this section we'll set up our very first menu. This menu will hold 4 items.  
+**FixPlayer** (NativeItem): _Fixes the Player's Health and Armor._  
+**Invincible** (NativeCheckboxItem): _Toggling the Player Invincible or Not._  
+**WantedLevel** (NativeListItem): _Adjusting the Player's Wanted Level._  
+**PlayerMenu** (NativeSubMenuItem): _An item to open up a SubMenu called PlayerMenu._  
 
 ## Main Class
 First let's create a class called **Main.cs** this can be considered our entry point for our mod.  
