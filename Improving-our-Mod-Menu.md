@@ -139,7 +139,7 @@ MenuBase.Pool.Process();
 
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-### Adding a Create NativeItem Method to our MenuBase
+### Adding a NativeItem Method to our MenuBase
 Let's start by adding a few key features to our **MenuBase** to make it more functional.
 
 ```C#
@@ -189,10 +189,12 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
-#### Code Breakdown
+#### Code Breakdown  
+
 ```C#
 protected NativeItem AddItem(string text, string description = "", Action action = null)
-```
+```  
+
 Something new is going on here - **parameters** with assigned values, these assigned values are the default values of e.g. description, if no value is specified when calling the method the parameter defaults to an empty string, the action defaults to null.  
 
 You can read more about optional parameters at [Named & Optional Parameters](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)  
@@ -211,22 +213,25 @@ You can read more about optional parameters at [Named & Optional Parameters](htt
         Add(item);
         return item;
     }
-```
+```  
+
 Above is the new **Method** we defined. This **Method** creates a new **NativeItem**, assigns an **Action** to the **Activated** **Event**, then adds the **NativeItem** to **this** (the **Menu**) and returns the **NativeItem**.  
 
 **Note**: _Anonymous Methods acts as normal Methods, except they aren't named and can't be accessed from anywhere else. You can learn more about **Anonymous Methods** at [Delegates and Anonymous Methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/delegate-operator)_   
 
 ```C#
 action?.Invoke();
-```
-Would yield the same result as
+```  
+
+Would yield the same result as  
+
 ```C#
 if (action != null)
    action();
 ```
 
 ### Adding an Item to our Menu using the AddItem Method defined in our MenuBase
-We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it to Fix the Player  
+We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it to Fix the Player  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
 
@@ -259,7 +264,8 @@ AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
             Game.Player.Character.Health = Game.Player.Character.MaxHealth;
             Game.Player.Character.Armor = Game.Player.MaxArmor;
         });
-````
+````  
+
 The **AddItem** **Method** defined in our MenuBase takes 3 arguments  
 
 **Title**: _Fix Player_  
@@ -278,7 +284,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 ```
 
 ### Adding NativeCheckboxItem to our MenuBase
-We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
+We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
 
 ```C#
     /// <summary>
