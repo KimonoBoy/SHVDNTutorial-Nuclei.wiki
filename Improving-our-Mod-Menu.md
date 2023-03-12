@@ -139,7 +139,7 @@ MenuBase.Pool.Process();
 
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-### Adding a NativeItem Method to our MenuBase
+### Implementing a NativeItem Method to our MenuBase
 Let's start by adding a few key features to our **MenuBase** to make it more functional.
 
 ```C#
@@ -230,7 +230,7 @@ if (action != null)
    action();
 ```
 
-### Implementing a NativeItem in our Menu using the AddItem Method
+### Using our AddItem Method in our Menu
 We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it to Fix the Player  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
@@ -283,7 +283,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-### Adding a NativeCheckboxItem to our MenuBase
+### Implementing a NativeCheckboxItem Method in our MenuBase
 We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
 
 ```C#
@@ -317,7 +317,7 @@ protected NativeCheckboxItem AddCheckbox(string text, string description = "", b
 
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-### Implementing a NativeCheckboxItem in our Menu using the AddCheckbox Method
+### Using our AddCheckbox Method in our Menu
 1. Go to **MainMenu.cs** and add the following  
 
 ```C#
@@ -349,7 +349,7 @@ public class MainMenu : MenuBase
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
-### Adding NativeListItem to our MenuBase
+### Implementing a AddListItem Method in our MenuBase
 The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
 
 In **MenuBase.cs**  
@@ -438,7 +438,7 @@ public abstract class MenuBase : NativeMenu
 
 **T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the 
 
-### Implementing a NativeListItem<T> in our Menu using the AddListItem<T> Method
+### Using our AddListItem<T> Method in our Menu
 ```C#
 using GTA;
 
@@ -505,7 +505,7 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
 
 This is another action call, this time the action takes two arguments - the item and the index of the item. The **Item** can be any type we define, the index will always represent the position of the item in the list.  
 
-### Adding Sub Menu Method to our MenuBase
+### Implementing AddMenu Method in our MenuBase
 Just like we did previously, we want to add Sub Menus to our Menu - we'll take a bit of a different aproach this time around, using our **MenuBase.cs** as the Sub Menu - this ensures that the style we apply for fonts and colors and what not will be the same for all menus created using this base class.  
 
 ```C#
@@ -620,7 +620,7 @@ public abstract class MenuBase : NativeMenu
 ```  
 We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
 
-### Implementing a Sub Menu in our Menu using the AddMenu Method
+### Using our AddMenu Method in our Menu
 1. Create a new class **PlayerMenu.cs**  
 
 2. Move the three items from the **MainMenu.cs** into the **PlayerMenu.cs** like so they look like the following  
