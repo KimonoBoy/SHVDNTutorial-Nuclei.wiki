@@ -1,15 +1,10 @@
 # Introduction
-We've set up a very basic mod menu. But as you can probably imagine, adding more and more sub menus, with lots of items in each, will make our code hard to read, maintain and update. We need to start thinking more abstract, and be more Objected Oriented, after all **C#** is a Object-Oriented-Programming language, meaning that responsibility should be split into smaller objects/classes.
-
-So before adding a bunch of features to our Mod Menu, we will define how a menu should behave and then create new menus using this blueprint.
-
+We've set up a very basic mod menu. But as you can probably imagine, adding more and more sub menus, with lots of items in each, will make our code hard to read, maintain and update. We need to start thinking more abstract, and be more Objected Oriented, after all **C#** is a Object-Oriented-Programming language, meaning that responsibility should be split into smaller objects/classes.  
+So before adding a bunch of features to our Mod Menu, we will define how a menu should behave and then create new menus using this blueprint.  
 ## Abstract Classes
-An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.  
-
-An abstract class can contain abstract methods, which are methods without an implementation, as well as concrete methods, which have a full implementation. When a class derives from an abstract class, it must provide an implementation for all of the abstract methods. If a class does not provide an implementation for an abstract method, it must also be declared as abstract.  
-
-You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)  
-
+An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.   
+An abstract class can contain abstract methods, which are methods without an implementation, as well as concrete methods, which have a full implementation. When a class derives from an abstract class, it must provide an implementation for all of the abstract methods. If a class does not provide an implementation for an abstract method, it must also be declared as abstract.   
+You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)   
 ## Actions
 We'll also begin using Actions when defining our items. An action in C# is a delegate that represents a void method. In other words, it's a block of code that can be executed when it's called, but it doesn't return any value. You can think of it as a task or a behavior that you want to perform.  
 
