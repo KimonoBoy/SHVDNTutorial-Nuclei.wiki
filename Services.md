@@ -57,7 +57,7 @@ public class PlayerService : IPlayerService
 
 2. Then select **Implement Interface**  
 
-![image](https://user-images.githubusercontent.com/126190439/223260861-a61171bc-3386-4b85-9186-b9ef20508cf3.png)  
+![image](https://user-images.githubusercontent.com/126190439/224557384-c9e90c3f-a13c-4515-b8b4-1037515530c3.png)  
 
 #### Conclusion
 So the **Interface** defines the structure of each class derived from it, and the class defines the logic associated with it.
