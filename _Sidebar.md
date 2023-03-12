@@ -113,6 +113,7 @@
   * [TeleportToBlip Entity Extension](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#example-of-a-teleporttoblip-entity-extension)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#code-breakdown)  
     * [Result](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#result)  
+      * [Test](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#testing)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#conclusion) 
 * [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
