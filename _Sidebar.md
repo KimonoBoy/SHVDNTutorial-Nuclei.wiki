@@ -6,6 +6,8 @@
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
 [Installing ScriptHookV](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)  
+* [Download](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#recommended-to-follow-this-curriculum)  
+* [Install](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#install)
 
 [Installing ScriptHookVDotNet](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet)  
 
