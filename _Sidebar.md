@@ -72,8 +72,8 @@
       * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-2)  
     * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#submenus)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-4)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-3)  
-    * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-4)  
+      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-3)   
+* [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-4)  
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
