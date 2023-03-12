@@ -225,7 +225,7 @@ if (action != null)
    action();
 ```
 
-### Adding Fix Player item 
+### Adding Fix Player to our Menu using AddItem Method
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
