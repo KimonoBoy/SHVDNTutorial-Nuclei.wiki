@@ -25,6 +25,7 @@ Congratulations, **LemonUI** is now implemented.
 
 # Creating a Simple Menu
 In this section we'll set up our very first menu. This menu will hold 4 items.  
+
 **FixPlayer** (NativeItem): _Fixes the Player's Health and Armor._  
 **Invincible** (NativeCheckboxItem): _Toggling the Player Invincible or Not._  
 **WantedLevel** (NativeListItem): _Adjusting the Player's Wanted Level._  
