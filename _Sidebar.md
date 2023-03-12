@@ -12,6 +12,9 @@
 
 [Installing ScriptHookVDotNet](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet)  
 * [Requirements](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#requirements)  
+* [Download](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#download)  
+* [Install](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#install)  
+* [Test](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#test)  
 
 [Setting up your Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)  
 * [What is a Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#development-environment)  
