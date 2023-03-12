@@ -182,7 +182,8 @@ This is a KeyEvent, we'll cover more about **Events** later, for now, just know 
     }
 ```
 
-***  
+### Conclusion
+We've setup the basics needed to Toggle a menu on or off. In the next section we'll add items to our menu and react to inputs such as activating an item or changing an items state (e.g. from unchecked to checked or selecting another value in a list)  
 
 ## Adding an Item to our menu
 We can Toggle our menu on and off, but it doesn't really do anything. Let's start adding items to the menu. There are a bunch of different items, we'll go through the most common ones.
