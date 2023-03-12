@@ -23,7 +23,7 @@ public interface IPlayerService
 }
 ```  
 **PlayerService.cs**  
-Your **PlayerService** now complains about not implementing all **Interface Members** so implement them by putting your cursor at the red suickly line, wait for the **icon** to the left to appear, click it and select **Implement Missing Members**  
+Your **PlayerService** now complains about not implementing all **Interface Members** so implement them by putting your cursor at the red suickly line, wait for the **icon** to the left to appear, click it and select **Implement Interface**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223398985-fb0bd79b-a4b2-417a-b829-07391e220b81.png)  
 
