@@ -145,7 +145,7 @@ MenuBase.Pool.Process();
 
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-### Adding a Method to our MenuBase to easily generate NativeItems
+#### Adding a Method to our MenuBase to easily generate NativeItems
 Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
 
 
@@ -197,7 +197,7 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
-#### Code Breakdown  
+##### Code Breakdown  
 
 **MenuBase.cs**
 ```C#
@@ -242,7 +242,7 @@ if (action != null)
    action();
 ```
 
-### Using our AddItem Method in our Menu
+#### Using our AddItem Method in our Menu
 We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it for the **FixPlayer** item.  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
@@ -270,7 +270,7 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)  
 
-#### Code Breakdown  
+##### Code Breakdown  
 **MainMenu.cs**
 ```C#
 AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
@@ -298,7 +298,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-### Adding a Method to our MenuBase to easily generate NativeCheckboxItems
+#### Adding a Method to our MenuBase to easily generate NativeCheckboxItems
 We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**, **Copy** and **Paste** the below code to your **MenuBase.cs**  
 
 **MenuBase.cs**
@@ -369,7 +369,7 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
-#### Code Breakdown
+##### Code Breakdown
 
 **MenuBase.cs**
 ```C#
@@ -396,7 +396,7 @@ public abstract class MenuBase : NativeMenu
 
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-### Using our AddCheckbox Method in our Menu
+#### Using our AddCheckbox Method in our Menu
 1. Go to **MainMenu.cs** and add the following  
 
 **MainMenu.cs**
@@ -425,11 +425,11 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
 
-#### Code Breakdown
+##### Code Breakdown
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
-### Adding a Method to our MenuBase to easily generate NativeListItems of type
+#### Adding a Method to our MenuBase to easily generate NativeListItems of type
 The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
 
 **MenuBase.cs**  
@@ -517,7 +517,7 @@ public abstract class MenuBase : NativeMenu
 
 **T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the 
 
-### Using our AddListItem<T> Method in our Menu
+#### Using our AddListItem<T> Method in our Menu
 **MainMenu.cs**
 ```C#
 using GTA;
@@ -547,7 +547,7 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222993089-b6190d35-b496-49a6-b2bf-d343a0b5ffe2.png)
 
-#### Code Breakdown
+##### Code Breakdown
 
 **MainMenu.cs**
 ```C#
@@ -586,7 +586,7 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
 
 This is another action call, this time the action takes two arguments - the item and the index of the item. The **Item** can be any type we define, the index will always represent the position of the item in the list.  
 
-### Implementing AddMenu Method in our MenuBase
+#### Implementing AddMenu Method in our MenuBase
 Just like we did previously, we want to add Sub Menus to our Menu - we'll take a bit of a different aproach this time around, using our **MenuBase.cs** as the Sub Menu - this ensures that the style we apply for fonts and colors and what not will be the same for all menus created using this base class.  
 
 **MenuBase.cs**
@@ -704,7 +704,7 @@ public abstract class MenuBase : NativeMenu
 
 We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
 
-### Using our AddMenu Method in our Menu
+#### Using our AddMenu Method in our Menu
 1. Create a new class **PlayerMenu.cs**  
 
 2. Move the three items from the **MainMenu.cs** into the **PlayerMenu.cs** like so they look like the following  
@@ -763,7 +763,7 @@ public class PlayerMenu : MenuBase
 
 See how powerful our MenuBase is actually becoming?  
 
-#### Code Breakdown  
+##### Code Breakdown  
 For the **PlayerMenu** we basically just moved everything from the **MainMenu** to it. Nothing really changed here. So let's just have a look at our **MainMenu**  
 
 **MainMenu.cs**
