@@ -45,7 +45,7 @@ protected MenuBase(string subtitle, string description) : base("Nuclei", subtitl
 
 **Note**: _You can learn more about **base** classes and **derived** classes at [base](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base)_  
 
-#### Making our MenuBase functional
+### Making our MenuBase functional
 Let's start by adding a few key features to our **MenuBase** to make it more functional.
 
 ```C#
@@ -95,7 +95,7 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
-##### Code Breakdown
+#### Code Breakdown
 All that new stuff happening here, huh?! I'll break it down for you.
 ```C#
 protected NativeItem AddItem(string text, string description = "", Action action = null)
@@ -143,7 +143,7 @@ if (action != null)
 
 ***
 
-##### Creating a Menu using the new MenuBase class
+#### Creating a Menu using the new MenuBase class
 1. **Create** a new **Class** called **MainMenu.cs**
 2. **Copy** and **Paste** the below code
 ```C#
@@ -189,14 +189,14 @@ public class Main : Script
 5. Hit **F5** and the **_mainMenu** should now appear  
 ![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
 
-###### Code Breakdown
+##### Code Breakdown
 Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
 ```C#
 MenuBase.Pool.Process();
 ```
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-##### Adding Fix Player item 
+#### Adding Fix Player item 
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
 1. **Open** your **MainMenu.cs** file and replace it with the following 
 ```C#
@@ -219,7 +219,7 @@ public class MainMenu : MenuBase
 2. **Build** and **Reload** your script and hit **F5**  
 ![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)
 
-###### Code Breakdown
+##### Code Breakdown
 ```C#
 AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
         {
@@ -239,7 +239,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-#### Adding NativeCheckboxItem & NativeListItem Methods
+### Adding NativeCheckboxItem & NativeListItem Methods
 We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
 
 #### NativeCheckboxItem
@@ -266,7 +266,7 @@ We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling
 ```
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-##### Invincible Checkbox Item
+#### Invincible Checkbox Item
 1. Go to **MainMenu.cs** and add the following 
 ```C#
 using GTA;
@@ -292,7 +292,7 @@ public class MainMenu : MenuBase
 ``` 
 ![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
 
-###### Code Breakdown
+##### Code Breakdown
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
