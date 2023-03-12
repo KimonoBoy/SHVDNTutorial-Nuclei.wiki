@@ -92,7 +92,7 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-6)  
     * [Using the AddListItem<T> Method](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#using-our-addlistitem-method-in-our-menu)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-7)  
-  * [Adding a Method to Generate SubMenus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#implementing-addmenu-method-in-our-menubase)  
+  * [Adding a Method to Generate SubMenus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#adding-a-method-to-generate-sub-menus)    
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-8)  
     * [Using the AddMenu Method](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#using-our-addmenu-method-in-our-menu)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown-9)  
