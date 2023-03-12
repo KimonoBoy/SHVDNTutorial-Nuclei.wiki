@@ -143,7 +143,7 @@ if (action != null)
 
 ***
 
-#### Creating a Menu using the new MenuBase class
+### Creating a Menu using the new MenuBase class
 1. **Create** a new **Class** called **MainMenu.cs**
 2. **Copy** and **Paste** the below code
 ```C#
@@ -189,7 +189,7 @@ public class Main : Script
 5. Hit **F5** and the **_mainMenu** should now appear  
 ![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
 
-##### Code Breakdown
+#### Code Breakdown
 Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
 ```C#
 MenuBase.Pool.Process();
@@ -239,10 +239,10 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-### Adding NativeCheckboxItem & NativeListItem Methods
+#### Adding NativeCheckboxItem & NativeListItem Methods
 We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
 
-#### NativeCheckboxItem
+##### NativeCheckboxItem
 ```C#
     /// <summary>
     ///     Adds a new checkbox item to the menu.
@@ -266,7 +266,7 @@ We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling
 ```
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-#### Invincible Checkbox Item
+##### Invincible Checkbox Item
 1. Go to **MainMenu.cs** and add the following 
 ```C#
 using GTA;
