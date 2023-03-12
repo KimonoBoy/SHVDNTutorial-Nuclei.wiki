@@ -26,6 +26,7 @@ With the above in mind, we'll create a **base** **Menu** which will be our **blu
 
 2. **Copy** and **Paste** the code below into your new class  
 
+**MenuBase.cs**
 ```C#
 using System;
 using LemonUI;
@@ -54,7 +55,7 @@ public abstract class MenuBase : NativeMenu
 
 ### Code Breakdown
 
-
+**MenuBase.cs**
 ```C#
 protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
 ```  
@@ -67,9 +68,11 @@ protected MenuBase(string subtitle, string description) : base("Nuclei", subtitl
 
 **Note**: _You can learn more about **base** classes and **derived** classes at [base](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base)_  
 
+**MenuBase.cs**
 ```C#
 Pool.Add(this);
 ``` 
+
 The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the static **Pool** we defined.  
 
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)_  
@@ -81,6 +84,7 @@ Using what we've created above to create our deriving **Menu**
 
 2. **Copy** and **Paste** the below code  
 
+**MainMenu.cs**
 ```C#
 namespace Nuclei;
 
@@ -94,6 +98,7 @@ public class MainMenu : MenuBase
 
 3. **Change** the **Main.cs** class to look like the following  
 
+**Main.cs**
 ```C#
 using System;
 using System.Windows.Forms;
@@ -133,6 +138,7 @@ public class Main : Script
 
 Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
 
+**Main.cs**
 ```C#
 MenuBase.Pool.Process();
 ```  
@@ -142,6 +148,8 @@ Unlike before, we are calling the **.Pool** directly from our **MenuBase** class
 ### Adding a Method to our MenuBase to easily generate NativeItems
 Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
 
+
+**MenuBase.cs**
 ```C#
 using System;
 using LemonUI;
@@ -191,6 +199,7 @@ public abstract class MenuBase : NativeMenu
 
 #### Code Breakdown  
 
+**MenuBase.cs**
 ```C#
 protected NativeItem AddItem(string text, string description = "", Action action = null)
 ```  
@@ -199,6 +208,7 @@ Something new is going on here - **parameters** with assigned values, these assi
 
 You can read more about optional parameters at [Named & Optional Parameters](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)  
 
+**MenuBase.cs**
 ```C#
     protected NativeItem AddItem(string text, string description = "", Action action = null)
     {
@@ -219,12 +229,14 @@ Above is the new **Method** we defined. This **Method** creates a new **NativeIt
 
 **Note**: _Anonymous Methods acts as normal Methods, except they aren't named and can't be accessed from anywhere else. You can learn more about **Anonymous Methods** at [Delegates and Anonymous Methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/delegate-operator)_   
 
+**MenuBase.cs**
 ```C#
 action?.Invoke();
 ```  
 
 Would yield the same result as  
 
+**MenuBase.cs**
 ```C#
 if (action != null)
    action();
@@ -235,6 +247,7 @@ We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Me
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
 
+**MainMenu.cs**
 ```C#
 using GTA;
 
@@ -257,7 +270,8 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)  
 
-#### Code Breakdown
+#### Code Breakdown  
+**MainMenu.cs**
 ```C#
 AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
         {
@@ -276,6 +290,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 
 **Note**: _Actions can perform any code blocks, it can call a method directly ```() => FixPlayer()``` or it can call many methods and do any other task at one call_  
 
+**MainMenu.cs**
 ```C#
 () => { 
     FixPlayer(); 
@@ -284,9 +299,53 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 ```
 
 ### Adding a Method to our MenuBase to easily generate NativeCheckboxItems
-We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
+We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**, **Copy** and **Paste** the below code to your **MenuBase.cs**  
 
+**MenuBase.cs**
 ```C#
+using System;
+using LemonUI;
+using LemonUI.Menus;
+
+namespace Nuclei;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    /// The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///    Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string text, string description = "", Action action = null)
+    {
+        var item = new NativeItem(text, description);
+        
+        // anonymous method to handle the event
+        item.Activated += (sender, args) =>
+        {
+            action?.Invoke();
+        };
+
+        Add(item);
+        return item;
+    }
     /// <summary>
     ///     Adds a new checkbox item to the menu.
     /// </summary>
@@ -306,6 +365,7 @@ We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by s
         Add(item);
         return item;
     }
+}
 ```  
 
 #### Code Breakdown
