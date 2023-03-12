@@ -74,4 +74,7 @@ namespace Nuclei
 
 4. Press **T** - the game will freeze for a very short period (scripts are reloading) and then should display the new notification message.  
 
-[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)
+[Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
+
+## Note
+We'll cover post-build events later 👍 
