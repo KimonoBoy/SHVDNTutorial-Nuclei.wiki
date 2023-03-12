@@ -9,6 +9,7 @@ An abstract class in C# is a class that cannot be instantiated on its own and mu
 An abstract class can contain abstract methods, which are methods without an implementation, as well as concrete methods, which have a full implementation. When a class derives from an abstract class, it must provide an implementation for all of the abstract methods. If a class does not provide an implementation for an abstract method, it must also be declared as abstract.  
 
 You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)   
+
 ## Actions
 We'll also begin using Actions when defining our items. An action in C# is a delegate that represents a void method. In other words, it's a block of code that can be executed when it's called, but it doesn't return any value. You can think of it as a task or a behavior that you want to perform.  
 
@@ -19,8 +20,12 @@ An action is defined using the Action delegate and can be assigned to a variable
 Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
 
 ## Creating an Abstract Menu Class
-1. **Add** a new Class named **MenuBase** to your **Project**
+With the above in mind, we'll create a **base** **Menu** which will be our **blueprint** for all our **Menus**  
+
+1. **Add** a new Class named **MenuBase** to your **Project**  
+
 2. **Copy** and **Paste** the code below into your new class  
+
 ```C#
 using LemonUI.Menus;
 
@@ -33,11 +38,14 @@ namespace Nuclei
         }
     }
 }
-```
+```  
+
 ```C#
 protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
-```
+```  
+
 **protected**: _This keyword marks the class as protected, meaning that only classes that directly extends this class can access it_  
+
 **Note**: _Learn more about access modifiers at [Access Modifiers](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/access-modifiers)_ 
 
 **: base("Nuclei", subtitle, description)**: _We are extending the **base** class which is of type **NativeMenu** - we want the **title** to be **Nuclei** for all menus (the "Header") and only define the **subtitle** and the **description** of each menu_  
@@ -95,7 +103,8 @@ public abstract class MenuBase : NativeMenu
 ```  
 
 #### Code Breakdown
-All that new stuff happening here, huh?! I'll break it down for you.
+All that new stuff happening here, huh?! I'll break it down for you.  
+
 ```C#
 protected NativeItem AddItem(string text, string description = "", Action action = null)
 ```
@@ -105,6 +114,7 @@ Something new is going on here - **parameters** with assigned values, these assi
 Pool.Add(this);
 ``` 
 The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the static **Pool** we defined.  
+
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
 ```C#
@@ -123,6 +133,7 @@ The **this** keyword refers to the class we're currently working with. So what w
     }
 ```
 Above is the new **Method** we defined. This **Method** creates a new **NativeItem**, assigns an **Action** to the **Activated** **Event**, then adds the **NativeItem** to **this** (the **Menu**) and returns the **NativeItem**.  
+
 **Note**: _Anonymous Methods acts as normal Methods, except they aren't named and can't be accessed from anywhere else. You can learn more about **Anonymous Methods** at [Delegates and Anonymous Methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/delegate-operator)_   
 
 ```C#
@@ -134,9 +145,13 @@ if (action != null)
    action();
 ```
 
-### Creating a Menu using the new MenuBase class
-1. **Create** a new **Class** called **MainMenu.cs**
-2. **Copy** and **Paste** the below code
+### Creating a Menu using the new MenuBase class  
+Using what we've created above to create our deriving **Menu**  
+
+1. **Create** a new **Class** called **MainMenu.cs**  
+
+2. **Copy** and **Paste** the below code  
+
 ```C#
 namespace Nuclei;
 
@@ -146,8 +161,10 @@ public class MainMenu : MenuBase
     {
     }
 }
-```
-3. **Change** the **Main.cs** class to look like the following
+```  
+
+3. **Change** the **Main.cs** class to look like the following  
+
 ```C#
 using System;
 using System.Windows.Forms;
@@ -175,21 +192,29 @@ public class Main : Script
         if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
     }
 }
-```
-4. **Build** your code and **reload** it.
+```  
+
+4. **Build** your code and **reload** it.  
+
 5. Hit **F5** and the **_mainMenu** should now appear  
+
 ![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
 
 #### Code Breakdown
+
 Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
+
 ```C#
 MenuBase.Pool.Process();
-```
+```  
+
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
 #### Adding Fix Player item 
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
-1. **Open** your **MainMenu.cs** file and replace it with the following 
+
+1. **Open** your **MainMenu.cs** file and replace it with the following  
+
 ```C#
 using GTA;
 
@@ -206,9 +231,11 @@ public class MainMenu : MenuBase
         });
     }
 }
-```
+```  
+
 2. **Build** and **Reload** your script and hit **F5**  
-![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)
+
+![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)  
 
 ##### Code Breakdown
 ```C#
