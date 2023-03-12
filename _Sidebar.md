@@ -127,6 +127,10 @@
       * [Implementing the Items](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#implementing-the-items)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#conclusion)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
+  * [Implementing a Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu#implementing-a-vehicle-spawner-menu)  
+    * [The Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu#the-menu)  
+    * [The Service](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu#the-service)  
+    * [The Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu#the-script)  
 * [Menu Toggle - To Always Display Latest Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle)  
 
 [Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
