@@ -1,9 +1,12 @@
 # Table of Content
 
-## Installation Process
+## Quick Introduction
+
 [Introduction](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/)  
 * [Recommended To Follow this Guide](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#recommended-to-follow-this-curriculum)  
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
+
+## Installation Process
 
 [Installing ScriptHookV](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)  
 * [Download](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV#download)  
@@ -23,7 +26,9 @@
 * [Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#integrating-scripthookvdotnet-in-visual-studio)  
 * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#conclusion)  
 
-[Using Visual Studio Features]()
+[Using Visual Studio Features]()  
+
+## Useful Resources
 
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
