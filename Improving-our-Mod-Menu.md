@@ -139,7 +139,7 @@ MenuBase.Pool.Process();
 
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-### Implementing a NativeItem Method to our MenuBase
+### Adding a Method to our MenuBase to easily generate NativeItems
 Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
 
 ```C#
@@ -283,7 +283,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-### Implementing a NativeCheckboxItem Method in our MenuBase
+### Adding a Method to our MenuBase to easily generate NativeCheckboxItems
 We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
 
 ```C#
@@ -349,7 +349,7 @@ public class MainMenu : MenuBase
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
-### Implementing a AddListItem Method in our MenuBase
+### Adding a Method to our MenuBase to easily generate NativeListItems of type
 The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
 
 In **MenuBase.cs**  
