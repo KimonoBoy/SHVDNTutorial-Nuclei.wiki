@@ -2,6 +2,8 @@
 
 ## Installation Process
 [Introduction](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/)  
+* [Recommended To Follow this Guide](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#recommended-to-follow-this-curriculum)  
+* [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
 [Installing ScriptHookV](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)  
 
