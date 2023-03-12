@@ -52,7 +52,7 @@ protected MenuBase(string subtitle, string description) : base("Nuclei", subtitl
 
 **Note**: _You can learn more about **base** classes and **derived** classes at [base](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/base)_  
 
-### Making our MenuBase functional
+### Adding NativeItem to our MenuBase
 Let's start by adding a few key features to our **MenuBase** to make it more functional.
 
 ```C#
