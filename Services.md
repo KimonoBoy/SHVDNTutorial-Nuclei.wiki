@@ -67,6 +67,8 @@ The **Service** main purpose in our case is to just handle and update states - i
 
 #### PlayerService
 1. Add the following to your **PlayerService.cs**  
+
+**PlayerService.cs**
 ```C#
 namespace Nuclei.Services.Player
 {
@@ -119,12 +121,16 @@ namespace Nuclei.Services.Player
     }
 }
 ```  
+
 2. In your **Scripts/Player** folder create a new file called **PlayerScript.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223366811-d5c20811-1342-4f92-a185-0478c72cabab.png)  
 
 This **Script** is responsible for handling everything related to the **Player**  
+
 3. Add the following code to the **PlayerScript.cs**  
+
+**PlayerScript.cs**
 ```C#
 using System;
 using GTA;
@@ -158,8 +164,12 @@ public class PlayerScript : Script
     }
 }
 ```  
+
 **Note**: _We'll cover **Ticks** later - we'll also cover **Custom Events** that can help us remove the workload on our **Ticks** and improve our **Mods** performance. For this small purpose at the moment you won't know the difference, but once we start to add 100+ features to our mod it becomes noticeable. In short: Ticks is an event that is updated each frame, meaning roughly 60 times per second._  
+
 4. Update your **PlayerMenu.cs** class to reflect the changes, by passing the state of the item to the **PlayerService**  
+
+**PlayerMenu.cs**
 ```C#
 using GTA;
 using Nuclei.Services.Player;
@@ -186,6 +196,7 @@ public class PlayerMenu : MenuBase
     }
 }
 ```  
+
 With this code, our Menu Class references the **PlayerService.Instance**, we then set the **State** of the **PlayerService** through the **PlayerMenu** and our **PlayerScript** performs the logic depending on the state of the **PlayerService** - we can also send updates back from the **PlayerScript** to the **PlayerService** and then reflect the changes in the **PlayerMenu**, we'll cover that later.
 
 ## Conclusion
