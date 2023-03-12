@@ -4,6 +4,7 @@
 
 [Introduction](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/)  
 * [Recommended To Follow this Guide](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#recommended-to-follow-this-curriculum)  
+* [What to Expect]()  
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
 ## Installation Process
