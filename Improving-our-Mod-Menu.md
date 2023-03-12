@@ -346,6 +346,7 @@ public abstract class MenuBase : NativeMenu
         Add(item);
         return item;
     }
+
     /// <summary>
     ///     Adds a new checkbox item to the menu.
     /// </summary>
@@ -370,9 +371,27 @@ public abstract class MenuBase : NativeMenu
 
 #### Code Breakdown
 
+**MenuBase.cs**
 ```C#
-protected NativeCheckboxItem AddCheckbox(string text, string description = "", bool defaultValue = false,
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="text">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string text, string description = "", bool defaultValue = false,
         Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(text, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
 ```  
 
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
@@ -380,6 +399,7 @@ The only difference between this code and the **NativeItem** code is that we now
 ### Using our AddCheckbox Method in our Menu
 1. Go to **MainMenu.cs** and add the following  
 
+**MainMenu.cs**
 ```C#
 using GTA;
 
@@ -412,8 +432,7 @@ In the previous example our **Action** ```() => { doSomething }``` was empty, th
 ### Adding a Method to our MenuBase to easily generate NativeListItems of type
 The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
 
-In **MenuBase.cs**  
-
+**MenuBase.cs**  
 ```C#
 using System;
 using LemonUI;
@@ -499,6 +518,7 @@ public abstract class MenuBase : NativeMenu
 **T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the 
 
 ### Using our AddListItem<T> Method in our Menu
+**MainMenu.cs**
 ```C#
 using GTA;
 
@@ -529,6 +549,7 @@ public class MainMenu : MenuBase
 
 #### Code Breakdown
 
+**MainMenu.cs**
 ```C#
         AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
         {
@@ -568,6 +589,7 @@ This is another action call, this time the action takes two arguments - the item
 ### Implementing AddMenu Method in our MenuBase
 Just like we did previously, we want to add Sub Menus to our Menu - we'll take a bit of a different aproach this time around, using our **MenuBase.cs** as the Sub Menu - this ensures that the style we apply for fonts and colors and what not will be the same for all menus created using this base class.  
 
+**MenuBase.cs**
 ```C#
 using System;
 using GTA.UI;
@@ -664,6 +686,7 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
+**MenuBase.cs**
 ```C#
     /// <summary>
     ///     Adds a new submenu and associated item to the menu.
@@ -678,6 +701,7 @@ public abstract class MenuBase : NativeMenu
         return subMenuItem;
     }
 ```  
+
 We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
 
 ### Using our AddMenu Method in our Menu
@@ -740,14 +764,16 @@ public class PlayerMenu : MenuBase
 See how powerful our MenuBase is actually becoming?  
 
 #### Code Breakdown  
-For the **PlayerMenu** we basically just moved everything from the **MainMenu** to it. Nothing really changed here. So let's just have a look at our **MainMenu**
+For the **PlayerMenu** we basically just moved everything from the **MainMenu** to it. Nothing really changed here. So let's just have a look at our **MainMenu**  
 
+**MainMenu.cs**
 ```C#
 var playerMenu = new PlayerMenu("Player", "Everything associated with the Player and its Character.");
 ```  
 
 We instantiate a new **PlayerMenu**, which derives from our **MenuBase**, just like the **MainMenu** also does  
 
+**MainMenu.cs**
 ```C#
 AddMenu(playerMenu);
 ```  
