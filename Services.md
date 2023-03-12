@@ -20,34 +20,42 @@ It's easier to grasp with an example
 #### Example
 **IPlayerService.cs**
 ```C#
+using System;
+
 namespace Nuclei.Services.Player;
 
 public interface IPlayerService
 {
+    event EventHandler PlayerFixed;
     void FixPlayer();
     void SetInvincible(bool isInvincible);
     void SetWantedLevel(int wantedLevel);
 }
-```
+```  
+
 **PlayerService.cs**
 ```C#
+using System;
+
 namespace Nuclei.Services.Player;
 
+/// <summary>
+///     This class represents the PlayerService and serves as a layer between the PlayerMenu and the PlayerScript.
+///     The primary responsibility of this class is state management.
+/// </summary>
 public class PlayerService : IPlayerService
 {
+
 }
-```
-![image](https://user-images.githubusercontent.com/126190439/223256146-0c989d29-5ef7-46eb-87bc-f8768d2c34d3.png)  
+```  
+
+![image](https://user-images.githubusercontent.com/126190439/224557268-44a2773a-2912-4eb1-9107-20e6d43236e7.png)
 
 1. Try placing your cursor at the red squickly line, then clicking the small **Icon** to the left  
 
-![image](https://user-images.githubusercontent.com/126190439/223259463-1bac8839-f1c3-4dae-9ba2-41e6098887df.png)
+![image](https://user-images.githubusercontent.com/126190439/224557286-f3df85af-846a-434f-976a-f4404cd3166f.png)  
 
-2. Then select **Implement Missing Members**  
-
-![image](https://user-images.githubusercontent.com/126190439/223260017-f54ed7e3-b2f8-4e83-b1b1-b4cb16f14227.png)  
-
-3. Make sure all **Interface Members** are checked and click **Finish**  
+2. Then select **Implement Interface**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223260861-a61171bc-3386-4b85-9186-b9ef20508cf3.png)  
 
