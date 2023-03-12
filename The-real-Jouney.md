@@ -23,7 +23,7 @@ Once **installed** ensure that the **LemonUI** is properly implemented by **clic
 
 Congratulations, **LemonUI** is now implemented.  
 
-# First Mod Menu
+# Creating a Simple Menu
 In this section we'll set up our very first menu.
 
 ## Main Class
