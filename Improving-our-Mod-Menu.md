@@ -74,6 +74,71 @@ The **this** keyword refers to the class we're currently working with. So what w
 
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)_  
 
+### Creating a Menu using the new MenuBase class  
+Using what we've created above to create our deriving **Menu**  
+
+1. **Create** a new **Class** called **MainMenu.cs**  
+
+2. **Copy** and **Paste** the below code  
+
+```C#
+namespace Nuclei;
+
+public class MainMenu : MenuBase
+{
+    public MainMenu(string subtitle, string description) : base(subtitle, description)
+    {
+    }
+}
+```  
+
+3. **Change** the **Main.cs** class to look like the following  
+
+```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+
+namespace Nuclei;
+
+public class Main : Script
+{
+    private readonly MainMenu _mainMenu = new("Main Menu", "The main menu of Nuclei.");
+
+    public Main()
+    {
+        KeyDown += OnKeyDown;
+        Tick += OnTick;
+    }
+
+    private void OnTick(object sender, EventArgs e)
+    {
+        MenuBase.Pool.Process();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
+    }
+}
+```  
+
+4. **Build** your code and **reload** it.  
+
+5. Hit **F5** and the **_mainMenu** should now appear  
+
+![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
+
+#### Code Breakdown
+
+Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
+
+```C#
+MenuBase.Pool.Process();
+```  
+
+Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
+
 ### Adding NativeItem to our MenuBase
 Let's start by adding a few key features to our **MenuBase** to make it more functional.
 
@@ -159,71 +224,6 @@ Would yield the same result as
 if (action != null)
    action();
 ```
-
-### Creating a Menu using the new MenuBase class  
-Using what we've created above to create our deriving **Menu**  
-
-1. **Create** a new **Class** called **MainMenu.cs**  
-
-2. **Copy** and **Paste** the below code  
-
-```C#
-namespace Nuclei;
-
-public class MainMenu : MenuBase
-{
-    public MainMenu(string subtitle, string description) : base(subtitle, description)
-    {
-    }
-}
-```  
-
-3. **Change** the **Main.cs** class to look like the following  
-
-```C#
-using System;
-using System.Windows.Forms;
-using GTA;
-
-namespace Nuclei;
-
-public class Main : Script
-{
-    private readonly MainMenu _mainMenu = new("Main Menu", "The main menu of Nuclei.");
-
-    public Main()
-    {
-        KeyDown += OnKeyDown;
-        Tick += OnTick;
-    }
-
-    private void OnTick(object sender, EventArgs e)
-    {
-        MenuBase.Pool.Process();
-    }
-
-    private void OnKeyDown(object sender, KeyEventArgs e)
-    {
-        if (e.KeyCode == Keys.F5) _mainMenu.Visible = !_mainMenu.Visible;
-    }
-}
-```  
-
-4. **Build** your code and **reload** it.  
-
-5. Hit **F5** and the **_mainMenu** should now appear  
-
-![image](https://user-images.githubusercontent.com/126190439/222990590-39efe742-63d5-4551-a203-409f78e17f09.png)  
-
-#### Code Breakdown
-
-Not much is different from our previous example in our **Main.cs** but one thing to note is the following  
-
-```C#
-MenuBase.Pool.Process();
-```  
-
-Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
 ### Adding Fix Player item 
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
