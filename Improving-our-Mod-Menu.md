@@ -9,7 +9,12 @@ An abstract class, in **C#**, is a class which cannot be instantiated - meaning 
 You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)  
 
 ## Actions
-We'll also begin using Actions when defining our items.
+We'll also begin using Actions when defining our items. An action in C# is a delegate that represents a void method. In other words, it's a block of code that can be executed when it's called, but it doesn't return any value. You can think of it as a task or a behavior that you want to perform.  
+
+An action is defined using the Action delegate and can be assigned to a variable or passed as a parameter to another method. This allows you to reuse the same code in multiple places or to write more flexible and modular code.  
+
+**Delegate**: _We'll cover more about delegates later, for now just think of a delegate as a type in C# that represents a reference to a method. Another word that is often used interchangeably with "delegate" is "function pointer"_  
+
 Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
 
 ### Abstract Menu Class
