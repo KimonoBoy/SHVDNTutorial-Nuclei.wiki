@@ -116,35 +116,25 @@ public class Main : Script
 ### Code Breakdown
 Let's have a look at what's going on here.
 
-***
-
 ```C#
 public class Main : Script
 ```  
 In **C#** we can extend other classes/objects by the **:** operator. We're basically telling our **Main** class that whatever this **Script** class can do, we want to do as well.
-
-***
 
 ```C#
 private readonly NativeMenu _menu = new("Nuclei", "Main Menu");
 ```  
 The **NativeMenu** is a class from the **LemonUI** framework - the **NativeMenu** is the menu we're displaying on screen.  
 
-***  
-
 ```C#
 private readonly ObjectPool _pool = new();
 ```  
 The **ObjectPool** is also part of the **LemonUI** library. You can define a bunch of different **Object Pools**, each **Pool** can hold different **LemonUI** items, such as **Menus** or other elements. Consider the **ObjectPool** to be a collection of elements.  
 
-***  
-
 ```C#
 _pool.Add(_menu);
 ```
 Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool **_pool** we've mentioned ealier.
-
-***
 
 ```C#
     private void OnTick(object sender, EventArgs e)
@@ -155,8 +145,6 @@ Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool
 We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered in the section about **Events** later) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. 
  
 **QuickNote**: _The Tick is a continious loop which runs, at average, around 60 times a second - making menu interaction fluid._  
-
-***
 
 ```C#
     private void OnKeyDown(object sender, KeyEventArgs e)
@@ -243,8 +231,6 @@ We're creating a new **NativeItem** with a variable name called **_itemFixPlayer
 **Title**: _Fix Player_  
 **Description**: _Restores Player's Health and Amor._
 
-***  
-
 ```C#
 _itemFixPlayer.Activated += OnFixPlayerActivated;
 ```  
@@ -264,8 +250,6 @@ So when the Item is activated, call the above. The above code does the following
 * **MaxHealth**: The maximum Health capacity this character has.
 * **Armor**: The current Armor of your character.
 * **MaxArmor**: The Max Armor of the Player (Max Armor is related to your Player stats, not your current character)
-
-***
 
 ```C#
 _menu.Add(_itemFixPlayer);
@@ -340,8 +324,6 @@ Just like we did with the **NativeItem**, we're instantiating a new **NativeChec
 **Description**: _Makes the Player invincible._  
 **Note**: _See how we in the variable **_checkBoxInvincible** give it a suitable name - this makes it much easier for you to see what the variable is and what it does. Naming is important, and you should name with consistency!_  
 
-***  
-
 ```C#
 _checkBoxInvincible.CheckboxChanged += OnInvincibleCheckboxChanged;
 ``` 
@@ -355,8 +337,6 @@ This is another **Event** this event is triggered when the Checkbox Item that ca
 ```  
 So when the checkbox is being changed, we call this method, which will set the character's **Invincible** state to be equal to that of the **_checkBoxInvincible.Checked** state. So if it's checked, the character will be invincible, if it's unchecked the character will not be invincible.  
 **Note**: _Later we will cover how to keep the state on reloading the **script** - at the moment if you check it, reload the script, the character will still be invincible, but the checkBoxInvincible will be unchecked. The same is true if you switch between characters - e.g. from Franklin to Michael._
-
-***
 
 ```C#
 _menu.Add(_checkBoxInvincible);
@@ -448,8 +428,6 @@ We also give the ListItem a
 **Note**: _If we specified it as an **string**, the array of items must also be of type **string**, e.g. "Mice", "Cats", "Dogs"  
 If we defined an Array, we can also pass in the entire Array rather than each individual value._  
 
-*** 
-
 ```C#
 _listItemWantedLevel.ItemChanged += OnWantedLevelItemChanged;
 ```  
@@ -463,8 +441,6 @@ This **Event** is triggered whenever the value of the list item changes, e.g. fr
 ```  
 We then handle the event and set the **Game.Player.WantedLevel** to be equal to that of the value of the item - the **.Object** represents the value, but you could also call **.Index** to get the position of the item in the list and use that to perform some logic.  
 
-***
-
 ```C#
 _menu.Add(_listItemWantedLevel);
 ```  
@@ -472,8 +448,6 @@ As usual we add the new item to the **_menu**
 
 #### Conclusion
 We've added a List Item to our Menu, the List Item changes the Player's Wanted Level whenever the user changes the value of the List Item (Right or Left).
-
-***
 
 ### SubMenus
 We can create **SubMenus** that can be opened from within another **Menu**.
@@ -560,21 +534,15 @@ Just like we did with the **Main Menu (_menu)** we're instantiating a new **Nati
 **Title**: _Nuclei (We want the "Header" of all our menus to be the same, and only the sub-category to change)_  
 **SubTitle**: _The title to be displayed beneath the "Header"._  
 
-***
-
 ```C#
 var subMenuItemPlayer = new NativeSubmenuItem(_playerMenu, _menu);
 ```
 The **NativeSubmenuItem** to be added to the **Main Menu**, where **_playerMenu** is the **SubMenu** the **subMenuItemPlayer** should access.
 
-***
-
 ```C#
 _menu.Add(subMenuItemPlayer);
 ```  
 We add the **NativeSubmenuItem** to the **_menu**, just like we do any other item.
-
-***
 
 ```C#
 _pool.Add(_playerMenu);
