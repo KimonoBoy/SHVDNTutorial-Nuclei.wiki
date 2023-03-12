@@ -43,7 +43,7 @@
 * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script#the-code)  
 
 ## The real Jouney
-[Creating a Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
+[Creating our First Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
 * [Nuclei](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#introducing-nuclei)  
 * [What to expect?](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#what-you-can-expect)  
 * [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#useful-resources)  
