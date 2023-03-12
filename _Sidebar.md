@@ -75,7 +75,7 @@
 
 [Improving Our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
 * [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)  
-  * [Abstract Menu Class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-menu-class)  
+  * [Creating an Abstract Menu Class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#creating-an-abstract-menu-class)  
     * [Making our Abstract MenuBase functional](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#making-our-menubase-functional)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#code-breakdown)  
       * [Creating a Menu using the new MenuBase class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#creating-a-menu-using-the-new-menubase-class)  
