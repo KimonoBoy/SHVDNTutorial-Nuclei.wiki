@@ -275,9 +275,7 @@ Now we have defined our item, we have also defined it's functionality, so all th
 #### Conclusion
 We've added an item to our menu that can be activated. When the item is activated we restore the player's health and armor back to full.  
 
-***
-
-### Checkbox Item
+### NativeCheckboxItem
 The Checkbox Item is used to Toggle a function on or off. It can be either Checked or Unchecked and our code should respond accordingly.  
 
 ```C#
@@ -368,8 +366,6 @@ Once again we add the new item to the menu.
 #### Conclusion  
 We've created a checkbox item that toggles the player character invincible.  
 
-***  
-
 ### List Item
 The purpose of the **NativeListItem** is to select between a bunch of different values. The List Item can hold any value, from **strings** to **ints** to **floats** to **enums**, you can even specify the items to be **dynamic** and have the List Item determine it's value type at runtime.  
 
@@ -440,7 +436,7 @@ public class Main : Script
 ```
 ![image](https://user-images.githubusercontent.com/126190439/222976211-bab67337-c8d1-4b33-a7ba-7f832782c18d.png)
 
-### Code Breakdown
+#### Code Breakdown
 ```C#
 private readonly NativeListItem<int> _listItemWantedLevel = new("Wanted Level", "Adjust the Player's Wanted Level.", 0, 1, 2, 3, 4, 5);
 ```  
@@ -556,7 +552,7 @@ public class Main : Script
 
 ![image](https://user-images.githubusercontent.com/126190439/222978033-ad89b161-35ee-4174-a8f9-ad68588a5129.png)
 
-### Code Breakdown
+#### Code Breakdown
 ```C#
 private readonly NativeMenu _playerMenu = new("Nuclei", "Player Menu");
 ```
