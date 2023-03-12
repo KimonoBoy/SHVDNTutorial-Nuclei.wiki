@@ -1,5 +1,19 @@
-# Services (& Interfaces)
-A service is a class that provides a centralized way of managing various properties and actions related to a specific task. We use **Services** in our mod to act as a layer between our **User Interface (UI)** and the underlying **GTA V Game Engine**, this provides us with a convenient and consistent interface for other parts of our application to interact with a feature e.g. the Player or the currently **Character** being played.
+# Services & Interfaces
+This section will cover the purpose of a **Service** and its associated **Interface** 
+
+## Services
+A service is a class that provides a centralized way of managing various properties and actions related to a specific task. We use **Services** in our mod to act as a layer between our **User Interface (UI)** and the underlying **GTA V Game Engine**, this provides us with a convenient and consistent interface for other parts of our application to interact with a feature e.g. the Player or the currently **Character** being played.  
+
+## Interfaces
+Interfaces in C# are like blueprints for classes. When you create an interface, you define a set of properties, methods, and events that a class must implement. The class that implements an interface is required to have all of the properties, methods, and events defined in the interface.
+
+Think of an interface like a contract between a class and the outside world. The class promises to provide all of the functionality specified in the interface. This allows other parts of the code to interact with the class through the interface, without having to know the specific details of how the class is implemented.
+
+For example, you might create an interface called "IVehicle" that defines the properties "Speed" and "Direction," and the method "Accelerate." Any class that implements the "IVehicle" interface must have these properties and methods. This allows you to write code that can work with any class that implements the "IVehicle" interface, regardless of the specific details of the class.  
+
+You can learn more about interfaces at [Interfaces](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces)  
+
+It's easier to grasp with an example 
 
 ## Creating our First Service
 We'll create a **Service** for each **Feature** in our **Mod Menu**, when I say **Feature** I refer to e.g. **Player**, **Vehicle**, **VehicleSpawner**, **Weapon**, etc.  
@@ -7,15 +21,6 @@ We'll create a **Service** for each **Feature** in our **Mod Menu**, when I say 
 In your **Services/Player** folder create a new class **PlayerService.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223262604-8dceb820-670e-4f12-a0b6-a616a5096f32.png)  
-
-### Interfaces
-Interfaces in C# are like blueprints for classes. When you create an interface, you define a set of properties, methods, and events that a class must implement. The class that implements an interface is required to have all of the properties, methods, and events defined in the interface.
-
-Think of an interface like a contract between a class and the outside world. The class promises to provide all of the functionality specified in the interface. This allows other parts of the code to interact with the class through the interface, without having to know the specific details of how the class is implemented.
-
-For example, you might create an interface called "IVehicle" that defines the properties "Speed" and "Direction," and the method "Accelerate." Any class that implements the "IVehicle" interface must have these properties and methods. This allows you to write code that can work with any class that implements the "IVehicle" interface, regardless of the specific details of the class.
-
-It's easier to grasp with an example
 
 #### Example
 **IPlayerService.cs**
