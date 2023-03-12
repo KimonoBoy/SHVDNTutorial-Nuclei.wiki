@@ -51,9 +51,6 @@
 
 ## The real Jouney
 [Creating our First Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
-* [Nuclei](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#introducing-nuclei)  
-* [What to expect?](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#what-you-can-expect)  
-* [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#useful-resources)  
 * [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#lemonui)
   * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#implementing-lemonui-library-in-visual-studio)  
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#first-mod-menu)  
