@@ -207,3 +207,6 @@ The **PlayerScript** subscribes to the event ```_playerService.PlayerFixed += On
 ```  
 
 In short - **PlayerMenu** calls the **FixPlayer()** method from the **PlayerService**, the **FixPlayer()** **Method** triggers the **PlayerFixed** **event**, the **PlayerScript** listens on the **event** for changes, when changes is registered it handles the **event** and perform some action, in this case **OnPlayerFixed** method  
+
+## Custom Events
+This section will be added later. Here we'll learn how to create our own custom events by creating a class that derives from the **EventArgs** class
