@@ -1,4 +1,6 @@
-# Always Display the Latest Active Menu
+In this section we'll make a **Method** inside our **MenuBase** that can **Toggle** a menu on or off (Visible and Not Visible) - we'll use a **property** to determine what **Menu** should be toggled. This **property** has its value set whenever the **Shown** event happens, that is when a **Menu** turns **Visible**  
+
+## Always Display the Latest Active Menu
 At the moment, only the **MainMenu** is being **Toggled** either **Visible** or **!Visible**, but we want to **Toggle** the latest **Visible** menu on and off. If no latest menu exist, then we display the default menu **MainMenu**  
 
 ## Updating our MenuBase with a Toggle
