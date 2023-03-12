@@ -1,4 +1,3 @@
-# Services & Interfaces
 This section will cover the purpose of a **Service** and its associated **Interface** 
 
 ## Services
