@@ -1,4 +1,4 @@
-# Introducing Nuclei
+# Creating our First Mod Menu
 We've gone through all the basics, the tideous setup process, we've even created two scripts... boring ones, but scripts none the less.  
 
 Now the jouney to developing an actual usable **GTA V Mod Menu** will begin.
