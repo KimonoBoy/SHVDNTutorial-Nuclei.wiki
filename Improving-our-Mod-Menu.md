@@ -140,7 +140,7 @@ MenuBase.Pool.Process();
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
 ### Implementing a NativeItem Method to our MenuBase
-Let's start by adding a few key features to our **MenuBase** to make it more functional.
+Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
 
 ```C#
 using System;
@@ -231,7 +231,7 @@ if (action != null)
 ```
 
 ### Using our AddItem Method in our Menu
-We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it to Fix the Player  
+We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it for the **FixPlayer** item.  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
 
