@@ -107,9 +107,12 @@ public class Main : Script
     }
 }
 ```
-1. **Build** the script (**CTRL + SHIFT + B**)
-2. **Reload** the script in **GTA V** by pressing **Insert** or whatever key you've set.
+1. **Build** the script (**CTRL + SHIFT + B**)  
+
+2. **Reload** the script in **GTA V** by pressing **Insert** or whatever key you've set.  
+
 3. Hit **F5** and you should now see the following menu appear  
+
 **Note**: _From now on I won't explain the build and reload process anymore, just remember that we have to do this, EVERY time we make changes to our code._
 ![image](https://user-images.githubusercontent.com/126190439/222964862-7bad66f9-2ff8-47eb-8b3d-f442a81bebdb.png)  
 
@@ -142,7 +145,7 @@ Our menu needs to be stored somewhere, we store it inside a pool, the ObjectPool
         _pool.Process();
     }
 ```
-We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered in the section about **Events** later) and Process it every frame - this means that if we make changes to our menu, for instance we select a different item, the next time the Process is called our new item selection is highlighted. 
+We tell our pool to **Process** our items inside it. We call it inside a **Tick** (which will be covered in the section about **Ticks** later) and Process it every frame. 
  
 **QuickNote**: _The Tick is a continious loop which runs, at average, around 60 times a second - making menu interaction fluid._  
 
