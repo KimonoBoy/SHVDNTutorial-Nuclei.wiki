@@ -110,6 +110,7 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Custom-Events#code-breakdown)  
   * [Custom Events](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Events#custom-events)  
 * [Extension Methods](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods)  
+  * [TeleportToBlip Entity Extension](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods#example-of-a-teleporttoblip-entity-extension)  
 * [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
 * [Menu Toggle - To Always Display Latest Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle)  
