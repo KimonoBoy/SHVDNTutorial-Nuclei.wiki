@@ -19,7 +19,7 @@ An action is defined using the Action delegate and can be assigned to a variable
 
 Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
 
-### Creating an Abstract Menu Class
+## Creating an Abstract Menu Class
 1. **Add** a new Class named **MenuBase** to your **Project**
 2. **Copy** and **Paste** the code below into your new class  
 ```C#
