@@ -14,7 +14,7 @@ You can learn more about interfaces at [Interfaces](https://learn.microsoft.com/
 
 It's easier to grasp with an example 
 
-## Creating our First Service
+## Creating our First Service & Interface
 We'll create a **Service** for each **Feature** in our **Mod Menu**, when I say **Feature** I refer to e.g. **Player**, **Vehicle**, **VehicleSpawner**, **Weapon**, etc.  
 
 In your **Services/Player** folder create a new class **PlayerService.cs**  
