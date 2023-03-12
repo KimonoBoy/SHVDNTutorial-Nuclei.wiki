@@ -694,5 +694,5 @@ AddMenu(playerMenu);
 
 We call the **AddMenu** (defined in our **MenuBase**) which takes one parameter/argument of type **MenuBase** and since **PlayerMenu** is derived from **MenuBase** it's considered a valid argument and can therefore be passed in.
 
-###### Conclusion
+## Conclusion
 We've set up a basic Abstract Menu Class that other Menus can derive from, this allows us to split responsibility between **Menus** while keep their overall structure equal. This is just the beginning, we'll further improve our Menu and it's behavior as we go.
