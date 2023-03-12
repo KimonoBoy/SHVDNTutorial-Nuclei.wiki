@@ -1,1 +1,1 @@
-**Nuclei** - A Complete Grand Theft Auto V Mod Menu by KimonoBoy
+**Nuclei** - A Complete Grand Theft Auto V Mod Menu (and Wiki) by KimonoBoy
