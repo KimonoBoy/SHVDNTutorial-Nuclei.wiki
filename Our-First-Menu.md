@@ -566,5 +566,3 @@ We've created a **Sub Menu** and an associated **SubmenuItem** - we can now navi
 _playerMenu.Add(_itemFixPlayer);
 ```  
 
-## Conclusion
-We've created a very simple **Mod Menu** using **LemonUI** and **ScriptHookVDotNet** - we can now **Restore Health and Armor** when a **NativeItem** is **Activated**, **Become Invincible** when a **NativeCheckboxItem** is **Checked** and **Change Wanted Level** when the **Value** of our **NativeListItem** changes.
