@@ -4,7 +4,7 @@
 ## Download
 To obtain **ScriptHookV**, you can download it from the official website [here](http://www.dev-c.com/gtav/scripthookv/). It was developed by **Alexander Blade**.
 
-#### Note: Download the _'Download'_ version, we don't need the _'Developer'_ version.
+**Note**: _Download the **'Download' version**, we don't need the 'Developer' version._
 
 ## Install
 1. Open the .Zip file and navigate to the 'bin' folder. Copy the following three files:
