@@ -44,6 +44,7 @@
 
 ## The real Jouney
 [Introduction to developing our mod](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
+* [Nuclei](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#introducing-nuclei)  
 * [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI#lemonui)
   * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI)  
 
