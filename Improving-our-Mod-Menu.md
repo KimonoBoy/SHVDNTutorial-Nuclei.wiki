@@ -588,7 +588,7 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
 
 This is another action call, this time the action takes two arguments - the item and the index of the item. The **Item** can be any type we define, the index will always represent the position of the item in the list.  
 
-## Implementing AddMenu Method in our MenuBase
+## Adding a Method to generate Sub Menus
 Just like we did previously, we want to add Sub Menus to our Menu - we'll take a bit of a different aproach this time around, using our **MenuBase.cs** as the Sub Menu - this ensures that the style we apply for fonts and colors and what not will be the same for all menus created using this base class.  
 
 **MenuBase.cs**
