@@ -60,6 +60,8 @@
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-2)  
     * [NativeListItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#list-item)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-3)  
+    * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#submenus)  
+      * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-4)  
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
