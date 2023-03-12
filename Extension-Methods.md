@@ -65,7 +65,7 @@ We'll break down how this **Teleport Script** works at a later time, for now we'
 ```C#
 public static class EntityExtensions
 ```
-Defines a **Static* class named **EntityExtensions**  
+Defines a **Static** class named **EntityExtensions**  
 
 ```C#
  public static bool TeleportToBlip(this Entity entity, BlipSprite blipSprite)
