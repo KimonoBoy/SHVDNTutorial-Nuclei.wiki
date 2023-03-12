@@ -30,7 +30,7 @@
 [Using Visual Studio Features]()  
 
 ## Useful Resources
-[Useful Resources]()  
+[Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Useful-Resources)  
 
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
