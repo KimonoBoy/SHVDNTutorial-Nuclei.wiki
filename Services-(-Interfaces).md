@@ -70,7 +70,6 @@ So the **Interface** defines the structure of each class derived from it, and th
 ### Implementation
 The **Service** main purpose in our case is to just handle and update states - it will only serve as a layer between the **Scripts** and their associated **Menus** but will perform no logic.
 
-#### PlayerService
 1. Add the following to your **PlayerService.cs**  
 
 **PlayerService.cs**
