@@ -4,7 +4,9 @@ We've set up a very basic mod menu. But as you can probably imagine, adding more
 So before adding a bunch of features to our Mod Menu, we will define how a menu should behave and then create new menus using this blueprint.
 
 ## Abstract Classes
-An abstract class, in **C#**, is a class which cannot be instantiated - meaning you cannot call the ```new``` keyword on it. However we can extend the class and all of its behavior, and then instantiate that derived class, this ensures that all menus gain the same functionality and layout.
+An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.
+
+An abstract class can contain abstract methods, which are methods without an implementation, as well as concrete methods, which have a full implementation. When a class derives from an abstract class, it must provide an implementation for all of the abstract methods. If a class does not provide an implementation for an abstract method, it must also be declared as abstract.
 
 You can read more about Abstract Classes here [Abstract Classes](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)  
 
