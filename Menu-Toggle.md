@@ -214,4 +214,8 @@ public class Main : Script
 Here we updated the **OnKeyDown** to now determine which menu to open on **F5** depending on the **LatestMenu** - if the **LatestMenu** is not yet present (is null) then we want to open our **MainMenu** else we want to open our **LatestMenu**
 
 ### Test
-In game, go to e.g. **Vehicle** and hit **F5** - if you hit **F5** again the **Vehicle** menu is displayed again, rather than the **MainMenu**, this allows us to stay at the same **Menu** at all times, if you want to "Close" the **LatestMenu** use the backspace to go back one layer.
+1. **Enter** the **Vehicle Menu**
+2. **Press** **F5** to **Toggle** the menu
+3. **Press** **F5** again
+
+The **Vehicle Menu** should now be the **Menu** that is displayed, rather than the **Main Menu**
