@@ -261,10 +261,15 @@ AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
         });
 ````
 The **AddItem** **Method** defined in our MenuBase takes 3 arguments  
+
 **Title**: _Fix Player_  
+
 **Description**: _Restores Player's Health and Armor back to full._  
+
 **Action**: _() => { someCode }_  
+
 **Note**: _Actions can perform any code blocks, it can call a method directly ```() => FixPlayer()``` or it can call many methods and do any other task at one call_  
+
 ```C#
 () => { 
     FixPlayer(); 
@@ -295,10 +300,11 @@ We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling
         Add(item);
         return item;
     }
-```
+```  
+
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-#### Invincible Checkbox Item
+### Invincible Checkbox Item
 1. Go to **MainMenu.cs** and add the following  
 
 ```C#
