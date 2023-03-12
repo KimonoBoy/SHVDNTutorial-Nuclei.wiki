@@ -53,7 +53,7 @@
 [Creating our First Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
 * [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#lemonui)
   * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#implementing-lemonui-library-in-visual-studio)  
-* [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#first-mod-menu)  
+* [Creating a Simple Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#creating-a-simple-menu)  
   * [Main Class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#main-class)  
     * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#the-code)  
       * [Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown)  
