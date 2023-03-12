@@ -7,8 +7,11 @@ Now the jouney to developing an actual usable **GTA V Mod Menu** will begin.
 We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process, I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
 
 ## Useful Resources
-[ScriptHookVDotNet Documentation](https://nitanmarcel.github.io/scripthookvdotnet/scripting_v2/GTA.html)  
-[LemonUI Documentation](https://github.com/LemonUIbyLemon/LemonUI)  
+Learn **C#** and get the documentation from here [C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)  
+
+See the full **ScriptHookVDotNet** documentation here [ScriptHookVDotNet Documentation](https://nitanmarcel.github.io/scripthookvdotnet/scripting_v2/GTA.html)  
+
+See the LemonUI Code here [LemonUI](https://github.com/LemonUIbyLemon/LemonUI)  
 **Note**: _LemonUI is not very well documented yet. You are probably better off looking through the LemonUI library in code. Have a look at [Using Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Using-Visual-Studio) to see how to inspect code and documentation._  
 
 # LemonUI
