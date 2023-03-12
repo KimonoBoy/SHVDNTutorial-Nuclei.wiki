@@ -40,6 +40,7 @@
 
 ### Creating a Fix Player Script
 [Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
+* [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script#the-code)  
 
 ## The real Jouney
 [Introduction to developing our mod](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
