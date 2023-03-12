@@ -27,15 +27,27 @@ With the above in mind, we'll create a **base** **Menu** which will be our **blu
 2. **Copy** and **Paste** the code below into your new class  
 
 ```C#
+using System;
+using LemonUI;
 using LemonUI.Menus;
 
-namespace Nuclei
+namespace Nuclei;
+
+public abstract class MenuBase : NativeMenu
 {
-    public abstract class MenuBase : NativeMenu
+    /// <summary>
+    /// The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///    Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
     {
-        protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
-        {
-        }
+        Pool.Add(this);
     }
 }
 ```  
