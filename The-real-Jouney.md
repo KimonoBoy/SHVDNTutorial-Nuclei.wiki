@@ -80,7 +80,7 @@ Where your class is surrounded by curly braces ```{}``` - if you want to update 
 
 See more about classes at [Classes in C#](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/classes)  
 
-## The First Menu
+## The Code
 Below is my code shown. Write the same in your **Main.cs** file.
 
 ```C#
