@@ -101,15 +101,11 @@ protected NativeItem AddItem(string text, string description = "", Action action
 ```
 Something new is going on here - **parameters** with assigned values, these assigned values are the default values of e.g. description, if no value is specified when calling the method. You can read more about optional parameters at [Named & Optional Parameters](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)  
 
-***
-
 ```C#
 Pool.Add(this);
 ``` 
 The **this** keyword refers to the class we're currently working with. So what we're saying here is whenever a **class**, extending **this** (**MenuBase**) is instantiated, take that **Menu** and add it to the static **Pool** we defined.  
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
-
-***  
 
 ```C#
     protected NativeItem AddItem(string text, string description = "", Action action = null)
@@ -129,8 +125,6 @@ The **this** keyword refers to the class we're currently working with. So what w
 Above is the new **Method** we defined. This **Method** creates a new **NativeItem**, assigns an **Action** to the **Activated** **Event**, then adds the **NativeItem** to **this** (the **Menu**) and returns the **NativeItem**.  
 **Note**: _Anonymous Methods acts as normal Methods, except they aren't named and can't be accessed from anywhere else. You can learn more about **Anonymous Methods** at [Delegates and Anonymous Methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/delegate-operator)_   
 
-*** 
-
 ```C#
 action?.Invoke();
 ```
@@ -139,8 +133,6 @@ Would yield the same result as
 if (action != null)
    action();
 ```
-
-***
 
 ### Creating a Menu using the new MenuBase class
 1. **Create** a new **Class** called **MainMenu.cs**
@@ -436,8 +428,6 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
             Game.Player.WantedLevel = item;
         });
 ```
-
-***
 
 ```C#
 (item, index) =>
