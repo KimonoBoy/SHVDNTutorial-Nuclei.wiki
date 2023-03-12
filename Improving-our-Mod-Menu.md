@@ -19,7 +19,7 @@ An action is defined using the Action delegate and can be assigned to a variable
 
 Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/api/system.action-2?view=net-7.0)  
 
-## Creating an Abstract Menu Class
+## Creating an Abstract MenuBase Class
 With the above in mind, we'll create a **base** **Menu** which will be our **blueprint** for all our **Menus**  
 
 1. **Add** a new Class named **MenuBase** to your **Project**  
@@ -74,7 +74,7 @@ The **this** keyword refers to the class we're currently working with. So what w
 
 **Note**: _You can read more about **static** properties, methods and classes at [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)_  
 
-### Creating a Menu using the new MenuBase class  
+### Creating a Menu using the MenuBase class  
 Using what we've created above to create our deriving **Menu**  
 
 1. **Create** a new **Class** called **MainMenu.cs**  
@@ -230,7 +230,7 @@ if (action != null)
    action();
 ```
 
-### Adding an Item to our Menu using the AddItem Method defined in our MenuBase
+### Implementing a NativeItem in our Menu using the AddItem Method
 We've defined a **Method** inside our **MenuBase** called **AddItem**, this **Method** allows us to quickly generate **NativeItems** in our menu, let's use it to Fix the Player  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
@@ -283,7 +283,7 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-### Adding NativeCheckboxItem to our MenuBase
+### Adding a NativeCheckboxItem to our MenuBase
 We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
 
 ```C#
@@ -308,9 +308,16 @@ We've made our **MenuBase** able to **Add** new **NativeItems** to our menu by s
     }
 ```  
 
+#### Code Breakdown
+
+```C#
+protected NativeCheckboxItem AddCheckbox(string text, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+```  
+
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-### Invincible Checkbox Item
+### Implementing a NativeCheckboxItem in our Menu using the AddCheckbox Method
 1. Go to **MainMenu.cs** and add the following  
 
 ```C#
@@ -338,7 +345,7 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
 
-##### Code Breakdown
+#### Code Breakdown
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
@@ -429,7 +436,9 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
-**T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the **MainMenu.cs** and type in the following  
+**T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the 
+
+### Implementing a NativeListItem<T> in our Menu using the AddListItem<T> Method
 ```C#
 using GTA;
 
@@ -458,14 +467,15 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222993089-b6190d35-b496-49a6-b2bf-d343a0b5ffe2.png)
 
-##### Code Breakdown
+#### Code Breakdown
 
 ```C#
         AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
         {
             Game.Player.WantedLevel = item;
         }, 0, 1, 2, 3, 4, 5);
-```
+```  
+
 ```<int>``` specifies the type, in this case an **int** - the type of **T** from the **MenuBase.cs** is now defined as an **int** for this specific List Item.
 **Note**: _You might not have to explicitly define the type inside ```<int>```, the compiler can infere what **Type** the values of the list item are once they are specified ```0, 1, 2, 3, 4, 5```._  
 
@@ -475,7 +485,8 @@ Meaning that this would yield the same result
         {
             Game.Player.WantedLevel = item;
         }, 0, 1, 2, 3, 4, 5);
-```
+```  
+
 Making the ```<int>``` redundant. However, if you create the **NativeListItem** with no items added on instantiation and you want to **Add** the items later, maybe when clicking a button, you have to explicitly define the type of values the array can hold. For instance  
 ```C#
         // The type <int> must be explicitly defined.
@@ -490,10 +501,11 @@ Making the ```<int>``` redundant. However, if you create the **NativeListItem** 
         {
             Game.Player.WantedLevel = item;
         }
-```
+```  
+
 This is another action call, this time the action takes two arguments - the item and the index of the item. The **Item** can be any type we define, the index will always represent the position of the item in the list.  
 
-#### Sub Menus
+### Adding Sub Menu Method to our MenuBase
 Just like we did previously, we want to add Sub Menus to our Menu - we'll take a bit of a different aproach this time around, using our **MenuBase.cs** as the Sub Menu - this ensures that the style we apply for fonts and colors and what not will be the same for all menus created using this base class.  
 
 ```C#
@@ -590,7 +602,8 @@ public abstract class MenuBase : NativeMenu
         return subMenuItem;
     }
 }
-```
+```  
+
 ```C#
     /// <summary>
     ///     Adds a new submenu and associated item to the menu.
@@ -604,12 +617,14 @@ public abstract class MenuBase : NativeMenu
         subMenuItem.AltTitleFont = Font.ChaletComprimeCologne;
         return subMenuItem;
     }
-```
+```  
 We've made a Method that generates a new Sub Menu, using our **MenuBase** class as the blueprint for that Sub Menu, we also create an associated item (the item that is selected in our current menu to open up the sub menu), we've set the **AltTitle** (the title to the right) of this item to be **Menu** to indicate to our users that this item opens up a new menu, we've also set the **Font** to one of the build in **GTA V** **FONTS**, finally we return the item (so that we can reference it later, if needed)  
 
-##### Adding a SubMenu
-1. Create a new class **PlayerMenu.cs**
+##### Implementing a Sub Menu in our Menu using the AddMenu Method
+1. Create a new class **PlayerMenu.cs**  
+
 2. Move the three items from the **MainMenu.cs** into the **PlayerMenu.cs** like so they look like the following  
+
 **MainMenu.cs**
 ```C#
 namespace Nuclei;
@@ -654,24 +669,29 @@ public class PlayerMenu : MenuBase
             (item, index) => { Game.Player.WantedLevel = item; }, 0, 1, 2, 3, 4, 5);
     }
 }
-```
+```  
+
 3. **Build** and **Reload** and your Menu should now look like the following  
+
 ![image](https://user-images.githubusercontent.com/126190439/223232796-8d75db90-e0c1-46fc-b6c5-1430e059de47.png)  
+
 ![image](https://user-images.githubusercontent.com/126190439/223232920-24c811ef-9683-4f0a-b235-a843d941e02c.png)  
 
 See how powerful our MenuBase is actually becoming?  
 
-###### Code Breakdown  
+#### Code Breakdown  
 For the **PlayerMenu** we basically just moved everything from the **MainMenu** to it. Nothing really changed here. So let's just have a look at our **MainMenu**
 
 ```C#
 var playerMenu = new PlayerMenu("Player", "Everything associated with the Player and its Character.");
-```
+```  
+
 We instantiate a new **PlayerMenu**, which derives from our **MenuBase**, just like the **MainMenu** also does  
 
 ```C#
 AddMenu(playerMenu);
-```
+```  
+
 We call the **AddMenu** (defined in our **MenuBase**) which takes one parameter/argument of type **MenuBase** and since **PlayerMenu** is derived from **MenuBase** it's considered a valid argument and can therefore be passed in.
 
 ###### Conclusion
