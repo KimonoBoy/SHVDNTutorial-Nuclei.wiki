@@ -210,7 +210,7 @@ MenuBase.Pool.Process();
 
 Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
-#### Adding Fix Player item 
+### Adding Fix Player item 
 We've defined a **Method** inside our **MenuBase** called **AddItem**, let's use it!  
 
 1. **Open** your **MainMenu.cs** file and replace it with the following  
@@ -237,7 +237,7 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222991057-591f813d-9a43-43f5-9228-d16cbfba69a1.png)  
 
-##### Code Breakdown
+#### Code Breakdown
 ```C#
 AddItem("Fix Player", "Restores Player's Health and Armor back to full.", () =>
         {
@@ -257,10 +257,9 @@ The **AddItem** **Method** defined in our MenuBase takes 3 arguments
 }
 ```
 
-#### Adding NativeCheckboxItem & NativeListItem Methods
-We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem** and **NatveListItem**  
+### Adding NativeCheckboxItem to our MenuBase
+We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling **AddItem**. Now let's make a Method for **NativeCheckboxItem**  
 
-##### NativeCheckboxItem
 ```C#
     /// <summary>
     ///     Adds a new checkbox item to the menu.
@@ -284,8 +283,9 @@ We've made our **MenuBase** able to **Add** new **NativeItem** by simply calling
 ```
 The only difference between this code and the **NativeItem** code is that we now pass an argument to the ```Action<bool>``` and we call the CheckboxChanged event rather than Activated, we then pass in the checked state to the Action Method Invocation.  
 
-##### Invincible Checkbox Item
-1. Go to **MainMenu.cs** and add the following 
+#### Invincible Checkbox Item
+1. Go to **MainMenu.cs** and add the following  
+
 ```C#
 using GTA;
 
@@ -307,17 +307,19 @@ public class MainMenu : MenuBase
         });
     }
 }
-``` 
+```  
+
 ![image](https://user-images.githubusercontent.com/126190439/222992444-c7921ce7-5824-4619-b0d8-3bdbebac4311.png)  
 
 ##### Code Breakdown
 
 In the previous example our **Action** ```() => { doSomething }``` was empty, this time however we pass in a variable that represents a boolean, the boolean in this case is the state of the checkbox item (checked or unchecked), checked is a reserved keywords so we add a **@** to the variable. Now the player becomes invincible or not, depending on the @checked state.  
 
-#### NativeListItem
+### Adding NativeListItem to our MenuBase
 The approach for the **NativeListItem** is a bit different, the reason is that e.g. a **NativeListItem** of type **string** is different to a **NativeListItem** of type **int**, luckily **C#** has some build in features to help us with this - something called **Generics**. You can read more about generics at [Generics](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)  
 
-In **MenuBase.cs**
+In **MenuBase.cs**  
+
 ```C#
 using System;
 using LemonUI;
@@ -429,7 +431,7 @@ public class MainMenu : MenuBase
 
 ![image](https://user-images.githubusercontent.com/126190439/222993089-b6190d35-b496-49a6-b2bf-d343a0b5ffe2.png)
 
-###### Code Breakdown
+##### Code Breakdown
 
 ```C#
         AddListItem<int>("Wanted Level", "Adjust Player's Wanted Level.", (item, index) =>
