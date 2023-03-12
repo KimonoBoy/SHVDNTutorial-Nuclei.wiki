@@ -22,12 +22,13 @@ public interface IPlayerService
     void SetWantedLevel(int wantedLevel);
 }
 ```  
-**PlayerService.cs**  
+
 Your **PlayerService** now complains about not implementing all **Interface Members** so implement them by putting your cursor at the red suickly line, wait for the **icon** to the left to appear, click it and select **Implement Interface**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223398985-fb0bd79b-a4b2-417a-b829-07391e220b81.png)  
 
 2. Update your **PlayerService.cs** code to the following  
+**PlayerService.cs**
 ```C#
 using System;
 
@@ -86,7 +87,10 @@ public class PlayerService : IPlayerService
     }
 }
 ```  
+
 3. Update your **PlayerMenu** to reflect these changes  
+
+**PlayerMenu.cs**
 ```C#
 using Nuclei.Services.Player;
 using Nuclei.UI.Menus.Abstracts;
@@ -110,7 +114,10 @@ public class PlayerMenu : MenuBase
     }
 }
 ```  
-4. Now we need to handle the logic associated with calling the **FixPlayer()** method in our service  
+
+4. Now we need to handle the logic in our **PlayerScript.cs** when the **FixPlayer** event is triggered  
+
+**PlayerScript.cs**
 ```C#
 using System;
 using GTA;
@@ -151,12 +158,14 @@ public class PlayerScript : Script
     }
 }
 ```  
+
 ### Code Breakdown
 **IPlayerService.cs**
 ```C#
 event EventHandler PlayerFixed;
 void FixPlayer();
-```
+```  
+
 The interface defines the **Methods** and the **events** all derived classes should implement  
 
 **PlayerService.cs**
