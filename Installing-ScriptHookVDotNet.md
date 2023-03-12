@@ -36,4 +36,4 @@ To close the console hit **F4** again or **Escape**
 [Previous](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV) [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)  
 
 ## Note
-Yes, you do indeed need both **ScriptHookV** and **ScriptHookVDotNet** to start developing **scripts** with **ScriptHookVDotNet** - imagine **ScriptHookVDotNet** as an overlay of **ScriptHookV** that allows users to write mods in **.NET (C#, Visual Basics, etc)** rather than in **C++**
+Yes, you do indeed need both **ScriptHookV** and **ScriptHookVDotNet** to start developing **scripts** with **ScriptHookVDotNet** - picture **ScriptHookVDotNet** as an overlay of **ScriptHookV** that allows users to write mods in **.NET (C#, Visual Basics, etc)** rather than in **C++**
