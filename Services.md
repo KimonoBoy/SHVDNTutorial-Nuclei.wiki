@@ -9,7 +9,11 @@ In your **Services/Player** folder create a new class **PlayerService.cs**
 ![image](https://user-images.githubusercontent.com/126190439/223262604-8dceb820-670e-4f12-a0b6-a616a5096f32.png)  
 
 ### Interfaces
-Interfaces are "classes" with no functionality, they cannot be instantiated and do absolutely nothing - however they can define a blueprint for key features of the class deriving from it. Everything defined inside a **Interface** must be implemented by the **class** inheriting from it  
+Interfaces in C# are like blueprints for classes. When you create an interface, you define a set of properties, methods, and events that a class must implement. The class that implements an interface is required to have all of the properties, methods, and events defined in the interface.
+
+Think of an interface like a contract between a class and the outside world. The class promises to provide all of the functionality specified in the interface. This allows other parts of the code to interact with the class through the interface, without having to know the specific details of how the class is implemented.
+
+For example, you might create an interface called "IVehicle" that defines the properties "Speed" and "Direction," and the method "Accelerate." Any class that implements the "IVehicle" interface must have these properties and methods. This allows you to write code that can work with any class that implements the "IVehicle" interface, regardless of the specific details of the class.
 
 It's easier to grasp with an example
 
