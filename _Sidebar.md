@@ -108,7 +108,7 @@
 * [Events](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Events)  
   * [Our First Event](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Custom-Events#our-first-event)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Custom-Events#code-breakdown)  
-  * [Custom Events]()  
+  * [Custom Events](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Events#custom-events)  
 * [Extension Methods](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Extension-Methods)  
 * [Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
