@@ -3,19 +3,6 @@ We've gone through all the basics, the tideous setup process, we've even created
 
 Now the jouney to developing an actual usable **GTA V Mod Menu** will begin.
 
-## What you can expect
-We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process, I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
-
-## Useful Resources
-Learn **C#** and get the documentation from here [C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)  
-
-See the full **ScriptHookVDotNet** documentation here [ScriptHookVDotNet Documentation](https://nitanmarcel.github.io/scripthookvdotnet/scripting_v2/GTA.html)  
-
-See the **LemonUI** **Code** here [LemonUI](https://github.com/LemonUIbyLemon/LemonUI)  
-Also have a look at the [LemonUI Wiki](https://github.com/LemonUIbyLemon/LemonUI/wiki/Quick-Start)  
-
-**Note**: _**LemonUI** is not very well documented yet. You are probably better off looking through the **LemonUI** library in code. Have a look at [Using Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Using-Visual-Studio) to see how to inspect code and documentation._  
-
 # LemonUI
 **LemonUI** is a library for **ScriptHookVDotNet** developed by **Lemon** based on the **NativeUI** by **Guad**. **LemonUI** is free, open-source and in my opinion one of the best and easiest ways to create a modern **Menu** in **Grand Theft Auto V**
 
