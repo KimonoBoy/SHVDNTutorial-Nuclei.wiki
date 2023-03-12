@@ -52,6 +52,7 @@
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#first-mod-menu)  
   * [Main Class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#main-class)  
     * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#the-code)  
+      * [Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown)  
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
