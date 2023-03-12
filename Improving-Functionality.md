@@ -1,2 +1,1 @@
-# Improving Functionality
 We've covered a lot of stuff regarding our **Menu** and we haven't done much **Scripting**, but the previous processes can help us improve our productivity and quickly scale and maintain our code. In this section we'll use all of this to our advantage when we begin writing **Scripts** for each of our **Features**.
