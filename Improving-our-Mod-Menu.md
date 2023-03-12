@@ -515,6 +515,8 @@ public abstract class MenuBase : NativeMenu
 }
 ```  
 
+##### Code Breakdown
+
 **T** is a generic type, **T** can be specified as anything. To better understand how the generic type works, let's just jump straight ahead to the 
 
 #### Using our AddListItem<T> Method in our Menu
