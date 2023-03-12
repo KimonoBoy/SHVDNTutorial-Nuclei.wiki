@@ -47,8 +47,8 @@
 * [Nuclei](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#introducing-nuclei)  
 * [What to expect?](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#what-you-can-expect)  
 * [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#useful-resources)  
-* [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI#lemonui)
-  * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-LemonUI)  
+* [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#lemonui)
+  * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#implementing-lemonui-library-in-visual-studio)  
 
 [Creating our First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu)
 * [First Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Our-First-Menu#the-code)
