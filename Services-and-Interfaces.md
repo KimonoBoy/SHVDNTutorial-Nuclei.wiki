@@ -30,6 +30,8 @@ namespace Nuclei.Services.Player;
 
 public interface IPlayerService
 {
+    public bool IsInvincible { get; }
+    public int WantedLevel { get; }
     event EventHandler PlayerFixed;
     void FixPlayer();
     void SetInvincible(bool isInvincible);
@@ -61,7 +63,7 @@ public class PlayerService : IPlayerService
 
 2. Then select **Implement Interface**  
 
-![image](https://user-images.githubusercontent.com/126190439/224557384-c9e90c3f-a13c-4515-b8b4-1037515530c3.png)  
+![image](https://user-images.githubusercontent.com/126190439/224693289-59a648a1-5b12-40ca-921b-67a46c7c9409.png)
 
 #### Conclusion
 So the **Interface** defines the structure of each class derived from it, and the class defines the logic associated with it.
