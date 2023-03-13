@@ -210,8 +210,11 @@ This doesn't seem like much yet, it's pretty much the same, yeah? You'll see why
 
 ### Beautify our Enum Titles
 Imagine having an Enum named **FixPlayer** or **SpawnVehicle**, or the **PedHash.AmandaTownley** (Which is also a Enum) we ofcourse would like to represent this in a meaningful way in our menu - so that we'll get the following **Titles** displayed instead  
+
 **FixPlayer**: _Fix Player_  
+
 **SpawnVehicle**: _Spawn Vehicle_  
+
 **AmandaTownley**: _Amanda Townley_  
 
 You get the point. 
