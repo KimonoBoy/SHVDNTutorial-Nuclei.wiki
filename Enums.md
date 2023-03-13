@@ -706,9 +706,9 @@ public class PlayerMenu : MenuBase
 See how we can now keep our **Menus** really clean?  
 
 ### Reducing Duplicates
-**Code Smells** is a termonology used in **programming** - it refers to code that works but is not optimal. Often when you provide the same code in multiple places you should take a step back and reimagine how you can optimize this code, maybe by adding a **Method** to handle the duplicate or an entire class to be responsible for doing that process. 
+The code in the MenuBase.cs file includes two constructors with similar functionality but different parameters. In order to optimize the code and reduce duplicates, the second constructor can be based on the first constructor. The first constructor is defined with two parameters, subtitle and description, and the second constructor is defined with one parameter, enum. The second constructor will call the first constructor and pass in the result of @enum.ToPrettyString() as the subtitle parameter and @enum.GetDescription() as the description parameter. This eliminates the need to repeat the same logic in both constructors and makes the code more efficient.
 
-In our **MenuBase.cs** we have two constructors that are similar - the only difference is the parameters. But imagine that we add more functionality to the Constructor, rather than just the **Pool.Add(this);**, maybe we change the style of our menu, the colors, the size and what not, maybe we add multiple **Events**, we would have to pass all of these to each **Constructor**, but there is a workaround for that, we can define the logic in just one **Constructor** and then have the 2nd or 3rd constructor be based off of that. Like this  
+Let me show you an example  
 
 **Old MenuBase.cs**
 ```C#
