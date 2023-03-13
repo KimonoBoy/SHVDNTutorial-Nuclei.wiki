@@ -757,7 +757,7 @@ Let me show you an example
 ```C#
 protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
 ```
-Since we know both **Constructors** should contain the same behavior, we're basically just saying that our 2nd **Constructor** with the **enum** should be based on the first **Constructor**  
+Notice the **this** keyword replacing the **base** keyword. Since we know both **Constructors** should contain the same behavior, we're basically just saying that our 2nd **Constructor** with the **enum** should be based on the first **Constructor**  
 
 To better illustrate it, below is an example of a **MenuBase Constructor** that does more than just adding items to the pool:  
 ```C#
