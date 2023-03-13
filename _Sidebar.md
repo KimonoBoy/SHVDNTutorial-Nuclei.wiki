@@ -104,6 +104,7 @@
     * [Example](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services-and-Interfaces#example)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services-and-Interfaces#conclusion)  
   * [Implementing our Service](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services-and-Interfaces#implementation)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services-and-Interfaces#code-breakdown)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Services-and-Interfaces#conclusion-1)  
 * [Events](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Events)  
   * [Our First Event](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Custom-Events#our-first-event)  
