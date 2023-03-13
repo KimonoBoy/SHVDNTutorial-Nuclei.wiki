@@ -125,6 +125,7 @@
     * [Updating our MenuBase to use Enums](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#updating-our-menubase)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#code-breakdown-1)  
       * [Implementing the Items](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#implementing-the-items)  
+      * [Reducing Duplicates](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#reducing-duplicates)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Enums#conclusion)  
 * [Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu)  
   * [Implementing a Vehicle Spawner Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Vehicle-Spawner-Menu#implementing-a-vehicle-spawner-menu)  
