@@ -127,11 +127,48 @@ namespace Nuclei.Services.Player
 }
 ```  
 
+### Code Breakdown
+Before updating our **Scripts** to reflect the changes, let's breakdown the code in our **Interface** and **Service**  
+
+**IPlayerService.cs**
+```C#
+    bool IsInvincible { get; }
+    int WantedLevel { get; }
+    event EventHandler PlayerFixed;
+    void FixPlayer();
+    void SetInvincible(bool isInvincible);
+    void SetWantedLevel(int wantedLevel);
+```  
+
+We define a **Property** to hold the **IsInvincible**-state, a **Property** to hold the **WantedLevel**-state, then a **PlayerFixed**-event that can be subscribed to, the **PlayerFixed** is triggered through the **void FixPlayer();**-method. Our **Properties** only defines a **Getter** we then use two Methods to change the state of **IsInvincible** and **WantedLevel** respectively. 
+
+**PlayerService.cs**
+```C#
+        /// <summary>
+        /// A property that determines whether the player is invincible or not.
+        /// </summary>
+        public bool IsInvincible { get; private set; }
+
+        /// <summary>
+        /// A property that represents the wanted level of the player.
+        /// </summary>
+        public int WantedLevel { get; private set; }
+```  
+
+In the implementation of our **IPlayerService.cs** we also add a **Setter** to our properties, we define these **Setters** as private - we only want the properties to be updated through our Set-**Methods** - we could also make the **Setter** **public** and directly set the properties value by assigning them like so:  
+```C#
+WantedLevel = wantedLevel;
+```
+
+You can learn more about properties at [Properties](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties)  
+
+Feel free to continue to the **Script** part of this guide  
+
 2. In your **Scripts/Player** folder create a new file called **PlayerScript.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223366811-d5c20811-1342-4f92-a185-0478c72cabab.png)  
 
-This **Script** is responsible for handling everything related to the **Player**  
+This **Script** is responsible for handling everything related to the actual **Player** and its **Character** in game    
 
 3. Add the following code to the **PlayerScript.cs**  
 
