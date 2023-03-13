@@ -703,6 +703,82 @@ public class PlayerMenu : MenuBase
     }
 }
 ``` 
-See how we can now keep our **Menus** really clean? 
+See how we can now keep our **Menus** really clean?  
+
+### Reducing Duplicates
+**Code Smells** is a termonology used in **programming** - it refers to code that works but is not optimal. Often when you provide the same code in multiple places you should take a step back and reimagine how you can optimize this code, maybe by adding a **Method** to handle the duplicate or an entire class to be responsible for doing that process. 
+
+In our **MenuBase.cs** we have two constructors that are similar - the only difference is the parameters. But imagine that we add more functionality to the Constructor, rather than just the **Pool.Add(this);**, maybe we change the style of our menu, the colors, the size and what not, maybe we add multiple **Events**, we would have to pass all of these to each **Constructor**, but there is a workaround for that, we can define the logic in just one **Constructor** and then have the 2nd or 3rd constructor be based off of that. Like this  
+
+**Old MenuBase.cs**
+```C#
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : base("Nuclei", @enum.ToPrettyString(), @enum.GetDescription())
+    {
+        Pool.Add(this);
+    }
+```
+
+**New MenuBase.cs**
+```C#
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
+    {
+    }
+```  
+
+Since we know both **Constructors** should contain the same behavior, we're basically just saying that our 2nd **Constructor** with the **enum** should be based on the first **Constructor**  
+
+To better illustrate it, below is an example of a **MenuBase Constructor** that does more than just adding items to the pool:  
+```C#
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        SubtitleFont = Font.Pricedown;
+
+        Shown += OnShown;
+        SelectedIndexChanged += OnSelectedIndexChanged;
+
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
+    {
+    }
+```
 
 ## Conclusion
