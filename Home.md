@@ -5,14 +5,7 @@
 The aim of **Nuclei** and its accompanying **Wiki** is to educate and assist individuals who are interested in creating mods for **Grand Theft Auto V** but lack the knowledge or experience to get started or perform more complex **scripting**. The **Wiki** provides a navigation menu on the right side of the page to help users access relevant information and resources.  
 
 ## Recommended to follow this curriculum
-* Basic Programming Knowledge
-  * Data Types
-  * Classes/Objects
-  * Loops
-  * Arrays and Collections  
-* Coffee
-
-You can learn more about all of the above at: **[C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)** - there are also videos to help you get started.  
+Some basic understanding of the **Advanced** section covered in the **NucleiLite** version [NucleiLite - Wiki](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki) or **Programming Knowdlegde** in general.  
 
 ## What you can expect
 We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process, I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
