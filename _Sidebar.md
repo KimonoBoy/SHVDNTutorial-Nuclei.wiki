@@ -9,25 +9,7 @@
 
 ## Installation Process
 
-[Installing ScriptHookV](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)  
-* [Download](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV#download)  
-* [Install](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV#install)  
-* [Test](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV#test)  
-
-[Installing ScriptHookVDotNet](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet)  
-* [Requirements](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#requirements)  
-* [Download](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#download)  
-* [Install](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#install)  
-* [Test](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookVDotNet#test)  
-
-[Setting up your Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment)  
-* [What is a Development Environment](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#development-environment)  
-* [Setting up Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#setting-up-visual-studio)  
-* [OPTIONAL: Applying the latest C# language support](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#applying-latest-c-language-support)  
-* [Integrating ScriptHookVDotNet in Visual Studio](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#integrating-scripthookvdotnet-in-visual-studio)  
-* [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Setting-up-your-Development-Environment#conclusion)  
-
-[Using Visual Studio Features]()  
+[Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
 
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
@@ -37,10 +19,8 @@
 * [Testing the Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#testing-the-script)  
 
 ### Making our life easier
-[Speed up your development process](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process)
-* [Reloading Scripts with a Hotkey](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#reloading-scripts-hotkey)
-* [Building directly into the scripts folder](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#building-directly-to-your-scripts-folder)  
-  * [Testing](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Speed-up-your-development-process#test)  
+
+[Visit NucleiLite - Visual Studio Tips and Tricks](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#visual-studio-tips-and-tricks)  
 
 ### Creating a Fix Player Script
 [Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
