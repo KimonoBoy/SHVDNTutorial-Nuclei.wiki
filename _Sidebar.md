@@ -136,8 +136,10 @@
 * [Menu Toggle - To Always Display Latest Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle)  
   * [Updating MenuBase with a Toggle Method](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle#updating-our-menubase-with-a-toggle)  
   * [Test](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Menu-Toggle#test)  
+* [Styling our Menu]()  
+  * [Creating our own HeaderItem]()  
+  * [Changing Appearance]()  
   
-
 [Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
 * [LINQ-Expressions]
 * [Native Calls]
