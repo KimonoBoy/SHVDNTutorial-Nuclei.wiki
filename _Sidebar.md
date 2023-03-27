@@ -10,6 +10,7 @@
 ## Installation Process
 
 [Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
+[Optional - Applying Latest C# Language]()  
 
 ## Creating a Mod
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
