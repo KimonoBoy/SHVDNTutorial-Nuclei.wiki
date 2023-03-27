@@ -9,10 +9,11 @@
 
 ## Installation Process
 
-[Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
-[Optional - Applying Latest C# Language]()  
+* [Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
+* [Optional - Applying Latest C# Language]()  
 
 ## Creating a Mod
+
 [Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
 * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#the-code)  
 * [Building the Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#building-the-script)  
@@ -21,7 +22,7 @@
 
 ### Making our life easier
 
-[Visit NucleiLite - Visual Studio Tips and Tricks](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#visual-studio-tips-and-tricks)  
+* [Visit NucleiLite - Visual Studio Tips and Tricks](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#visual-studio-tips-and-tricks)  
 
 ### Creating a Fix Player Script
 [Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
