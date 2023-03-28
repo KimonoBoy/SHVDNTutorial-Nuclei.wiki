@@ -10,7 +10,7 @@
 ## Installation Process
 
 * [Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
-* [Optional - Applying Latest C# Language]()  
+* [Optional - Applying Latest C# Language](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Applying-Latest-C%23-Support)  
 
 ## Creating a Mod with Visual Studio
 
