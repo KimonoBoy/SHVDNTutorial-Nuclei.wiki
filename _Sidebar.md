@@ -12,13 +12,9 @@
 * [Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
 * [Optional - Applying Latest C# Language]()  
 
-## Creating a Mod
+## Creating a Mod with Visual Studio
 
-[Your First Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script)  
-* [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#the-code)  
-* [Building the Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#building-the-script)  
-  * [Locating the .dll](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#locating-the-build-dll-file)  
-* [Testing the Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Your-First-Script#testing-the-script)  
+* [Visit NucleiLite - Your First Script](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#our-first-dll-compiled-script)  
 
 ### Making our life easier
 
