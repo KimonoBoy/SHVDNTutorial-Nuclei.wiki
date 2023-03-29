@@ -6,7 +6,7 @@
 * [What to Expect](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki#what-you-can-expect)  
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
-## Installation Process
+## Updating C# Language Support
 * [Optional - Applying Latest C# Language](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Applying-Latest-C%23-Support)  
 
 ## Useful Resources
