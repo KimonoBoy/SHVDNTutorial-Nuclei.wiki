@@ -25,7 +25,7 @@ The first thing we need to do is to **create** a **new Project** called **Nuclei
 
 ![image](https://user-images.githubusercontent.com/126190439/228641008-97a5f658-76e6-4907-a70c-ff94f196f4c8.png)
 
-5. Once setup **implement** the missing **dependencies** by following this <a href="https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#creating-a-new-project" target="_blank">Creating a new Project</a>
+5. Once setup **implement** the missing **dependencies** by following this <a href="https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#creating-a-new-project" target="_blank" rel="noopener noreferrer">Creating a new Project</a>
 
 ## Abstract Classes
 An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.   
