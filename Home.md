@@ -8,9 +8,13 @@ The aim of **Nuclei** and its accompanying **Wiki** is to educate and assist ind
 The **Wiki** provides a navigation menu on the right side of the page, to help users access relevant information and resources.  
 
 ## Recommended to follow this curriculum
-The **NucleiLite** provides the **user** with an **easy-to-follow** setup process of **Visual Studio**, **ScriptHookV**, **ScriptHookVDotNet** and **LemonUI** while also providing **sample scripts** and a **very basic**, **but functional** menu called **NucleiLite Mod Menu**  
+The **NucleiLite mod** offers users a **simple setup process** for **Visual Studio**, **ScriptHookV**, **ScriptHookVDotNet** and **LemonUI**, as well as **sample scripts** and a **basic yet functional menu** called the **NucleiLite Mod Menu**. 
 
-This **mod - Nuclei** and it's associated **Wiki** is an extension and elaboration of the **Lite Version** - this version expects that you already know the absolute basics and that you have some basic understanding of **C#**, **.NET** and their **concepts** in **general**  
+Meanwhile, the **Nuclei mod** and its **associated Wiki** serve as an **expansion** and **enhancement** of the **Lite Version**, assuming that users already possess **fundamental knowledge** of **C#**, **.NET**, and their concepts.
+
+In order to follow this curriculum, I highly recommend you to complete the **NucleiLite - Mod Menu section** of **NucleiLite** found here [NucleiLite - Creating a Mod Menu](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)    
+
+If you already did this, and **NucleiLite** forwarded you to this **page**, feel free to continue!
 
 ## What you can expect
 We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process, I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
