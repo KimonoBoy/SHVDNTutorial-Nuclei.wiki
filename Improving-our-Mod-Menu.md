@@ -31,8 +31,9 @@ Read more about Actions here [Actions](https://learn.microsoft.com/en-us/dotnet/
 With the above in mind, we'll create a **base** **Menu** which will be our **blueprint** for all our **Menus**  
 
 1. **Add** a new Class named **MenuBase** to your **Project**  
+See [NucleiLite - Adding a new File](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#adding-a-new-file-to-your-project)  
 
-2. **Copy** and **Paste** the code below into your new class  
+2. **Copy** and **Paste** the **code** below into your new **class**  
 
 **MenuBase.cs**
 ```C#
