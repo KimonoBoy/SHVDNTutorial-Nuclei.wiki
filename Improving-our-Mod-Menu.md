@@ -5,6 +5,8 @@ But as you can probably imagine, adding more and more sub menus, with lots of it
 
 So before adding a bunch of features to our Mod Menu, we will define how a menu should behave and then create new menus using this blueprint.   
 
+## Creating a new **Nuclei Project**
+
 ## Abstract Classes
 An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.   
 
