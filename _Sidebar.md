@@ -1,35 +1,18 @@
 # Table of Content
 
 ## Quick Introduction
-
 [Introduction](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/)  
 * [Recommended To Follow this Guide](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#recommended-to-follow-this-curriculum)  
 * [What to Expect](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki#what-you-can-expect)  
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
 ## Installation Process
-
-* [Visit NucleiLite - Setting up Our Environment](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu)  
 * [Optional - Applying Latest C# Language](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Applying-Latest-C%23-Support)  
-
-## Creating a Mod with Visual Studio
-
-* [Visit NucleiLite - Your First Script](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#our-first-dll-compiled-script)  
-
-### Making our life easier
-
-* [Visit NucleiLite - Visual Studio Tips and Tricks](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#visual-studio-tips-and-tricks)  
-
-### Creating a Fix Player Script
-[Fix Player Script](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script)  
-* [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Fix-Player-Script#the-code)  
 
 ## Useful Resources
 [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Useful-Resources)  
 
-## Creating a Mod Menu
-[Visit NucleiLite - Developing a Mod Menu](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/Developing-our-Mod-Menu)  
-
+## Creating Nuclei
 [Improving Our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
 * [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)  
 * [Actions](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#actions)  
