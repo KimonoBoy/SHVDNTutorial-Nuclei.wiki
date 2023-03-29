@@ -6,7 +6,7 @@ But as you can probably imagine, **adding more** and more **sub menus**, **with 
 So **before adding a bunch** of features **to our Mod Menu**, we will **define** how a **menu** should **behave** and then **create new menus** using this **blueprint**.   
 
 ## Creating a new **Nuclei Project**
-The first thing we need to do is to **create** a **new Project** called **Nuclei**. Follow the instructions from the **NucleiLite** here, but instead of naming your project **NucleiLite**, name it **Nuclei**    
+The first thing we need to do is to **create** a **new Project** called **Nuclei**. Follow the instructions from the **NucleiLite** in the link provided below, but instead of naming your project **NucleiLite**, name it **Nuclei**    
 
 [Create new Project](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#creating-a-new-project)  
 
