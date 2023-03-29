@@ -15,4 +15,6 @@ Please note that this is still under development and some of the links may not b
 
 Also note that some of the things I covered was written using **Resharper**. Gonna have to revisit these areas, expecting newcomers not to have **Resharper** installed and won't expect people to pay for it - so we'll use the **Visual Studio** build in tools instead.
 
+If you've followed the **NucleiLite** at [NucleiLite - Wiki](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki) and you ended up at this point - you can **skip** the entire **setup process** and first **scripts** and jump straight ahead to the [Improving our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)  
+
 [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
