@@ -1,11 +1,31 @@
 # Introduction
 We've set up a very basic mod menu called **NucleiLite** at [NucleiLite - Creating a Mod Menu](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu).  
 
-But as you can probably imagine, adding more and more sub menus, with lots of items in each, will make our code hard to read, maintain and update. We need to start thinking more abstract, and be more Objected Oriented, after all **C#** is a Object-Oriented-Programming language, meaning that responsibility should be split into smaller objects/classes.   
+But as you can probably imagine, **adding more** and more **sub menus**, **with lots** of **items** in each, will make our code **hard to read**, **maintain** and **update**. We need to start **thinking** more **abstract**, and be **more Objected Oriented**, after all **C#** is a **Object-Oriented-Programming language**, meaning that **responsibility** should be **split** into **smaller objects/classes**.   
 
-So before adding a bunch of features to our Mod Menu, we will define how a menu should behave and then create new menus using this blueprint.   
+So **before adding a bunch** of features **to our Mod Menu**, we will **define** how a **menu** should **behave** and then **create new menus** using this **blueprint**.   
 
 ## Creating a new **Nuclei Project**
+The first thing we need to do is to **create** a **new Project** called **Nuclei**. Follow the instructions below  
+
+1. **Open Visual Studio**  
+
+2. **Create a new Project**  
+
+![Create Project - Nuclei](https://user-images.githubusercontent.com/126190439/228639832-ac316578-3864-438b-a3ec-bca869738cc4.png)  
+
+3. **Select** the **Class Library (.NET Framework)**  
+
+![image](https://user-images.githubusercontent.com/126190439/228640145-c7dae926-49f3-44c1-9fb9-79f96eccf4a0.png)  
+
+**Note**: _Ensure the **Class Library** you select is the one with the **.NET Framework**-extension._  
+**Note**: _If you can't find **Class Library (.NET Framework)** in the **list** try the **Search for templates (Alt + S)**_  
+
+4. **Give** the **Project** a **name** in our case **Nuclei** and **Select** a **Desired Location**  
+
+![image](https://user-images.githubusercontent.com/126190439/228641008-97a5f658-76e6-4907-a70c-ff94f196f4c8.png)
+
+5. Once setup **implement** the missing **dependencies** by following this [Creating a new Project](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#creating-a-new-project){:target="_blank"}  
 
 ## Abstract Classes
 An abstract class in C# is a class that cannot be instantiated on its own and must be derived from by another class. Abstract classes are used as a base class from which other classes can be derived. They are often used to provide a common interface or implementation for a group of related classes.   
