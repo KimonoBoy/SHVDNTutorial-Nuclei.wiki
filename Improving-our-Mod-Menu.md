@@ -152,7 +152,7 @@ Not much is different from our previous example in our **Main.cs** but one thing
 MenuBase.Pool.Process();
 ```  
 
-Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this Static members in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
+Unlike before, we are calling the **.Pool** directly from our **MenuBase** class, this **Static members** in C# are class-level variables and methods that belong to the class itself, rather than instances of the class. They can be accessed without creating an instance of the class and are shared among all instances of the class. Once again you can learn more about Static members here [Static Members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members#static-members)  
 
 ## Adding a Method to our MenuBase to generate NativeItems
 Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
