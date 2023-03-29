@@ -291,6 +291,8 @@ public class PlayerController
 
 See how the **naming convention** of the **class**, the **variable** and the **methods** in this **code** is self-explanatory? 
 
+You can learn more about **naming conventions** to follow best practices and help others and the future-you to better understand your code at [Naming Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)  
+
 #### Comments
 
 #### Documentation
