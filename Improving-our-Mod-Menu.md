@@ -8,7 +8,7 @@ So **before adding a bunch** of features **to our Mod Menu**, we will **define**
 ## Creating a new **Nuclei Project**
 The first thing we need to do is to **create** a **new Project** called **Nuclei**. Follow the instructions from the **NucleiLite** in the link provided below, but instead of naming your project **NucleiLite**, name it **Nuclei**    
 
-(**Hold down CTRL**)
+(**Hold down CTRL**)  
 [Create new Project](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#creating-a-new-project)  
 
 ## Abstract Classes
