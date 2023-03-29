@@ -237,7 +237,7 @@ public enum MyEnum
 
 For **methods**, **properties**, and **events**, the **naming convention** is also **PascalCase**. **Additionally**, for **private fields** or **local variables**, the **convention** is to use **camelCase**, which means that the **first letter** of the **first word** is in **lowercase** and the **first letter** of **subsequent words** is **capitalized**.
 
-The **_**-prefix in a **private field** is not a standard, but I prefer using the **_**-prefix on **private fields** to differentiate between **local variables** and **private fields**, this way I know which **variables** are **accessible** from where    
+The **_ prefix** in a **private field** is not a universal standard, some prefer it, some don't, but I'm the ladder and I use **_ prefix** on **private fields** to differentiate between **local variables** and **private fields**, this way I know which **variables** are **accessible** from where    
 
 **Example**  
 ```C#
