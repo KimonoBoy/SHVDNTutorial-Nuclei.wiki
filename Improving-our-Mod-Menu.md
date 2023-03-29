@@ -63,7 +63,6 @@ public abstract class MenuBase : NativeMenu
 ```  
 
 ### Code Breakdown
-
 **MenuBase.cs**
 ```C#
 protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
@@ -157,7 +156,6 @@ Unlike before, we are calling the **.Pool** directly from our **MenuBase** class
 ## Adding a Method to our MenuBase to generate NativeItems
 Let's start by implementing the simplest Method in our MenuBase. This Method generates a new NativeItem for us  
 
-
 **MenuBase.cs**
 ```C#
 using System;
@@ -207,6 +205,95 @@ public abstract class MenuBase : NativeMenu
 ```  
 
 ### Code Breakdown  
+
+#### Naming Conventions, Comments and Documentation
+**WAIT!** You've probably noticed that I used a certain **"style"** when naming my **methods** and **variables**, I've also started to add some 
+```/// <summary></summary>``` tags above my **properties** and **methods** and this line ```// anonymous method to handle the event```???.
+
+"It's one thing to **write code**, it's a whole nother to **write code other people understand**." This is my **absolute best advice** I ever had through my years as a **developer** and has been my **main** focus-point ever since - the reasoning is not **others** but **myself years later**. 
+
+Let me elaborate.  
+
+#### Naming Conventions
+In **C#**, the **naming conventions** for **classes**, **interfaces**, and **enums** are **PascalCase**, which means that the **first letter** of **each word** is **capitalized**.  
+
+**Example**  
+```C#
+public class MyClass
+{
+    // Class implementation
+}
+
+public interface IMyInterface
+{
+    // Interface implementation
+}
+
+public enum MyEnum
+{
+    // Enum values
+}
+```  
+
+For **methods**, **properties**, and **events**, the **naming convention** is also **PascalCase**. **Additionally**, for **private fields** or **local variables**, the **convention** is to use **camelCase**, which means that the **first letter** of the **first word** is in **lowercase** and the **first letter** of **subsequent words** is **capitalized**.
+
+The **_**-prefix in a **private field** is not a standard, but I prefer using the **_**-prefix on **private fields** to differentiate between **local variables** and **private fields**, this way I know which **variables** are **accessible** from where    
+
+**Example**  
+```C#
+public class MyClass
+{
+    private int _myPrivateField;
+    
+    public void MyMethod()
+    {
+        var myLocalVariable = "A local variable holding this string.";
+        _myPrivateField = 10;
+    }
+
+    public void AnotherMethod()
+    {
+        var myLocalVariable = _myPrivateField;
+    }
+    
+    public int MyProperty { get; set; }
+    
+    public event EventHandler MyEvent;
+}
+```  
+
+Another important part of **naming conventions** is to **name** your **members** and **objects** with **meaningful names** - consider the below **class**
+
+```C#
+using GTA;
+using GTA.Native;
+
+public class PlayerController
+{
+    private Ped _character = Game.Player.Character;
+
+    public void Kill()
+    {
+        _character.Kill();
+    }
+
+    public void GiveWeapon(WeaponHash weaponHash)
+    {
+        _character.Weapons.Give(WeaponHash.AssaultRifle, 10, true, true);
+    }
+
+    public void SetHealth(int health)
+    {
+        _character.Health = health;
+    }
+}
+```
+
+See how the **naming convention** of the **class**, the **variable** and the **methods** in this **code** is self-explanatory? 
+
+#### Comments
+
+#### Documentation
 
 **MenuBase.cs**
 ```C#
