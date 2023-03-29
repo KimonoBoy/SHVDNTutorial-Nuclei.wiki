@@ -27,29 +27,8 @@
 ## Useful Resources
 [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Useful-Resources)  
 
-## The real Jouney
-[Creating our First Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney)  
-* [LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#lemonui)
-  * [Setting up LemonUI](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#implementing-lemonui-library-in-visual-studio)  
-* [Creating a Simple Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#creating-a-simple-menu)  
-  * [Main Class](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#main-class)  
-    * [The Code](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#the-code)  
-      * [Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion) 
-  * [Adding an Item to our Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#adding-an-item-to-our-menu)  
-    * [NativeItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#nativeitem)  
-      * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-1)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-1)  
-    * [NativeCheckboxItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#nativecheckboxitem)  
-      * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-2)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-2)  
-    * [NativeListItem](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#nativelistitem)  
-      * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-3)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-3)  
-    * [Sub Menus](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#submenus)  
-      * [Code Breakdown](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#code-breakdown-4)  
-      * [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-4)   
-* [Conclusion](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/The-real-Jouney#conclusion-5)  
+## Creating a Mod Menu
+[Visit NucleiLite - Developing a Mod Menu](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/Developing-our-Mod-Menu)  
 
 [Improving Our Mod Menu](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
 * [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)  
