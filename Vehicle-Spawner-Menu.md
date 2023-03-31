@@ -318,6 +318,7 @@ public class VehicleSpawnerScript : Script
         SpawnVehicle(vehicleHash);
     }
 
+
     /// <summary>
     ///     Spawns a Vehicle from the given VehicleHash.
     /// </summary>
@@ -328,12 +329,17 @@ public class VehicleSpawnerScript : Script
         var vehicleModel = new Model(vehicleHash);
         vehicleModel.Request();
 
+        // Wait for the model to load.
+        while (!vehicleModel.IsLoaded) Yield();
+
         // 1st parameter - Create the Vehicle from the model.
         // 2nd parameter - Position the Vehicle 5.0f in front of the player.
         // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right infront of Player)
         var vehicle = World.CreateVehicle(vehicleModel,
             Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
             Game.Player.Character.Heading + 90);
+        
+        // Places the Vehicle on all wheels
         vehicle.PlaceOnGround();
 
         // Remove the model from resources.
