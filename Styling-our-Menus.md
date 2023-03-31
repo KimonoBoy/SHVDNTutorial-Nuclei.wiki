@@ -1,6 +1,6 @@
 This **section** will **focus** on the **design** and **presentation** of our **menus**. We aim to **achieve** a **consistent style** that can be applied to **all menus**, **including sub-menus**. Additionally, we will explore how to **enhance** the **functionality** of the **existing NativeItems** in the **LemonUI Library** to **create** our own **customized versions**. This will allow us to accomplish other tasks. For instance, we will be using the **NativeItem** to **develop** a **NativeHeaderItem** that can **group** and **categorize** the **items** in our **menus**. By doing so, we can **improve** the **organization** and **navigation** of our **menus** for a **better user experience**.  
 
-## Styling our Menus
+## Changing Appearance
 We've created a **MenuBase.cs class** which represents all our **menus** including their **looks** and **behavior**, this same **class** is where we'll **update** the **design** to ensure **consistency** across all **menus**  
 
 We'll also **create** a **HeaderItem** that does nothing except displaying a **Category Title** the **HeaderItem** can not be selected and the **next** item is instead **selected** when the **HeaderItem** is being **selected**. Below you'll see an example of what the purpose of the **HeaderItem** is  
