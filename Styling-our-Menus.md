@@ -287,4 +287,10 @@ public abstract class MenuBase : NativeMenu
 I totally dig the **Black**, but you can use whatever **color** you like.  
 
 ## Creating a NativeHeaderItem
+Let's first **create** a **place** for our **custom** items. A **new folder** under our **UI** folder named **Items** and then **add** a new **class file** to that **folder** called **NativeHeaderItem.cs**   
 
+1. **Create** a new **Folder** named **Items** inside your **UI Folder**  
+
+2. **Create** a new **class** inside the newly created folder called **NativeHeaderItem.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/229204102-e9a7e73b-1209-4f1d-ba47-46d1a5c64bb3.png)  
