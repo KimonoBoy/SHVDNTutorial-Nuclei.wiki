@@ -88,14 +88,16 @@
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#code-breakdown-1)  
       * [Skip the Header on Selection](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#skip-the-headeritem-when-selected)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#code-breakdown-2)  
-  
-[Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
-* [LINQ-Expressions]
-* [Native Calls]
-* [Ticks Explained]  
-* [Custom Timers]  
-* [Handling and Logging Errors and Exceptions]  
-* [Save & Load]
 
-[Completing the Mod]  
+### Improving Stability, Functionality and Performance
+[Improving Stability]()  
+* [Handling Exceptions]()  
+[Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
+* [Native Calls]()  
+* [LINQ-Expressions]()  
+[Improving Performance]()  
+* [Analyzing Performance]()  
+* [Custom Timers]()  
+
+### Completing the Mod  
 (Here all the features will be added as bullet points, from FixPlayer, to adjusting vehicle modifications, animations and much more.)
