@@ -92,9 +92,11 @@
 ### Improving Stability, Functionality and Performance
 [Improving Stability]()  
 * [Handling Exceptions]()  
+
 [Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
 * [Native Calls]()  
 * [LINQ-Expressions]()  
+
 [Improving Performance]()  
 * [Analyzing Performance]()  
 * [Custom Timers]()  
