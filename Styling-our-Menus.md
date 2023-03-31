@@ -18,8 +18,38 @@ We've created a **MenuBase.cs class** which represents all our **menus** includi
         SubtitleFont = Font.Pricedown;
 
         Shown += OnShown;
-        SelectedIndexChanged += OnSelectedIndexChanged;
 
         Pool.Add(this);
     }
+```  
+
+2. **Build** and **Reload** your **scripts** and bring up the **Menu**  
+
+![image](https://user-images.githubusercontent.com/126190439/229097152-358af2db-06e8-48d1-b2f3-eada9a6a58b3.png)  
+
+Notice how the **Font** of the **SubTitle** - **Main** changed. Entering a new **menu** the **font-style** remains the same:  
+
+![image](https://user-images.githubusercontent.com/126190439/229097355-1048891c-1c43-42e8-85a3-8f50c900c35f.png)  
+
+**SubTitleFont** is a part of the **NativeMenu class** - it can be set to any of the **fonts** defined in the **Font Enum Collection** 
+
+```C#
+namespace GTA.UI
+{
+    //
+    // Summary:
+    //     An enumeration of fonts the game supports.
+    public enum Font
+    {
+        ChaletLondon,
+        HouseScript,
+        Monospace,
+        Leaderboard,
+        ChaletComprimeCologne,
+        FixedWidthNumbersStyle,
+        ChaletComprimeCologneNotGamerName,
+        Pricedown,
+        Taxi
+    }
+}
 ```
