@@ -294,3 +294,93 @@ Let's first **create** a **place** for our **custom** items. A **new folder** un
 2. **Create** a new **class** inside the newly created folder called **NativeHeaderItem.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/229204102-e9a7e73b-1209-4f1d-ba47-46d1a5c64bb3.png)  
+
+3. **Copy** and **Paste** the following code to your **NativeHeaderItem.cs**  
+
+**NativeHeaderItem.cs**  
+```C#
+using System;
+using System.Drawing;
+using GTA;
+using GTA.UI;
+using LemonUI.Menus;
+using Font = GTA.UI.Font;
+
+namespace Nuclei.UI.Items;
+
+public class NativeHeaderItem : NativeItem
+{
+    /// <summary>
+    /// Creates a new NativeHeaderItem.
+    /// 
+    /// The purpose of the HeaderItem is to group items together.
+    /// </summary>
+    /// <param name="title">The DisplayTitle of the HeaderItem</param>
+    public NativeHeaderItem(string title) : base(title)
+    {
+        Colors.BackgroundNormal = Color.FromArgb(230, 0, 0, 0);
+        Colors.TitleNormal = Color.FromArgb(230, 255, 255, 255);
+        UseCustomBackground = true;
+        UpdateColors();
+
+        TitleFont = Font.Pricedown;
+    }
+
+
+    public override void Draw()
+    {
+        title.Draw();
+    }
+}
+```  
+
+### Code Breakdown
+Let's have a look at what's going on here
+
+```C#
+public class NativeHeaderItem : NativeItem
+```
+
+We extend the **NativeItem Class** to **create** our own **implementation** of the **NativeItem**  
+
+```C#
+Colors.BackgroundNormal = Color.FromArgb(230, 0, 0, 0);
+```  
+
+The **BackgroundNormal** reads the following **"The normal color of the custom background if LemonUI.Menus.NativeItem.UseCustomBackground is set to true."** - meaning the **Background Color Displayed** when the **Item** is **not disabled** and **not selected**  
+
+The ```.FormArgb(230, 0, 0, 0);``` reads the following  
+
+**"Creates a System.Drawing.Color structure from the four ARGB component (alpha, red, green, and blue) values. Although this method allows a 32-bit value to be passed for each component, the value of each component is limited to 8 bits."**  
+
+The **Alpha value** indicates **opacity/transparency** where **0** means **absolute transparent** and **255** means **absolute opaque**, the last **three arguments** represents the **R**, **G**, **B** spectrum, ranging from **0-255** where **0** is the **darkest** and **255** the **brightest** - it basically defines the **absence** of the **color** where **255** represents the **maximum value** of each **color**  
+
+Our code above **creates** a **black background** that is slightly **transparent** 
+
+```C#
+Colors.TitleNormal = Color.FromArgb(230, 255, 255, 255);
+```  
+
+**TitleNormal** represents the **normal state** of the **Title** that is **not selected** and **not disabled**  
+
+The **.FromArgb(255, 255, 255, 255);** represents the **most opaque** and the **brightest color (white)**  
+
+```C#
+UseCustomBackground = true;
+```  
+
+This is used to **allow** the **background color** to change.
+
+```C#
+UpdateColors();
+```  
+
+Once the **colors** have been **applied** we tell our **NativeHeaderItem** to **update** them respectively.  
+
+```C#
+TitleFont = Font.Pricedown;
+```
+
+Sets the **Font** of the **Title** for our **NativeHeaderItem**  
+
+
