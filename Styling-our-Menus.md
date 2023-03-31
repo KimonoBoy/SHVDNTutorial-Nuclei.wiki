@@ -978,4 +978,16 @@ If the **nextIndex** to be **selected** is **greater than or equal to 0** or **n
             SelectedIndex = nextIndex < 0 ? Items.Count - 1 : 0;
 ```  
 
-This block checks **if nextIndex** is **less than 0**, indicating that the **selection** has gone **out of bounds at the bottom of the list**. In this case, the **SelectedIndex** is set to the **last item** in the list, which has an **index** of **Items.Count - 1**. If **nextIndex** is **not less than 0**, it means that the **selection** has gone **out of bounds at the top of the list**. In this case, the **SelectedIndex** is set to the **first item** in the list, which has an **index** of **0**.
+This block checks **if nextIndex** is **less than 0**, indicating that the **selection** has gone **out of bounds at the bottom of the list**. In this case, the **SelectedIndex** is set to the **last item** in the list, which has an **index** of **Items.Count - 1**. If **nextIndex** is **not less than 0**, it means that the **selection** has gone **out of bounds at the top of the list**. In this case, the **SelectedIndex** is set to the **first item** in the list, which has an **index** of **0**.  
+
+You can learn more about the [Ternary Operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/conditional-operator)  
+
+Finally, in our **OnShown Method** we want to call the **SkipHeader() method** again, to ensure that the **Skip** is happening if a **menu** is **shown** where the **first item** is a **HeaderItem**  
+
+```C#
+    private void OnShown(object sender, EventArgs e)
+    {
+        LatestMenu = this;
+        SkipHeader();
+    }
+```
