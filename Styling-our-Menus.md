@@ -349,7 +349,7 @@ Colors.BackgroundNormal = Color.FromArgb(230, 0, 0, 0);
 
 The **BackgroundNormal** reads the following **"The normal color of the custom background if LemonUI.Menus.NativeItem.UseCustomBackground is set to true."** - meaning the **Background Color Displayed** when the **Item** is **not disabled** and **not selected**  
 
-The ```.FormArgb(230, 0, 0, 0);``` reads the following  
+The ```.FromArgb(230, 0, 0, 0);``` reads the following  
 
 **"Creates a System.Drawing.Color structure from the four ARGB component (alpha, red, green, and blue) values. Although this method allows a 32-bit value to be passed for each component, the value of each component is limited to 8 bits."**  
 
@@ -358,7 +358,7 @@ The **Alpha value** indicates **opacity/transparency** where **0** means **absol
 Our code above **creates** a **black background** that is slightly **transparent** 
 
 ```C#
-Colors.TitleNormal = Color.FromArgb(230, 255, 255, 255);
+Colors.TitleNormal = Color.FromArgb(255, 255, 255, 255);
 ```  
 
 **TitleNormal** represents the **normal state** of the **Title** - that is **not selected** and **not disabled**  
@@ -383,4 +383,261 @@ TitleFont = Font.Pricedown;
 
 Sets the **Font** of the **Title** for our **NativeHeaderItem**  
 
+```C#
+    public override void Draw()
+    {
+        title.Draw();
+    }
+```  
 
+The **override keyword** overrides the **functionality** of an **existing method**, the **override** can be **applied** to **methods** that are **defined** as **virtual**, see the example of the **Draw() method** from the **LemonUI Library**  
+
+```C#
+        //
+        // Summary:
+        //     Draws the item.
+        public virtual void Draw()
+        {
+            if (UseCustomBackground)
+            {
+                background.Draw();
+            }
+
+            title.Draw();
+            altTitle.Draw();
+            badgeLeft?.Draw();
+            badgeRight?.Draw();
+        }
+```  
+
+Our own **implementation** could **apply** the same **logic** and then our own **extension** by using the **base keyword** like so  
+
+```C#
+    public override void Draw()
+    {
+        base.Draw();
+
+        // our own logic goes here
+    }
+``` 
+
+We however don't want that, we're only interrested in **drawing** the **Title** on our **Items** so we'll remove the **base.Draw()** and call the **title.Draw()** as the only thing this **method** does  
+
+You can learn more about these two concepts at [Override](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override) and more about [Virtual](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual)  
+
+## Adding a Method to Generate NativeHeaderItems
+We can now **update** our **MenuBase** with the following code
+
+1. **Update** your **MenuBase.cs class** to the following  
+
+**MenuBase.cs**  
+```C#
+using System;
+using System.Drawing;
+using LemonUI;
+using LemonUI.Menus;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.UI.Items;
+using Font = GTA.UI.Font;
+
+namespace Nuclei.UI.Menus.Abstracts;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    ///     The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///     The latest active menu. This is used to determine which menu to return to when closing a menu.
+    /// </summary>
+    public static MenuBase LatestMenu { get; set; }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        SubtitleFont = Font.Pricedown;
+        Banner.Color = Color.Black;
+
+        Shown += OnShown;
+
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
+    {
+    }
+
+    /// <summary>
+    ///     Toggles the visibility of the menu.
+    /// </summary>
+    public void Toggle()
+    {
+        Visible = !Visible;
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string title, string description = "", Action action = null)
+    {
+        var item = new NativeItem(title, description);
+
+        // anonymous method to handle the event
+        item.Activated += (sender, args) => { action?.Invoke(); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(Enum @enum, Action action = null)
+    {
+        return AddItem(@enum.ToPrettyString(), @enum.GetDescription(), action);
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string title, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(title, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="defaultValue">The default checked state of the checkbox.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(Enum @enum, bool defaultValue = false, Action<bool> action = null)
+    {
+        return AddCheckbox(@enum.ToPrettyString(), @enum.GetDescription(), defaultValue, action);
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string title, string description = "", Action<T, int> action = null,
+        params T[] items)
+    {
+        var item = new NativeListItem<T>(title, description, items);
+        item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(Enum @enum, Action<T, int> action = null, params T[] items)
+    {
+        return AddListItem(@enum.ToPrettyString(), @enum.GetDescription(), action, items);
+    }
+
+    /// <summary>
+    ///     Adds a new submenu and associated item to the menu.
+    /// </summary>
+    /// <param name="subMenu">The Sub Menu to add.</param>
+    /// <returns>The item associated with the sub menu.</returns>
+    protected NativeSubmenuItem AddMenu(MenuBase subMenu)
+    {
+        var subMenuItem = AddSubMenu(subMenu);
+        subMenuItem.AltTitle = "Menu";
+        subMenuItem.AltTitleFont = Font.ChaletComprimeCologne;
+        return subMenuItem;
+    }
+
+    /// <summary>
+    ///     Adds a new NativeHeaderItem it to the menu.
+    /// </summary>
+    /// <param name="title">The title of the header item.</param>
+    /// <returns>The header item.</returns>
+    protected NativeHeaderItem AddHeader(string title)
+    {
+        var headerItem = new NativeHeaderItem(title);
+        Add(headerItem);
+        return headerItem;
+    }
+
+    private void OnShown(object sender, EventArgs e)
+    {
+        LatestMenu = this;
+    }
+}
+``` 
+
+**MenuBase.cs**
+```C#
+    /// <summary>
+    ///     Adds a new NativeHeaderItem it to the menu.
+    /// </summary>
+    /// <param name="title">The title of the header item.</param>
+    /// <returns>The header item.</returns>
+    protected NativeHeaderItem AddHeader(string title)
+    {
+        var headerItem = new NativeHeaderItem(title);
+        Add(headerItem);
+        return headerItem;
+    }
+```  
+
+### Code Breakdown
+As you can probably tell already, we can now **create** a new **NativeHeaderItem** simply by instantiating it like so  
+
+```C#
+var headerItem = new NativeHeaderItem(title);
+```
+
+We can add the **NativeHeaderItem** to our **Menu** like any other **NativeItem** simply by calling  
+
+```C#
+Add(headerItem);  
+```  
+
+## Skip the **HeaderItem** when **selected**  
+So we want our **HeaderItem** to simply just **group items**, we don't want to be able to **select** it, but simply **skip** it and **select** the **next item** instead, automatically  
+
+![](https://clipchamp.com/watch/F62XlSQ3mUC)
