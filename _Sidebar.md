@@ -89,15 +89,14 @@
       * [Skip the Header on Selection](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#skip-the-headeritem-when-selected)  
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#code-breakdown-2)  
 
-### Improving Stability, Functionality and Performance
-[Improving Stability]()  
+#### Improving Stability
 * [Handling Exceptions]()  
 
-[Improving Functionality](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-Functionality)  
+#### Improving Functionality
 * [Native Calls]()  
 * [LINQ-Expressions]()  
 
-[Improving Performance]()  
+#### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
 
