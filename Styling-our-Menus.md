@@ -361,7 +361,7 @@ Our code above **creates** a **black background** that is slightly **transparent
 Colors.TitleNormal = Color.FromArgb(230, 255, 255, 255);
 ```  
 
-**TitleNormal** represents the **normal state** of the **Title** that is **not selected** and **not disabled**  
+**TitleNormal** represents the **normal state** of the **Title** - that is **not selected** and **not disabled**  
 
 The **.FromArgb(255, 255, 255, 255);** represents the **most opaque** and the **brightest color (white)**  
 
