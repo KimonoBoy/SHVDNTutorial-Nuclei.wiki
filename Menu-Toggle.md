@@ -43,7 +43,7 @@ public abstract class MenuBase : NativeMenu
     ///     Creates a new menu.
     /// </summary>
     /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
-    protected MenuBase(Enum @enum) : this("Nuclei", @enum.ToPrettyString(), @enum.GetDescription())
+    protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
     {
     }
 
