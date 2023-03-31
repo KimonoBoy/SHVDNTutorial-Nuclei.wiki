@@ -638,6 +638,7 @@ Add(headerItem);
 ```  
 
 ## Skip the **HeaderItem** when **selected**  
-So we want our **HeaderItem** to simply just **group items**, we don't want to be able to **select** it, but simply **skip** it and **select** the **next item** instead, automatically  
+So we want our **HeaderItem** to simply just **group items**, we don't want to be able to **select** it, but simply **skip** it and **select** the **next item** instead, automatically (see GIF below)  
 
-![](https://clipchamp.com/watch/F62XlSQ3mUC)
+
+![Video uden titel (2)](https://user-images.githubusercontent.com/126190439/229218351-ea899514-83b0-4480-a2b1-741d75b6966d.gif)  
