@@ -3,6 +3,10 @@ This **section** will **focus** on the **design** and **presentation** of our **
 ## Styling our Menus
 We've created a **MenuBase.cs class** which represents all our **menus** including their **looks** and **behavior**, this same **class** is where we'll **update** the **design** to ensure **consistency** across all **menus**  
 
+We'll also **create** a **HeaderItem** that does nothing except displaying a **Category Title** the **HeaderItem** can not be selected and the **next** item is instead **selected** when the **HeaderItem** is being **selected**. Below you'll see an example of what the purpose of the **HeaderItem** is  
+
+![image](https://user-images.githubusercontent.com/126190439/229116353-aceb3f94-e418-4de2-b262-961839fd859e.png)  
+
 ### Changing Fonts
 **MenuBase.cs**  
 1. Inside your **MenuBase Constructor** add the following code  
