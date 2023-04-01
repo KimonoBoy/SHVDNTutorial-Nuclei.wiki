@@ -100,6 +100,7 @@
 #### Improving Functionality
 * [Native Calls]()  
 * [LINQ-Expressions]()  
+* [Localized Strings]()  
 
 #### Improving Performance
 * [Analyzing Performance]()  
