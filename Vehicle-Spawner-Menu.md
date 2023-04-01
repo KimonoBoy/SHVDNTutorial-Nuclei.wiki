@@ -76,6 +76,7 @@ public class MainMenu : MenuBase
 
 3. In our **MenuTitles.cs** we add a new **MenuTitle** named **SpawnVehicle** and the **Description**: _Spawn any vehicle in the game._  
 
+**MenuTitles.cs**  
 ```C#
 using System.ComponentModel;
 
@@ -102,6 +103,7 @@ public enum MenuTitles
 
 5. In our **VehicleMenu.cs** we create a new **VehicleSpawnerMenu** like so  
 
+**VehicleMenu.cs**  
 ```C#
 using System;
 using Nuclei.Enums;
@@ -140,6 +142,8 @@ If successful your menu should look like the following
 ![image](https://user-images.githubusercontent.com/126190439/224051524-5d7efe40-e4b9-4ec3-83c0-621400bff774.png)
 
 8. In your **VehicleSpawnerMenu.cs** **Copy** and **Paste** the following (we'll break down the code later)  
+
+**VehicleSpawnerMenu.cs**  
 ```C#
 using System;
 using GTA;
@@ -166,6 +170,8 @@ public class VehicleSpawnerMenu : MenuBase
 ```
 
 9. In your **VehicleClassMenu.cs** **Copy** and **Paste** the following  
+
+**VehicleClassMenu.cs**  
 ```C#
 using System;
 using System.Linq;
@@ -207,7 +213,10 @@ and each **VehicleClassMenu.cs** should now be filled with **Vehicles** of that 
 
 ![image](https://user-images.githubusercontent.com/126190439/224058840-55054fbb-b0d0-4a26-9fc5-801745947f3d.png)
 
-Do you see the power of this?
+Do you see the power of this?  
+
+#### Code Breakdown
+This section will be covered soon enough!
 
 ### The Service  
 Let's create a service associated with the VehicleSpawner  
@@ -217,6 +226,8 @@ Let's create a service associated with the VehicleSpawner
 ![image](https://user-images.githubusercontent.com/126190439/224061211-45be3de0-728f-485a-bfb7-3d765c71eab6.png)  
 
 2. **Update** the **IVehicleSpawnerService.cs** with the following  
+
+**IVehicleSpawnerService.cs**  
 ```C#
 using GTA;
 using System;
@@ -232,6 +243,7 @@ public interface IVehicleSpawnerService
 
 3. **Update** the **VehicleSpawnerService.cs** with the following  
 
+**VehicleSpawnerService.cs**
 ```C#
 using System;
 using GTA;
@@ -288,6 +300,9 @@ public class VehicleClassMenu : MenuBase
 }
 ```  
 
+#### Code Breakdown
+Will be updated soon enough.
+
 Next we need to implement the **logic** in our **Script**, follow the next section  
 
 ### The Script
@@ -298,6 +313,8 @@ We've setup a VehicleSpawnerMenu that triggers an **VehicleSpawned** event throu
 ![image](https://user-images.githubusercontent.com/126190439/224063474-605a71a9-5e82-4506-a7e5-f114cce5bba6.png)  
 
 2. **Update** your **VehicleSpawnerScript** with the following code  
+
+**VehicleSpawnerScript.cs**
 ```C#
 using GTA;
 using Nuclei.Services.Vehicle.VehicleSpawner;
@@ -350,5 +367,7 @@ public class VehicleSpawnerScript : Script
 
 We're putting the functionality inside a **SpawnVehicle(VehicleHash vehicleHash)** method, because we want to use this method for other purposes as well, e.g. from a favorites list or when the player pushes a button  
 
-![image](https://user-images.githubusercontent.com/126190439/224065315-00577f4c-ba2b-41ea-be11-9ad1afb7125e.png)
+![image](https://user-images.githubusercontent.com/126190439/224065315-00577f4c-ba2b-41ea-be11-9ad1afb7125e.png)  
+
+#### Code Breakdown
 
