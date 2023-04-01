@@ -96,7 +96,19 @@
 
 #### Improving Stability
 * [Introduction](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability)  
-* [Handling Exceptions]()  
+* [Handling Exceptions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#handling-exceptions)  
+  * [Exception Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-exceptionservice)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-code)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown)  
+  * [The MenuBase](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-menubase)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-code-1)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown-1)  
+  * [The Script (VehicleSpawnerScript)](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-script-vehiclespawnerscript)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown-2)  
+      * [Try-Catch Block](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#try-catch-block)  
+      * [Throw an Exception](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#throwing-an-exception)  
+  * [Custom Exceptions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#custom-exceptions)
 
 #### Improving Functionality
 * [Native Calls]()  
