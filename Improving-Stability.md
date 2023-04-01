@@ -1,1 +1,405 @@
-We have completed the initial setup process of our menus, organized the different layers and file structure of our code. While we plan to delve deeper into the concepts we've learned so far, it's important that we think ahead and ensure the stability of our code before continuing on our development journey. It's worth keeping in mind that there are various factors that can cause errors in any application, with end-users being a primary reason. End-users may attempt actions that we never thought possible, not out of curiosity but due to different levels of familiarity with the system. In addition, we need to consider that end-users may have different computer systems with varying speeds, and as developers, we must account for these differences.
+We have completed the initial setup process of our menus, organized the different layers and file structure of our code. While we plan to delve deeper into the concepts we've learned so far, it's important that we think ahead and ensure the stability of our code before continuing on our development journey. It's worth keeping in mind that there are various factors that can cause errors in any application, with end-users being a primary reason. End-users may attempt actions that we never thought possible, not out of curiosity but due to different levels of familiarity with the system. In addition, we need to consider that end-users may have different computer systems with varying speeds, and as developers, we must account for these differences.  
+
+## Handling Exceptions
+In programming, an exception is an unexpected event that disrupts the normal flow of a program. Exceptions can occur for various reasons, such as input errors, hardware failures, network issues, and programming errors.
+
+Exception handling is the process of detecting, catching, and responding to exceptions in a program. When an exception occurs, the program execution is stopped, and the exception is propagated up the call stack until it is caught by an exception handler. The exception handler can then take appropriate actions, such as logging the error, retrying the operation, or displaying an error message to the user.
+
+Exception handling is important for several reasons. First, it helps to ensure the stability and reliability of a program by preventing it from crashing when unexpected errors occur. Second, it makes it easier to debug and maintain a program by providing information about the cause of the error. Finally, it allows for graceful error recovery and better user experience by providing meaningful feedback to users when errors occur.
+
+### The ExceptionService
+Let's **create** a **basic error handling service**, that **allows** our other **classes** to **subscribe** to an **event** that **receives notifications** when an **error occurs**, using a **method** that can **trigger** the **event** and **pass** the **error message** to the **subscribers**  
+
+#### The Code
+
+1. In your **Services Folder** create a new folder called **Exception**  
+
+2. In your **Exception Folder** create a new file called **ExceptionService.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/229311535-1bae06fc-564e-4a4b-827c-404362365b2c.png)  
+
+3. **Copy** and **Paste** the below code to your newly created **ExceptionService.cs**  
+
+**ExceptionService.cs**
+```C#
+using System;
+
+namespace Nuclei.Services.Exception;
+public class ExceptionService
+{
+    public static readonly ExceptionService Instance = new();
+
+    public event EventHandler<string> ErrorOccurred;
+
+    public void RaiseError(string errorMessage)
+    {
+        ErrorOccurred?.Invoke(this, errorMessage);
+    }
+}
+``` 
+
+#### Code Breakdown
+Will be updated later  
+
+### The MenuBase
+In our current implementation, the MenuBase class serves as a base class for creating menus and providing common functionality to handle menu items and events. In this case, it makes sense for the MenuBase class to be responsible for handling the UI-related aspects, like creating menu items, handling events, and invoking actions.
+
+However, it is important to ensure that the class does not become too bloated with responsibilities that are not directly related to menu handling. In our case, the ExceptionService is being used to handle errors raised by menu actions, and this is an acceptable level of responsibility for the MenuBase class.
+
+While we can **abstract** our responsibility of each **class** even more (which we might do), as long as it makes sense for the piece of software we're developing, keep it simple - don't try to overcomplicate things.  
+
+#### The Code
+1. **Copy** and **Paste** the below code to your **MenuBase.cs** file  
+
+**MenuBase.cs**  
+```C#
+using System;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using GTA;
+using GTA.UI;
+using LemonUI;
+using LemonUI.Menus;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.Services.Exception;
+using Nuclei.UI.Items;
+using Font = GTA.UI.Font;
+
+namespace Nuclei.UI.Menus.Abstracts;
+
+public abstract class MenuBase : NativeMenu
+{
+    /// <summary>
+    ///    Whether the user is navigating up (true) or down (false).
+    /// </summary>
+    private bool _isMovingUp;
+
+    /// <summary>
+    ///     The pool of menus.
+    /// </summary>
+    public static ObjectPool Pool = new();
+
+    /// <summary>
+    ///     The latest active menu. This is used to determine which menu to return to when closing a menu.
+    /// </summary>
+    public static MenuBase LatestMenu { get; set; }
+
+    /// <summary>
+    ///     This service helps with handling exceptions.
+    /// </summary>
+    private readonly ExceptionService _exceptionService = ExceptionService.Instance;
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        SubtitleFont = Font.Pricedown;
+        Banner.Color = Color.Black;
+
+        Shown += OnShown;
+        SelectedIndexChanged += OnSelectedIndexChanged;
+
+        _exceptionService.ErrorOccurred += OnErrorOccurred;
+
+        Pool.Add(this);
+    }
+
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Sub Title and Description from.</param>
+    protected MenuBase(Enum @enum) : this(@enum.ToPrettyString(), @enum.GetDescription())
+    {
+    }
+
+    private void OnSelectedIndexChanged(object sender, SelectedEventArgs e)
+    {
+        SkipHeader();
+    }
+
+    /// <summary>
+    /// Header Items are meant to only categorize items, not be selectable.
+    /// So when a header item is selected, we skip it, selecting the next item (depending on user-input) instead.
+    /// </summary>
+    private void SkipHeader()
+    {
+        // If the menu contains 0 items or the selected item is not a header item, return.
+        if (Items.Count < 1 || SelectedItem is not NativeHeaderItem) return;
+
+        // If the menu contains only header items, return. (This is to prevent an infinite loop)
+        if (Items.All(i => i is NativeHeaderItem)) return;
+
+        // Set the state of the menus latest navigation to up or down.
+        if (Game.IsKeyPressed(Keys.Up))
+            _isMovingUp = true;
+        else if (Game.IsKeyPressed(Keys.Down))
+            _isMovingUp = false;
+
+        // Get the index of the next item.
+        var nextIndex = _isMovingUp ? SelectedIndex - 1 : SelectedIndex + 1;
+        if (nextIndex >= 0 && nextIndex < Items.Count)
+            SelectedIndex = nextIndex;
+        else
+            SelectedIndex = nextIndex < 0 ? Items.Count - 1 : 0;
+    }
+
+    /// <summary>
+    ///     Toggles the visibility of the menu.
+    /// </summary>
+    public void Toggle()
+    {
+        Visible = !Visible;
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(string title, string description = "", Action action = null)
+    {
+        var item = new NativeItem(title, description);
+
+        // anonymous method to handle the event
+        item.Activated += (sender, args) => { action?.Invoke(); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new item to the menu.
+    /// </summary>
+    /// <param name="enum">The Enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when activated.</param>
+    /// <returns>The item.</returns>
+    protected NativeItem AddItem(Enum @enum, Action action = null)
+    {
+        return AddItem(@enum.ToPrettyString(), @enum.GetDescription(), action);
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="defaultValue">The default value of the checkbox Checked state.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(string title, string description = "", bool defaultValue = false,
+        Action<bool> action = null)
+    {
+        var item = new NativeCheckboxItem(title, description, defaultValue);
+
+        // anonymous method to handle the event
+        item.CheckboxChanged += (sender, args) => { action?.Invoke(item.Checked); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new checkbox item to the menu.
+    /// </summary>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="defaultValue">The default checked state of the checkbox.</param>
+    /// <param name="action">The action to perform when the checkbox Checked state changes.</param>
+    /// <returns>The checkbox item.</returns>
+    protected NativeCheckboxItem AddCheckbox(Enum @enum, bool defaultValue = false, Action<bool> action = null)
+    {
+        return AddCheckbox(@enum.ToPrettyString(), @enum.GetDescription(), defaultValue, action);
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string title, string description = "", Action<T, int> action = null,
+        params T[] items)
+    {
+        var item = new NativeListItem<T>(title, description, items);
+        item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when the selected item of the list changes.</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(Enum @enum, Action<T, int> action = null, params T[] items)
+    {
+        return AddListItem(@enum.ToPrettyString(), @enum.GetDescription(), action, items);
+    }
+
+    /// <summary>
+    ///     Adds a new submenu and associated item to the menu.
+    /// </summary>
+    /// <param name="subMenu">The Sub Menu to add.</param>
+    /// <returns>The item associated with the sub menu.</returns>
+    protected NativeSubmenuItem AddMenu(MenuBase subMenu)
+    {
+        var subMenuItem = AddSubMenu(subMenu);
+        subMenuItem.AltTitle = "Menu";
+        subMenuItem.AltTitleFont = Font.ChaletComprimeCologne;
+        return subMenuItem;
+    }
+
+    /// <summary>
+    ///     Adds a new NativeHeaderItem it to the menu.
+    /// </summary>
+    /// <param name="title">The title of the header item.</param>
+    /// <returns>The header item.</returns>
+    protected NativeHeaderItem AddHeader(string title)
+    {
+        var headerItem = new NativeHeaderItem(title);
+        Add(headerItem);
+        return headerItem;
+    }
+
+    /// <summary>
+    ///     Raises an error.
+    /// </summary>
+    /// <param name="errorMessage"></param>
+    protected void RaiseError(string errorMessage)
+    {
+        _exceptionService.RaiseError(errorMessage);
+    }
+
+    private void OnShown(object sender, EventArgs e)
+    {
+        LatestMenu = this;
+        SkipHeader();
+    }
+
+    private void OnErrorOccurred(object sender, string message)
+    {
+        Notification.Show($"~r~{message}");
+    }
+}
+```   
+
+#### Code Breakdown
+The **code** is actually **quite simple** and doesn't really do anything we haven't seen yet, but let's have a look anyways  
+
+```C#
+    /// <summary>
+    ///     This service helps with handling exceptions.
+    /// </summary>
+    private readonly ExceptionService _exceptionService = ExceptionService.Instance;
+```  
+
+Gains **access** to the **ExceptionService**  
+
+```C#
+    /// <summary>
+    ///     Creates a new menu.
+    /// </summary>
+    /// <param name="subtitle">The subtitle to display below the header.</param>
+    /// <param name="description">The description of the menu.</param>
+    protected MenuBase(string subtitle, string description) : base("Nuclei", subtitle, description)
+    {
+        SubtitleFont = Font.Pricedown;
+        Banner.Color = Color.Black;
+
+        Shown += OnShown;
+        SelectedIndexChanged += OnSelectedIndexChanged;
+
+        ExceptionService.ErrorOccurred += OnErrorOccurred;
+
+        Pool.Add(this);
+    }
+```  
+
+Our **MenuBase** now **subscribes** to the **ErrorOccured event** from the **ExceptionService**, meaning that all of our **Menus** now has this **subscribtion** as well - the **OnErrorOccurred method** looks like the following  
+
+```C#
+    private void OnErrorOccurred(object sender, string message)
+    {
+        Notification.Show($"~r~{message}");
+    }
+```  
+
+So basically when an **Error Occurs** the **Error** is **Passed** to the **Menu** and the **Menu** displays a **Notification** on **Screen** telling the **User** what the **Error** is  
+
+```C#
+    /// <summary>
+    ///     Raises an error.
+    /// </summary>
+    /// <param name="errorMessage"></param>
+    protected void RaiseError(string errorMessage)
+    {
+        _exceptionService.RaiseError(errorMessage);
+    }
+```  
+
+This **method** is only to make it **easier** and more **clean** for **derived Menus** of **MenuBase** to **Raise** and **Error**  
+
+#### Understanding the Try-Catch
+In C#, a try-catch block is used for error handling. It allows you to define a block of code that may potentially throw an exception, and then handle that exception if it occurs. The try-catch block consists of a try block (the code you want to "try" to see if it works) followed by one or more catch blocks (what to do if the "try" failed).  
+
+The try block contains the code that might throw an exception. If an exception is thrown within this block, the program's execution will immediately jump to the appropriate catch block.  
+
+The catch block is used to handle the exception. It can catch a specific exception type, or catch multiple exception types using multiple catch blocks. When the appropriate catch block is reached, the code inside that block will be executed, allowing you to handle the exception and take appropriate action (e.g., logging the error, displaying a message to the user, or attempting to recover from the error).  
+
+We'll learn more about **throwing exceptions** soon enough, for now **consider** this  
+
+**VehicleClassMenu.cs**
+```C#
+using System;
+using System.Linq;
+using GTA;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.Services.Vehicle.VehicleSpawner;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Menus.Vehicle.VehicleSpawner;
+
+public class VehicleClassMenu : MenuBase
+{
+    private readonly VehicleClass _vehicleClass;
+    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
+
+    public VehicleClassMenu(Enum @enum) : base(@enum)
+    {
+        _vehicleClass = (VehicleClass)@enum;
+        AddVehicles();
+    }
+
+    private void AddVehicles()
+    {
+        foreach (var vehicleHash in GTA.Vehicle.GetAllModelsOfClass(_vehicleClass).OrderBy(v => v.ToPrettyString()))
+        {
+            var itemSpawnVehicle = AddItem(vehicleHash, () =>
+            {
+                try
+                {
+                    _vehicleSpawnerService.SpawnVehicle(vehicleHash);
+                }
+                catch (Exception ex)
+                {
+                    RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
+                }
+            });
+            itemSpawnVehicle.Description = $"Spawn {vehicleHash.ToPrettyString()}";
+        }
+    }
+}
+```  
+
+
