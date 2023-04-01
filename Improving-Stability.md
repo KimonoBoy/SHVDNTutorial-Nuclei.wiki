@@ -415,6 +415,8 @@ public class VehicleSpawnerScript : Script
 }
 ```  
 
+More specifically the below part  
+
 **VehicleSpawnerScript.cs**
 ```C#
     private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
