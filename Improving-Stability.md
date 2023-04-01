@@ -272,15 +272,6 @@ public abstract class MenuBase : NativeMenu
         return headerItem;
     }
 
-    /// <summary>
-    ///     Raises an error.
-    /// </summary>
-    /// <param name="errorMessage"></param>
-    protected void RaiseError(string errorMessage)
-    {
-        _exceptionService.RaiseError(errorMessage);
-    }
-
     private void OnShown(object sender, EventArgs e)
     {
         LatestMenu = this;
@@ -337,19 +328,6 @@ Our **MenuBase** now **subscribes** to the **ErrorOccured event** from the **Exc
 
 So basically when an **Error Occurs** the **Error** is **Passed** to the **Menu** and the **Menu** displays a **Notification** on **Screen** telling the **User** what the **Error** is  
 
-```C#
-    /// <summary>
-    ///     Raises an error.
-    /// </summary>
-    /// <param name="errorMessage"></param>
-    protected void RaiseError(string errorMessage)
-    {
-        _exceptionService.RaiseError(errorMessage);
-    }
-```  
-
-This **method** is only to make it **easier** and more **clean** for **derived Menus** of **MenuBase** to **Raise** an **Error**  
-
 #### Understanding the Try-Catch
 In C#, a try-catch block is used for error handling. It allows you to define a block of code that may potentially throw an exception, and then handle that exception if it occurs. The try-catch block consists of a try block (the code you want to "try" to see if it works) followed by one or more catch blocks (what to do if the "try" failed).  
 
@@ -359,52 +337,101 @@ The catch block is used to handle the exception. It can catch a specific excepti
 
 We'll learn more about **throwing exceptions** soon enough, for now **consider** this  
 
-**VehicleClassMenu.cs**
+**VehicleSpawnerScript.cs**
 ```C#
-using System;
-using System.Linq;
 using GTA;
-using Nuclei.Helpers.ExtensionMethods;
 using Nuclei.Services.Vehicle.VehicleSpawner;
-using Nuclei.UI.Menus.Abstracts;
+using System;
+using Nuclei.Services.Exception;
 
-namespace Nuclei.UI.Menus.Vehicle.VehicleSpawner;
+namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
 
-public class VehicleClassMenu : MenuBase
+public class VehicleSpawnerScript : Script
 {
-    private readonly VehicleClass _vehicleClass;
     private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
 
-    public VehicleClassMenu(Enum @enum) : base(@enum)
+    public VehicleSpawnerScript()
     {
-        _vehicleClass = (VehicleClass)@enum;
-        AddVehicles();
+        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
     }
 
-    private void AddVehicles()
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
     {
-        foreach (var vehicleHash in GTA.Vehicle.GetAllModelsOfClass(_vehicleClass).OrderBy(v => v.ToPrettyString()))
+        try
         {
-            var itemSpawnVehicle = AddItem(vehicleHash, () =>
-            {
-                try
-                {
-                    _vehicleSpawnerService.SpawnVehicle(vehicleHash);
-                }
-                catch (Exception ex)
-                {
-                    RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
-                }
-            });
-            itemSpawnVehicle.Description = $"Spawn {vehicleHash.ToPrettyString()}";
+            SpawnVehicle(vehicleHash);
         }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
+        }
+        
+    }
+
+    /// <summary>
+    ///     Spawns a Vehicle from the given VehicleHash.
+    /// </summary>
+    /// <param name="vehicleHash">The vehicle to be spawned.</param>
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new Exception($"Loading of vehicle model timed out: {vehicleHash}");
+            }
+        }
+        else
+        {
+            throw new Exception($"Invalid Vehicle Model: {vehicleHash}");
+        }
+
+        // 1st parameter - Create the Vehicle from the model.
+        // 2nd parameter - Position the Vehicle 5.0f in front of the player.
+        // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right in front of the Player)
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle != null && vehicle.Exists())
+        {
+            // Places the Vehicle on all wheels
+            vehicle.PlaceOnGround();
+        }
+        else
+        {
+            throw new Exception($"Failed to Spawn the actual Vehicle object: {vehicleHash}");
+        }
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
     }
 }
 ```  
 
-Basically translates to: "Try Spawning this Vehicle, if something goes wrong, call the **RaiseError() method** defined in our **MenuBase**"  
+**VehicleSpawnerScript.cs**
+```C#
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        try
+        {
+            SpawnVehicle(vehicleHash);
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
+        }
+        
+    }
+```
 
-But, we're not done yet - actually this is the easy part, we'll have to specify which **Exceptions are Thrown** when **what** happens, we will cover the **throw new Exception()** next  
+Basically translates to: "Try Spawning this Vehicle, if something goes wrong, call the **RaiseError() method** defined in our **ExceptionService** - this will **trigger** the **event** that **MenuBase** has **subscribed** to."  
 
 ### Throw an Exception
 The throw keyword helps us gain more control of the flow of the code and its associated errors that might occur. In C# the throw keyword is used to explicitly raise an exception in your code. When you use the throw keyword followed by an exception object, the runtime will stop executing the current method, and the control will be passed to the nearest catch block in the call stack. If no suitable catch block is found, the application will terminate. 
