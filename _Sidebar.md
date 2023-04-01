@@ -95,7 +95,7 @@
         * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Styling-our-Menus#code-breakdown-2)  
 
 #### Improving Stability
-* [Introduction]()  
+* [Introduction](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability)  
 * [Handling Exceptions]()  
 
 #### Improving Functionality
