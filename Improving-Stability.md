@@ -614,7 +614,7 @@ public class VehicleSpawnerScript : Script
 }
 ```  
 
-![image](https://user-images.githubusercontent.com/126190439/229314559-70990ec9-7af0-4775-bd1a-5562e81dbc05.png)  
+![image](https://user-images.githubusercontent.com/126190439/229316568-5a513964-6768-4c6c-a217-50011946c2f7.png)  
 
 **Note**: REMEMBER TO CHANGE IT BACK! If you messed up, **Copy** and **Paste** the **code** provided earlier!!  
 
