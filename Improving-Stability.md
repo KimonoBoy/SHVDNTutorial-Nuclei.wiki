@@ -330,138 +330,7 @@ Our **MenuBase** now **subscribes** to the **ErrorOccured event** from the **Exc
 
 So basically when an **Error Occurs** the **Error** is **Passed** to the **Menu** and the **Menu** displays a **Notification** on **Screen** telling the **User** what the **Error** is  
 
-#### Understanding the Try-Catch
-In C#, a try-catch block is used for error handling. It allows you to define a block of code that may potentially throw an exception, and then handle that exception if it occurs. The try-catch block consists of a try block (the code you want to "try" to see if it works) followed by one or more catch blocks (what to do if the "try" failed).  
-
-The try block contains the code that might throw an exception. If an exception is thrown within this block, the program's execution will immediately jump to the appropriate catch block.  
-
-The catch block is used to handle the exception. It can catch a specific exception type, or catch multiple exception types using multiple catch blocks. When the appropriate catch block is reached, the code inside that block will be executed, allowing you to handle the exception and take appropriate action (e.g., logging the error, displaying a message to the user, or attempting to recover from the error).  
-
-We'll learn more about **throwing exceptions** soon enough, for now **consider** this  
-
-**VehicleSpawnerScript.cs**
-```C#
-using GTA;
-using Nuclei.Services.Vehicle.VehicleSpawner;
-using System;
-using Nuclei.Services.Exception;
-
-namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
-
-public class VehicleSpawnerScript : Script
-{
-    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
-
-    public VehicleSpawnerScript()
-    {
-        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
-    }
-
-    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
-    {
-        try
-        {
-            SpawnVehicle(vehicleHash);
-        }
-        catch (Exception ex)
-        {
-            ExceptionService.Instance.RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
-        }
-        
-    }
-
-    /// <summary>
-    ///     Spawns a Vehicle from the given VehicleHash.
-    /// </summary>
-    /// <param name="vehicleHash">The vehicle to be spawned.</param>
-    private void SpawnVehicle(VehicleHash vehicleHash)
-    {
-        // Create a model from the VehicleHash.
-        var vehicleModel = new Model(vehicleHash);
-
-        // Ensure the model IsValid
-        if (vehicleModel is { IsValid: true, IsInCdImage: true })
-        {
-            // Request the associated asset with a 1-second timeout.
-            if (!vehicleModel.Request(1000))
-            {
-                throw new Exception($"Loading of vehicle model timed out: {vehicleHash}");
-            }
-        }
-        else
-        {
-            throw new Exception($"Invalid Vehicle Model: {vehicleHash}");
-        }
-
-        // 1st parameter - Create the Vehicle from the model.
-        // 2nd parameter - Position the Vehicle 5.0f in front of the player.
-        // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right in front of the Player)
-        var vehicle = World.CreateVehicle(vehicleModel,
-            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
-            Game.Player.Character.Heading + 90);
-
-        // Ensure the vehicle is actually spawned
-        if (vehicle != null && vehicle.Exists())
-        {
-            // Places the Vehicle on all wheels
-            vehicle.PlaceOnGround();
-        }
-        else
-        {
-            throw new Exception($"Failed to Spawn the actual Vehicle object: {vehicleHash}");
-        }
-
-        // Remove the model from resources.
-        vehicleModel.MarkAsNoLongerNeeded();
-    }
-}
-```  
-
-More specifically the below part  
-
-**VehicleSpawnerScript.cs**
-```C#
-    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
-    {
-        try
-        {
-            SpawnVehicle(vehicleHash);
-        }
-        catch (Exception ex)
-        {
-            ExceptionService.Instance.RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
-        }
-        
-    }
-```
-
-Basically translates to: "Try Spawning this Vehicle, if something goes wrong, call the **RaiseError() method** defined in our **ExceptionService** - this will **trigger** the **event** that **MenuBase** has **subscribed** to."  
-
-### Throw an Exception
-The throw keyword helps us gain more control of the flow of the code and its associated errors that might occur. In C# the throw keyword is used to explicitly raise an exception in your code. When you use the throw keyword followed by an exception object, the runtime will stop executing the current method, and the control will be passed to the nearest catch block in the call stack. If no suitable catch block is found, the application will terminate. 
-
-The throw keyword is often used in the following scenarios:
-
-* To signal that an error has occurred that cannot be handled within the current method or block.  
-
-* To propagate an exception caught in a catch block when you want to perform some actions (e.g., logging) but still allow the exception to be handled further up the call stack (e.g. from our **Script Classes** to our **UI** to display a message to the user).  
-
-Consider the below example  
-
-**Example**  
-```C#
-public void ValidateAge(int age)
-{
-    if (age < 0)
-    {
-        throw new ArgumentOutOfRangeException("Age cannot be negative.");
-    }
-}
-```  
-
-In this example, the ValidateAge method checks if the provided age is negative. If it is, an ArgumentOutOfRangeException is thrown, signaling that an invalid argument has been passed to the method.
-
-When using the throw keyword, it's essential to handle the exceptions properly in your code, either by using try-catch blocks or by allowing the exceptions to propagate up the call stack to be caught and handled at an appropriate level.  
+### The Script (VehicleSpawnerScript)
 
 #### The Code
 In your **VehicleSpawnerScript.cs** do the following  
@@ -619,7 +488,56 @@ public class VehicleSpawnerScript : Script
 **Note**: REMEMBER TO CHANGE IT BACK! If you messed up, **Copy** and **Paste** the **code** provided earlier!!  
 
 #### Code Breakdown
-Let's examine the different parts of the code and see how exception handling is utilized  
+A lot of things is happening here. Let's break it down.
+
+#### Try-Catch block 
+
+```C#
+        try
+        {
+            SpawnVehicle(vehicleHash);
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Failed to Spawn Vehicle:\n\n{ex.Message}");
+        }
+```  
+
+In C#, a try-catch block is used for error handling. It allows you to define a block of code that may potentially throw an exception, and then handle that exception if it occurs. The try-catch block consists of a try block (the code you want to "try" to see if it works) followed by one or more catch blocks (what to do if the "try" failed).  
+
+The try block contains the code that might throw an exception. If an exception is thrown within this block, the program's execution will immediately jump to the appropriate catch block.  
+
+The catch block is used to handle the exception. It can catch a specific exception type, or catch multiple exception types using multiple catch blocks. When the appropriate catch block is reached, the code inside that block will be executed, allowing you to handle the exception and take appropriate action (e.g., logging the error, displaying a message to the user, or attempting to recover from the error).  
+
+Basically translates to: "Try Spawning this Vehicle, if something goes wrong, call the **RaiseError() method** defined in our **ExceptionService** - this will **trigger** the **event** that **MenuBase** has **subscribed** to."  
+
+You can learn more about [Try-Catch](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch)  
+
+#### Throwing an Exception
+The throw keyword helps us gain more control of the flow of the code and its associated errors that might occur. In C# the throw keyword is used to explicitly raise an exception in your code. When you use the throw keyword followed by an exception object, the runtime will stop executing the current method, and the control will be passed to the nearest catch block in the call stack. If no suitable catch block is found, the application will terminate. 
+
+The throw keyword is often used in the following scenarios:
+
+* To signal that an error has occurred that cannot be handled within the current method or block.  
+
+* To propagate an exception caught in a catch block when you want to perform some actions (e.g., logging) but still allow the exception to be handled further up the call stack (e.g. from our **Script Classes** to our **UI** to display a message to the user).  
+
+Consider the below example  
+
+**Example**  
+```C#
+public void ValidateAge(int age)
+{
+    if (age < 0)
+    {
+        throw new ArgumentOutOfRangeException("Age cannot be negative.");
+    }
+}
+```  
+
+In this example, the ValidateAge method checks if the provided age is negative. If it is, an ArgumentOutOfRangeException is thrown, signaling that an invalid argument has been passed to the method.
+
+When using the throw keyword, it's essential to handle the exceptions properly in your code, either by using try-catch blocks or by allowing the exceptions to propagate up the call stack to be caught and handled at an appropriate level.  
 
 ## Custom Exceptions
 
