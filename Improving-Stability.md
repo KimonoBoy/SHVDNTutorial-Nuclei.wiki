@@ -1,3 +1,5 @@
+(This needs a re-think.. taking a step back.. trying again tomorrow...)
+
 We have completed the initial setup process of our menus, organized the different layers and file structure of our code. While we plan to delve deeper into the concepts we've learned so far, it's important that we think ahead and ensure the stability of our code before continuing on our development journey. It's worth keeping in mind that there are various factors that can cause errors in any application, with end-users being a primary reason. End-users may attempt actions that we never thought possible, not out of curiosity but due to different levels of familiarity with the system. In addition, we need to consider that end-users may have different computer systems with varying speeds, and as developers, we must account for these differences.  
 
 ## Handling Exceptions
@@ -619,7 +621,7 @@ public class VehicleSpawnerScript : Script
 #### Code Breakdown
 Let's examine the different parts of the code and see how exception handling is utilized  
 
-
+## Custom Exceptions
 
 
 
