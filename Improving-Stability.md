@@ -514,6 +514,53 @@ Basically translates to: "Try Spawning this Vehicle, if something goes wrong, ca
 You can learn more about [Try-Catch](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/try-catch)  
 
 #### Throwing an Exception
+```C#
+    /// <summary>
+    ///     Spawns a Vehicle from the given VehicleHash.
+    /// </summary>
+    /// <param name="vehicleHash">The vehicle to be spawned.</param>
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new Exception($"Loading of vehicle model timed out: {vehicleHash}");
+            }
+        }
+        else
+        {
+            throw new Exception($"Invalid Vehicle Model: {vehicleHash}");
+        }
+
+        // 1st parameter - Create the Vehicle from the model.
+        // 2nd parameter - Position the Vehicle 5.0f in front of the player.
+        // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right in front of the Player)
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle != null && vehicle.Exists())
+        {
+            // Places the Vehicle on all wheels
+            vehicle.PlaceOnGround();
+        }
+        else
+        {
+            throw new Exception($"Failed to Spawn the actual Vehicle object: {vehicleHash}");
+        }
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
+    }
+```
+
 The throw keyword helps us gain more control of the flow of the code and its associated errors that might occur. In C# the throw keyword is used to explicitly raise an exception in your code. When you use the throw keyword followed by an exception object, the runtime will stop executing the current method, and the control will be passed to the nearest catch block in the call stack. If no suitable catch block is found, the application will terminate. 
 
 The throw keyword is often used in the following scenarios:
@@ -538,6 +585,8 @@ public void ValidateAge(int age)
 In this example, the ValidateAge method checks if the provided age is negative. If it is, an ArgumentOutOfRangeException is thrown, signaling that an invalid argument has been passed to the method.
 
 When using the throw keyword, it's essential to handle the exceptions properly in your code, either by using try-catch blocks or by allowing the exceptions to propagate up the call stack to be caught and handled at an appropriate level.  
+
+You can learn more about throwing an Exception [throw keyword](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/throw)  
 
 ## Custom Exceptions
 
