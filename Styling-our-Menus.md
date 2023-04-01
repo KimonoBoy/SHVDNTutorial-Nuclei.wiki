@@ -325,12 +325,6 @@ public class NativeHeaderItem : NativeItem
 
         TitleFont = Font.Pricedown;
     }
-
-
-    public override void Draw()
-    {
-        title.Draw();
-    }
 }
 ```  
 
@@ -382,48 +376,6 @@ TitleFont = Font.Pricedown;
 ```
 
 Sets the **Font** of the **Title** for our **NativeHeaderItem**  
-
-```C#
-    public override void Draw()
-    {
-        title.Draw();
-    }
-```  
-
-The **override keyword** overrides the **functionality** of an **existing method**, the **override** can be **applied** to **methods** that are **defined** as **virtual**, see the example of the **Draw() method** from the **LemonUI Library**  
-
-```C#
-        //
-        // Summary:
-        //     Draws the item.
-        public virtual void Draw()
-        {
-            if (UseCustomBackground)
-            {
-                background.Draw();
-            }
-
-            title.Draw();
-            altTitle.Draw();
-            badgeLeft?.Draw();
-            badgeRight?.Draw();
-        }
-```  
-
-Our own **implementation** could **apply** the same **logic** and then our own **extension** by using the **base keyword** like so  
-
-```C#
-    public override void Draw()
-    {
-        base.Draw();
-
-        // our own logic goes here
-    }
-``` 
-
-We however don't want that, we're only interrested in **drawing** the **Title** on our **Items** so we'll remove the **base.Draw()** and call the **title.Draw()** as the only thing this **method** does  
-
-You can learn more about these two concepts at [Override](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override) and more about [Virtual](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/virtual)  
 
 ## Adding a Method to Generate NativeHeaderItems
 We can now **update** our **MenuBase** with the following code
