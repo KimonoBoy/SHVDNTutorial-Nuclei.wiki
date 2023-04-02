@@ -617,6 +617,7 @@ Let's **create** a **class** that can handle **custom exceptions** defined by us
 **VehicleException.cs**
 ```C#
 namespace Nuclei.Services.Exception.CustomExceptions;
+
 public class VehicleException : System.Exception
 {
     public VehicleException() : base() { }
@@ -648,7 +649,117 @@ public class VehicleSpawnFailedException : VehicleException
 }
 ```
 
+This file contains custom exception classes that extend the base System.Exception class, specifically tailored for vehicle-related errors. I'll explain the purpose and implementation of each class step-by-step.  
 
+### Code Breakdown
 
+```C#
+public class VehicleException : System.Exception
+{
+    public VehicleException() : base() { }
+    public VehicleException(string message) : base(message) { }
+    public VehicleException(string message, System.Exception innerException) : base(message, innerException) { }
 
+    public override string ToString()
+    {
+        return $"~h~Failed to Spawn Vehicle:~h~\n\n{Message}";
+    }
+}
+```  
 
+This is the base class for all custom vehicle-related exceptions. It inherits from System.Exception, which is the base class for all .NET exceptions.  
+
+```C#
+public VehicleException() : base() { }
+```  
+
+This is the default constructor that initializes a new instance of the VehicleException class.  
+
+```C#
+public VehicleException(string message) : base(message) { }
+```  
+
+This constructor takes a custom error message and passes it to the base System.Exception class.  
+
+```C#
+public VehicleException(string message, System.Exception innerException) : base(message, innerException) { }
+```  
+
+This constructor takes a custom error message and an inner exception. The inner exception typically represents the cause of this exception.  
+
+```C#
+    public override string ToString()
+    {
+        return $"~h~Failed to Spawn Vehicle:~h~\n\n{Message}";
+    }
+```  
+
+This method overrides the ToString() method of the System.Exception class to provide a custom string representation for the VehicleException class. In this case, it formats the error message with a header and displays the original exception message.  
+
+```C#
+public class VehicleModelRequestTimedOutException : VehicleException
+{
+    public VehicleModelRequestTimedOutException() : base("Loading of vehicle model timed out.") { }
+    public VehicleModelRequestTimedOutException(string message) : base(message) { }
+}
+```  
+
+This class represents an exception that occurs when the loading of a vehicle model times out. It inherits from VehicleException.  
+
+```C#
+public VehicleModelRequestTimedOutException() : base("Loading of vehicle model timed out.") { }
+```  
+
+This constructor initializes a new instance of the VehicleModelRequestTimedOutException class with a default error message.  
+
+```C#
+public VehicleModelRequestTimedOutException(string message) : base(message) { }
+```  
+
+This constructor allows for a custom error message to be provided.  
+
+```C#
+public class VehicleModelNotFoundException : VehicleException
+{
+    public VehicleModelNotFoundException() : base("Vehicle model not found.") { }
+    public VehicleModelNotFoundException(string message) : base(message) { }
+}
+```  
+
+This class represents an exception that occurs when a requested vehicle model is not found. It also inherits from VehicleException.
+
+```C#
+public VehicleModelNotFoundException() : base("Vehicle model not found.") { }
+```  
+
+This constructor initializes a new instance of the VehicleModelNotFoundException class with a default error message.  
+
+```C#
+public VehicleModelNotFoundException(string message) : base(message) { }
+```
+
+This constructor allows for a custom error message to be provided.  
+
+```C#
+public class VehicleSpawnFailedException : VehicleException
+{
+    public VehicleSpawnFailedException() : base("Failed to spawn the vehicle object.") { }
+    public VehicleSpawnFailedException(string message) : base(message) { }
+}
+```  
+
+This class represents an exception that occurs when spawning a vehicle object fails. It inherits from VehicleException.  
+
+```C#
+public VehicleSpawnFailedException() : base("Failed to spawn the vehicle object.") { }
+```  
+
+This constructor initializes a new instance of the VehicleSpawnFailedException class with a default error message.  
+
+```C#
+public VehicleSpawnFailedException(string message) : base(message) { }
+```  
+
+This constructor allows for a custom error message to be provided.  
+
+By creating these custom exception classes, you can catch and handle vehicle-related errors more specifically and provide tailored error messages and handling logic in your code.
