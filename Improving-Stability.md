@@ -1018,6 +1018,230 @@ If the vehicle is successfully created and exists, it is placed on the ground.
 
 If the vehicle is not created or does not exist, a VehicleSpawnFailedException is thrown with a custom error message.  
 
-#### Using a retry-mechanism
+### Using a retry-mechanism
+With the current approach in handling exceptions, we provide users with informative error messages and encourage them to retry the action. However, we can further enhance our code by incorporating preventive measures that attempt to resolve the issue before throwing an exception message to the user. One such measure is implementing a retry mechanism, which could, for instance, try the operation three times before conceding defeat and displaying an error message.  
 
+#### The Code
+1. **Copy** and **Paste** the following **code** to your **VehicleSpawnerScript.cs**  
+
+**VehicleSpawnerScript.cs**  
+```C#
+using GTA;
+using Nuclei.Services.Vehicle.VehicleSpawner;
+using System;
+using GTA.UI;
+using Nuclei.Services.Exception;
+using Nuclei.Services.Exception.CustomExceptions;
+
+namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
+
+public class VehicleSpawnerScript : Script
+{
+    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
+
+    public VehicleSpawnerScript()
+    {
+        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
+    }
+
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        try
+        {
+            SpawnVehicle(vehicleHash);
+        }
+        catch (VehicleException vehicleSpawnerException)
+        {
+            ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+        
+    }
+
+    /// <summary>
+    ///     Spawns a Vehicle from the given VehicleHash.
+    /// </summary>
+    /// <param name="vehicleHash">The vehicle to be spawned.</param>
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        const int maxAttempts = 3;
+        int currentAttempt = 1;
+
+        while (currentAttempt <= maxAttempts)
+        {
+            try
+            {
+                // Create a model from the VehicleHash.
+                var vehicleModel = new Model(vehicleHash);
+
+                // Ensure the model IsValid
+                if (vehicleModel is { IsValid: true, IsInCdImage: true })
+                {
+                    // Request the associated asset with a 1-second timeout.
+                    if (!vehicleModel.Request(1000))
+                    {
+                        throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}");
+                    }
+                }
+                else
+                {
+                    throw new VehicleModelNotFoundException($"Invalid Vehicle Model: {vehicleHash}");
+                }
+
+                // Create the Vehicle from the model, position it 5.0f in front of the player, and set its heading.
+                var vehicle = World.CreateVehicle(vehicleModel,
+                    Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+                    Game.Player.Character.Heading + 90);
+
+                // Remove the model from resources.
+                vehicleModel.MarkAsNoLongerNeeded();
+
+                // Ensure the vehicle is actually spawned
+                if (vehicle != null && vehicle.Exists())
+                {
+                    // Places the Vehicle on all wheels
+                    vehicle.PlaceOnGround();
+                    break; // Exit the loop since the vehicle was successfully spawned
+                }
+            }
+            catch (VehicleException)
+            {
+                currentAttempt++;
+                
+                if (currentAttempt == maxAttempts)
+                {
+                    throw; // Rethrow the exception if all attempts have been exhausted
+                }
+            }
+        }
+    }
+}
+```  
+
+With this implementation, the SpawnVehicle method will attempt to spawn the vehicle up to 3 times. If an exception of type VehicleException (or its subclasses) occurs during any of the attempts, it will retry until the maximum number of attempts is reached. If the vehicle cannot be spawned after 10 attempts, the exception will be rethrown and caught by the appropriate catch block in the OnVehicleSpawned method.  
+
+#### Refactoring
+Our code is getting cluttered, and also we want to be able to call the **SpawnVehicle Method** from e.g. a **KeyPress** without having to **duplicate** the use of a **try-catch block**, so let's do the following  
+
+* Split our code into smaller digestable pieces.
+* Make the method call handle the associated try-catch to reduce duplicates on later use.  
+
+#### The Refactored Code  
+1. **Copy** and **Paste** the below code to your **VehicleSpawnerScript.cs**  
+
+```C#
+using GTA;
+using Nuclei.Services.Vehicle.VehicleSpawner;
+using System;
+using System.Windows.Forms;
+using GTA.UI;
+using Nuclei.Services.Exception;
+using Nuclei.Services.Exception.CustomExceptions;
+
+namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
+
+public class VehicleSpawnerScript : Script
+{
+    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
+
+    public VehicleSpawnerScript()
+    {
+        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
+    }
+
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        SpawnVehicle(vehicleHash);
+    }
+
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        const int maxAttempts = 3;
+        int currentAttempt = 1;
+
+        while (currentAttempt <= maxAttempts)
+        {
+            try
+            {
+                var vehicleModel = CreateVehicleModel(vehicleHash);
+                var vehicle = CreateAndPositionVehicle(vehicleModel, vehicleHash);
+
+                if (vehicle != null)
+                {
+                    // Places the Vehicle on all wheels
+                    vehicle.PlaceOnGround();
+                    break; // Exit the loop since the vehicle was successfully spawned
+                }
+            }
+            catch (VehicleException vehicleSpawnerException)
+            {
+                currentAttempt++;
+
+                if (currentAttempt == maxAttempts)
+                {
+                    ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+                    // Logging will be implemented later.
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+                // Logging will be implemented later.
+                break;
+            }
+        }
+    }
+
+    private Model CreateVehicleModel(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid and in CdImage
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}");
+            }
+        }
+        else
+        {
+            throw new VehicleModelNotFoundException($"Invalid Vehicle Model: {vehicleHash}");
+        }
+
+        return vehicleModel;
+    }
+
+    private GTA.Vehicle CreateAndPositionVehicle(Model vehicleModel, VehicleHash vehicleHash)
+    {
+        // Create the Vehicle from the model, position it 5.0f in front of the player, and set its heading.
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle == null || !vehicle.Exists())
+        {
+            throw new VehicleSpawnFailedException($"Failed to spawn the actual vehicle object: {vehicleHash}");
+        }
+
+        return vehicle;
+    }
+}
+```  
+
+2. **Build** and **Reload** and **Spawn** a **Vehicle**  
 
