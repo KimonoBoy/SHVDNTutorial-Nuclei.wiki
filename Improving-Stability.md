@@ -1245,3 +1245,5 @@ public class VehicleSpawnerScript : Script
 
 2. **Build** and **Reload** and **Spawn** a **Vehicle**  
 
+#### Code Breakdown
+
