@@ -133,7 +133,8 @@
 #### Implementing more Scripts
 * [Native Calls]()  
 * [LINQ-Expressions]()  
-* [Reacting to Game Changes]()  
+* [Reacting to Character Change]()  
+* [Reacting to Vehicle Change]()  
 
 #### Improving Performance
 * [Analyzing Performance]()  
