@@ -446,7 +446,7 @@ public class VehicleSpawnerScript : Script
 
         // Ensure the model IsValid
         // if (vehicleModel is { IsValid: true, IsInCdImage: true })
-        if(2+2==5)
+        if(false)
         {
             // Request the associated asset with a 1-second timeout.
             if (!vehicleModel.Request(1000))
@@ -864,6 +864,28 @@ To test the different **thrown exceptions** we can change the different **if-sta
 
 ```C#
 if (vehicleModel is { IsValid: true, IsInCdImage: true })
-```
+```  
+
+To  
+
+```C#
+if (false)  
+```  
+
+**Invalid Vehicle Model**  
+![image](https://user-images.githubusercontent.com/126190439/229351788-051d886a-f4d0-4789-b136-97452a91c75a.png)  
+
+Here are all the results  
+
+**Request Timed Out**  
+![image](https://user-images.githubusercontent.com/126190439/229351885-c8dbc51e-6f47-4bce-8d2d-fbdcedc79dff.png)  
+
+**Vehicle Spawn Fail**  
+![image](https://user-images.githubusercontent.com/126190439/229351979-291fc707-0276-406b-909b-1719f133e9a4.png)  
+
+**Any other Exception Caught**  
+![image](https://user-images.githubusercontent.com/126190439/229352070-7c28a320-6fd0-4776-aa53-e3daecd60a03.png)  
+
+
 
 
