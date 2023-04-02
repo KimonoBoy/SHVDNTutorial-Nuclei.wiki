@@ -1140,8 +1140,6 @@ Our code is getting cluttered, and also we want to be able to call the **SpawnVe
 using GTA;
 using Nuclei.Services.Vehicle.VehicleSpawner;
 using System;
-using System.Windows.Forms;
-using GTA.UI;
 using Nuclei.Services.Exception;
 using Nuclei.Services.Exception.CustomExceptions;
 
@@ -1161,6 +1159,10 @@ public class VehicleSpawnerScript : Script
         SpawnVehicle(vehicleHash);
     }
 
+    /// <summary>
+    /// Attempts to spawn a vehicle with the given VehicleHash up to a maximum number of attempts.
+    /// </summary>
+    /// <param name="vehicleHash">The VehicleHash of the vehicle to be spawned.</param>
     private void SpawnVehicle(VehicleHash vehicleHash)
     {
         const int maxAttempts = 3;
@@ -1200,6 +1202,15 @@ public class VehicleSpawnerScript : Script
         }
     }
 
+    /// <summary>
+    /// Creates a Model object from the given VehicleHash and validates its existence in the game files.
+    /// Throws a VehicleModelNotFoundException if the model is invalid.
+    /// Throws a VehicleModelRequestTimedOutException if the model fails to load within the specified timeout.
+    /// </summary>
+    /// <param name="vehicleHash">The VehicleHash of the vehicle model to be created.</param>
+    /// <returns>A validated Model object corresponding to the given VehicleHash.</returns>
+    /// <exception cref="VehicleModelNotFoundException">Thrown when the model is invalid.</exception>
+    /// <exception cref="VehicleModelRequestTimedOutException">Thrown when the model fails to load within the specified timeout.</exception>
     private Model CreateVehicleModel(VehicleHash vehicleHash)
     {
         // Create a model from the VehicleHash.
@@ -1222,6 +1233,13 @@ public class VehicleSpawnerScript : Script
         return vehicleModel;
     }
 
+    /// <summary>
+    /// Creates and positions a vehicle using the provided Model object.
+    /// Throws a VehicleSpawnFailedException if the vehicle object is not created successfully or does not exist.
+    /// </summary>
+    /// <param name="vehicleModel">The Model object of the vehicle to be created.</param>
+    /// <returns>A Vehicle object created and positioned using the provided Model object.</returns>
+    /// <exception cref="VehicleSpawnFailedException">Thrown when the vehicle object is not created successfully or does not exist.</exception>
     private GTA.Vehicle CreateAndPositionVehicle(Model vehicleModel, VehicleHash vehicleHash)
     {
         // Create the Vehicle from the model, position it 5.0f in front of the player, and set its heading.
@@ -1246,4 +1264,126 @@ public class VehicleSpawnerScript : Script
 2. **Build** and **Reload** and **Spawn** a **Vehicle**  
 
 #### Code Breakdown
+```C#
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        const int maxAttempts = 3;
+        int currentAttempt = 1;
 
+        while (currentAttempt <= maxAttempts)
+        {
+            try
+            {
+                var vehicleModel = CreateVehicleModel(vehicleHash);
+                var vehicle = CreateAndPositionVehicle(vehicleModel, vehicleHash);
+
+                if (vehicle != null)
+                {
+                    // Places the Vehicle on all wheels
+                    vehicle.PlaceOnGround();
+                    break; // Exit the loop since the vehicle was successfully spawned
+                }
+            }
+            catch (VehicleException vehicleSpawnerException)
+            {
+                currentAttempt++;
+
+                if (currentAttempt == maxAttempts)
+                {
+                    ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+                    // Logging will be implemented later.
+                    break;
+                }
+            }
+            catch (Exception ex)
+            {
+                ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+                // Logging will be implemented later.
+                break;
+            }
+        }
+    }
+```
+
+This method attempts to spawn a vehicle from a given VehicleHash. It employs a retry mechanism, which is controlled by the maxAttempts constant (set to 3) and the currentAttempt variable (initialized to 1). A while loop is used to execute the vehicle spawning logic up to maxAttempts times.  
+
+Inside the while loop, a try block is used to attempt the vehicle spawning process. If any exceptions occur, they will be caught by the appropriate catch blocks:
+
+```C#
+            catch (VehicleException vehicleSpawnerException)
+            {
+                currentAttempt++;
+
+                if (currentAttempt == maxAttempts)
+                {
+                    ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+                    // Logging will be implemented later.
+                    break;
+                }
+            }
+```
+
+This block catches custom VehicleException types. If an exception occurs, it increments currentAttempt. If currentAttempt exceeds maxAttempts, it raises the error through the ExceptionService, which will display the error message to the user and log the error (once logging is implemented).  
+
+```C#
+            catch (Exception ex)
+            {
+                ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+                // Logging will be implemented later.
+                break;
+            }
+```  
+
+This block catches any other exceptions not derived from VehicleException. If an exception occurs, it raises the error through the ExceptionService, similar to the previous catch block.  
+
+```C#
+    private Model CreateVehicleModel(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid and in CdImage
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}");
+            }
+        }
+        else
+        {
+            throw new VehicleModelNotFoundException($"Invalid Vehicle Model: {vehicleHash}");
+        }
+
+        return vehicleModel;
+    }
+```  
+
+This method creates a Model object from a given VehicleHash. It checks whether the model is valid and exists in the game files. If the model is invalid, it throws a VehicleModelNotFoundException. If the model is valid but fails to load within the specified timeout (1 second), it throws a VehicleModelRequestTimedOutException.  
+
+```C#
+    private GTA.Vehicle CreateAndPositionVehicle(Model vehicleModel, VehicleHash vehicleHash)
+    {
+        // Create the Vehicle from the model, position it 5.0f in front of the player, and set its heading.
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle == null || !vehicle.Exists())
+        {
+            throw new VehicleSpawnFailedException($"Failed to spawn the actual vehicle object: {vehicleHash}");
+        }
+
+        return vehicle;
+    }
+```  
+
+This method creates a vehicle object using the provided Model object and positions it relative to the player's character. If the vehicle object is not created successfully or does not exist, it throws a VehicleSpawnFailedException.  
+
+## Conclusion
+In summary, the refactored code attempts to spawn a vehicle up to three times, catching and handling custom VehicleException types and any other exceptions that may occur during the process. If the maximum number of attempts is reached or an unexpected exception occurs, the error is raised through the ExceptionService to inform the user and log the error (once logging is implemented).
