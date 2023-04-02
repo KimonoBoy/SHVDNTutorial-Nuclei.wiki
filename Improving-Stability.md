@@ -886,6 +886,13 @@ Here are all the results
 **Any other Exception Caught**  
 ![image](https://user-images.githubusercontent.com/126190439/229352070-7c28a320-6fd0-4776-aa53-e3daecd60a03.png)  
 
+#### Code Breakdown
+Let's break down the code step-by-step  
 
+```C#
+
+```  
+
+#### Using a retry-mechanism
 
 
