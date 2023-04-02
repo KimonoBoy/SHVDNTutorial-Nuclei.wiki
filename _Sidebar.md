@@ -127,7 +127,6 @@
 
 #### Improving our Menu further
 * [Reactive Menu]()  
-  * [Introduction]()  
   * ["Two-Way Binding"]()  
 * [Localized Strings]()  
 
