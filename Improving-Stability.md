@@ -1238,7 +1238,7 @@ public class VehicleSpawnerScript : Script
     /// Throws a VehicleSpawnFailedException if the vehicle object is not created successfully or does not exist.
     /// </summary>
     /// <param name="vehicleModel">The Model object of the vehicle to be created.</param>
-    /// <returns>A Vehicle object created and positioned using the provided Model object.</returns>
+    /// <returns>The spawned vehicle.</returns>
     /// <exception cref="VehicleSpawnFailedException">Thrown when the vehicle object is not created successfully or does not exist.</exception>
     private GTA.Vehicle CreateAndPositionVehicle(Model vehicleModel, VehicleHash vehicleHash)
     {
