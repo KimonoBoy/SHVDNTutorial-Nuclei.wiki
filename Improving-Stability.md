@@ -602,7 +602,7 @@ In this section of the guide, we will dive deeper into this concept and explore 
 ### Creating a Custom Exception Class
 Let's **create** a **class** that can handle **custom exceptions** defined by us. This **class** is responsible for all **exceptions** we **might encounter** when **spawning a vehicle**.  
 
-### The Code
+#### The Code
 
 1. **Add** a new **Folder** to your **Services/Exception** named **CustomExceptions**  
 
@@ -651,7 +651,7 @@ public class VehicleSpawnFailedException : VehicleException
 
 This file contains custom exception classes that extend the base System.Exception class, specifically tailored for vehicle-related errors. I'll explain the purpose and implementation of each class step-by-step.  
 
-### Code Breakdown
+#### Code Breakdown
 
 ```C#
 public class VehicleException : System.Exception
@@ -762,4 +762,108 @@ public VehicleSpawnFailedException(string message) : base(message) { }
 
 This constructor allows for a custom error message to be provided.  
 
-By creating these custom exception classes, you can catch and handle vehicle-related errors more specifically and provide tailored error messages and handling logic in your code.
+By creating these custom exception classes, you can catch and handle vehicle-related errors more specifically and provide tailored error messages and handling logic in your code.  
+
+### Implementing the Custom Exception
+Having developed several custom exception classes tailored to handle vehicle-related errors and their associated models, we can now leverage these classes to enhance our error handling strategy. By using these custom exceptions, we can streamline the process of identifying, catching, and managing specific vehicle-related issues that may arise during code execution. This targeted approach to exception handling allows for improved efficiency and greater control over the program's behavior when errors are encountered.  
+
+#### The Code
+1. **Copy** and **Paste** the below **code** to your **VehicleSpawnerScript.cs**  
+
+**VehicleSpawnerScript.cs**
+```C#
+using GTA;
+using Nuclei.Services.Vehicle.VehicleSpawner;
+using System;
+using Nuclei.Services.Exception;
+using Nuclei.Services.Exception.CustomExceptions;
+
+namespace Nuclei.Scripts.Vehicle.VehicleSpawner;
+
+public class VehicleSpawnerScript : Script
+{
+    private readonly VehicleSpawnerService _vehicleSpawnerService = VehicleSpawnerService.Instance;
+
+    public VehicleSpawnerScript()
+    {
+        _vehicleSpawnerService.VehicleSpawned += OnVehicleSpawned;
+    }
+
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        try
+        {
+            SpawnVehicle(vehicleHash);
+        }
+        catch (VehicleException vehicleSpawnerException)
+        {
+            ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+        
+    }
+
+    /// <summary>
+    ///     Spawns a Vehicle from the given VehicleHash.
+    /// </summary>
+    /// <param name="vehicleHash">The vehicle to be spawned.</param>
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}\n\nTry again.");
+            }
+        }
+        else
+        {
+            throw new VehicleModelNotFoundException($"Invalid vehicle model: {vehicleHash}\n\nAre you sure this model exists?");
+        }
+
+        // 1st parameter - Create the Vehicle from the model.
+        // 2nd parameter - Position the Vehicle 5.0f in front of the player.
+        // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right in front of the Player)
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle != null && vehicle.Exists())
+        {
+            // Places the Vehicle on all wheels
+            vehicle.PlaceOnGround();
+        }
+        else
+        {
+            throw new VehicleSpawnFailedException($"Failed to spawn the actual vehicle object: {vehicleHash}\n\nThe model was loaded successfully, but the object failed to spawn.\n\nTry again.");
+        }
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
+    }
+}
+```  
+
+2. **Build** and **Reload**  
+
+#### Test
+To test the different **thrown exceptions** we can change the different **if-statements** to something that results to **false** e.g. the below 
+
+```C#
+if (vehicleModel is { IsValid: true, IsInCdImage: true })
+```
+
+
