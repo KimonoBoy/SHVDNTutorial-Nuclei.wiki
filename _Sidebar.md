@@ -124,14 +124,20 @@
             * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown-5)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#conclusion)   
 
-#### Improving Functionality
+#### Improving our Menu further
+* [Reactive Menu]()  
+  * [Introduction]()  
+  * ["Two-Way Binding"]()  
+* [Localized Strings]()  
+
+#### Implementing more Scripts
 * [Native Calls]()  
 * [LINQ-Expressions]()  
-* [Localized Strings]()  
+* [Reacting to Game Changes]()  
 
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
 
-### Completing the Mod  
-(Here all the features will be added as bullet points, from FixPlayer, to adjusting vehicle modifications, animations and much more.)
+#### Finishing the Mod
+List of all scripts.
