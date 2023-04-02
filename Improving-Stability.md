@@ -1386,4 +1386,12 @@ This method creates a Model object from a given VehicleHash. It checks whether t
 This method creates a vehicle object using the provided Model object and positions it relative to the player's character. If the vehicle object is not created successfully or does not exist, it throws a VehicleSpawnFailedException.  
 
 ## Conclusion
-In summary, the refactored code attempts to spawn a vehicle up to three times, catching and handling custom VehicleException types and any other exceptions that may occur during the process. If the maximum number of attempts is reached or an unexpected exception occurs, the error is raised through the ExceptionService to inform the user and log the error (once logging is implemented).
+In conclusion, exception handling is a fundamental aspect of software development, as it helps maintain the robustness and stability of a program when unexpected issues arise. The three main components of exception handling are throw, try-catch, and retry mechanisms.
+
+* **throw** is used to signal that an exceptional condition has occurred, often in the form of an exception object. This can be a built-in exception type, or a custom one, like the VehicleException hierarchy we created in this example.
+
+* **try-catch** is a block of code where the try section contains operations that may potentially throw exceptions. If an exception is thrown, the code execution is transferred to the corresponding catch block, where the exception is handled appropriately. In our example, we used try-catch blocks to handle various vehicle-related exceptions that could occur during the vehicle spawning process.
+
+* **A retry mechanism** is an optional but useful approach to handling exceptions in cases where the operation might succeed if retried a few more times. We implemented a retry mechanism in the SpawnVehicle method, attempting to spawn a vehicle up to a maximum number of attempts before giving up and propagating the exception.
+
+Throughout our example, we have leveraged these exception handling techniques to create a more robust and user-friendly vehicle spawning system. By defining custom exceptions, handling them with try-catch blocks, and incorporating a retry mechanism, we've ensured that our code can gracefully handle unexpected issues while providing informative feedback to the user. This not only enhances the user experience but also helps maintain the stability and reliability of the application.
