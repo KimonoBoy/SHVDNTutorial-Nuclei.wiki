@@ -1393,4 +1393,4 @@ In conclusion, exception handling is a fundamental aspect of software developmen
 
 Throughout our example, we have leveraged these exception handling techniques to create a more robust and user-friendly vehicle spawning system. By defining custom exceptions, handling them with try-catch blocks, and incorporating a retry mechanism, we've ensured that our code can gracefully handle unexpected issues while providing informative feedback to the user. This not only enhances the user experience but also helps maintain the stability and reliability of the application.  
 
-As we update our different sections we'll add appropriate **exception handling**.
+As we update our different sections we'll add appropriate **exception handling** and **create** our own **ExceptionTypes**.
