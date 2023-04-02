@@ -597,7 +597,60 @@ By catching "Exception", we essentially catch any potential exception that could
 
 Therefore, when designing exception handling for a program, it's crucial to consider all possible scenarios and prepare for potential exceptions that may arise. If all of the specific exceptions we have anticipated fail to handle an error, catching "Exception ex" will ensure that the program still handles the error appropriately. Consider the **Exception Superclass** to be the one that **catches exceptions** we did not calculate for.  
 
-In this section of the **guide** we'll elaborate on this **concept** and instead of **catching all exceptions** and treat them the same, we make our own **custom Exceptions** to be **thrown** so that we can control the flow of what **exceptions** are passed to the **user** and what we might **log** in a file instead. We'll learn more about logging later.  
+In this section of the guide, we will dive deeper into this concept and explore how to create custom exceptions instead of relying solely on catch-all mechanisms. By throwing our own custom exceptions, we can better control the flow of exceptions, differentiate between those shown to the user and those logged in a file for sharing with the developer. Furthermore, exceptions can be used to alter the code flow and attempt automatic fixes, such as implementing a retry mechanism before the exception is ultimately handled. We will discuss more about logging and error handling strategies later in the guide.  
+
+### Creating a CustomExceptionClass
+Let's **create** a **class** that can handle **custom exceptions** defined by us. This **class** is responsible for all **exceptions** we might encounter when spawning a vehicle.  
+
+### The Code
+
+1. **Add** a new **Folder** to your **Services/Exception** named **CustomExceptions**  
+
+![image](https://user-images.githubusercontent.com/126190439/229349657-3da82b92-c2ae-438f-a659-c95f7f0eddbd.png)  
+
+2. **Inside** your **CustomExceptions Folder** create a new **class** called **VehicleException.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/229349693-564aad6e-ea18-4620-828b-9db31257b669.png)  
+
+3. **Copy** and **Paste** the below **code**  
+
+**VehicleException.cs**
+```C#
+namespace Nuclei.Services.Exception.CustomExceptions;
+
+public class VehicleException : System.Exception
+{
+    public VehicleException() : base() { }
+    public VehicleException(string message) : base(message) { }
+    public VehicleException(string message, System.Exception innerException) : base(message, innerException) { }
+
+    public override string ToString()
+    {
+        return $"~h~Failed to Spawn Vehicle:~h~\n\n{Message}";
+    }
+}
+
+public class VehicleModelRequestTimedOutException : VehicleException
+{
+    public VehicleModelRequestTimedOutException() : base("Loading of vehicle model timed out.")
+    {
+    }
+    public VehicleModelRequestTimedOutException(string message) : base(message) { }
+}
+
+public class VehicleModelNotFoundException : VehicleException
+{
+    public VehicleModelNotFoundException() : base("Vehicle model not found.") { }
+    public VehicleModelNotFoundException(string message) : base(message) { }
+}
+
+public class VehicleSpawnFailedException : VehicleException
+{
+    public VehicleSpawnFailedException() : base("Failed to spawn the vehicle object.") { }
+    public VehicleSpawnFailedException(string message) : base(message) { }
+}
+```
+
 
 
 
