@@ -13,7 +13,7 @@
 [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Useful-Resources)  
 
 ## From NucleiLite to Nuclei
-#### Beginning the Journey
+#### Creating our Menu
 [Setting up Nuclei](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu)
 * [Abstract Classes](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#abstract-classes)  
 * [Actions](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Improving-our-Mod-Menu#actions)  
