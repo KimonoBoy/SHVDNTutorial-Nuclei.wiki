@@ -96,6 +96,7 @@
 
 #### Improving Stability
 * [Introduction](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability)  
+* [Note](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#note)  
 * [Handling Exceptions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#handling-exceptions)  
   * [Exception Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-exceptionservice)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-code)  
