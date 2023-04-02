@@ -589,6 +589,16 @@ When using the throw keyword, it's essential to handle the exceptions properly i
 You can learn more about throwing an Exception [throw keyword](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/throw)  
 
 ## Custom Exceptions
+In object-oriented programming, the "Exception" class is a fundamental class that serves as the parent or "superclass" for all other exception classes. This means that any exception that is thrown in a program will ultimately be an instance of a subclass of "Exception".
+
+In some cases, we may know in advance which specific exceptions could be thrown and we can catch them explicitly. However, in other cases, we may not be able to anticipate all possible exceptions, which is where the "Exception" superclass comes in handy.
+
+By catching "Exception", we essentially catch any potential exception that could occur during program execution, regardless of its specific subclass. This is a useful catch-all mechanism, but it is important to handle each exception appropriately based on its specific type and context.
+
+Therefore, when designing exception handling for a program, it's crucial to consider all possible scenarios and prepare for potential exceptions that may arise. If all of the specific exceptions we have anticipated fail to handle an error, catching "Exception ex" will ensure that the program still handles the error appropriately. Consider the **Exception Superclass** to be the one that **catches exceptions** we did not calculate for.  
+
+In this section of the **guide** we'll elaborate on this **concept** and instead of **catching all exceptions** and treat them the same, we make our own **custom Exceptions** to be **thrown** so that we can control the flow of what **exceptions** are passed to the **user** and what we might **log** in a file instead. We'll learn more about logging later.  
+
 
 
 
