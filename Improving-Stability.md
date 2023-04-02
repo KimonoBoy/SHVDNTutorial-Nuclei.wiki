@@ -617,7 +617,6 @@ Let's **create** a **class** that can handle **custom exceptions** defined by us
 **VehicleException.cs**
 ```C#
 namespace Nuclei.Services.Exception.CustomExceptions;
-
 public class VehicleException : System.Exception
 {
     public VehicleException() : base() { }
@@ -632,9 +631,7 @@ public class VehicleException : System.Exception
 
 public class VehicleModelRequestTimedOutException : VehicleException
 {
-    public VehicleModelRequestTimedOutException() : base("Loading of vehicle model timed out.")
-    {
-    }
+    public VehicleModelRequestTimedOutException() : base("Loading of vehicle model timed out.") { }
     public VehicleModelRequestTimedOutException(string message) : base(message) { }
 }
 
