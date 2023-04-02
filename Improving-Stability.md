@@ -807,7 +807,6 @@ public class VehicleSpawnerScript : Script
             // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
             // Logging will be implemented later.
         }
-        
     }
 
     /// <summary>
@@ -890,8 +889,134 @@ Here are all the results
 Let's break down the code step-by-step  
 
 ```C#
+    private void OnVehicleSpawned(object sender, VehicleHash vehicleHash)
+    {
+        try
+        {
+            SpawnVehicle(vehicleHash);
+        }
+        catch (VehicleException vehicleSpawnerException)
+        {
+            ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+    }
+```  
+
+Inside the OnVehicleSpawned method, a try-catch block is implemented to handle exceptions that may be thrown during the vehicle spawning process:
+
+```C#
+catch (VehicleException vehicleSpawnerException)
+        {
+            ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+```
+
+* If a custom VehicleException is caught (such as VehicleModelRequestTimedOutException, VehicleModelNotFoundException, or VehicleSpawnFailedException), the ExceptionService instance is used to raise the error, passing the exception's ToString() result as a message, which includes the specific error message and details.  
+
+```C#
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError($"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+            // Here we write all relevant info to the log. Where the exception happened, the type of exception thrown, etc.
+            // Logging will be implemented later.
+        }
+```
+
+* If a general Exception is caught, the ExceptionService instance is used to raise the error with a generic message, informing the user that something went wrong and they should consult the log for more information.  
+
+```C#
+    /// <summary>
+    ///     Spawns a Vehicle from the given VehicleHash.
+    /// </summary>
+    /// <param name="vehicleHash">The vehicle to be spawned.</param>
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        // Create a model from the VehicleHash.
+        var vehicleModel = new Model(vehicleHash);
+
+        // Ensure the model IsValid
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}\n\nTry again.");
+            }
+        }
+        else
+        {
+            throw new VehicleModelNotFoundException($"Invalid vehicle model: {vehicleHash}\n\nAre you sure this model exists?");
+        }
+
+        // 1st parameter - Create the Vehicle from the model.
+        // 2nd parameter - Position the Vehicle 5.0f in front of the player.
+        // 3rd parameter - Set the Vehicle's heading to Character.Heading + 90 degrees. (Making the Driver seat be right in front of the Player)
+        var vehicle = World.CreateVehicle(vehicleModel,
+            Game.Player.Character.Position + Game.Player.Character.ForwardVector * 5.0f,
+            Game.Player.Character.Heading + 90);
+
+        // Ensure the vehicle is actually spawned
+        if (vehicle != null && vehicle.Exists())
+        {
+            // Places the Vehicle on all wheels
+            vehicle.PlaceOnGround();
+        }
+        else
+        {
+            throw new VehicleSpawnFailedException($"Failed to spawn the actual vehicle object: {vehicleHash}\n\nThe model was loaded successfully, but the object failed to spawn.\n\nTry again.");
+        }
+
+        // Remove the model from resources.
+        vehicleModel.MarkAsNoLongerNeeded();
+    }
+```  
+
+```C#
+        if (vehicleModel is { IsValid: true, IsInCdImage: true })
+        {
+            // Request the associated asset with a 1-second timeout.
+            if (!vehicleModel.Request(1000))
+            {
+                throw new VehicleModelRequestTimedOutException($"Loading of vehicle model timed out: {vehicleHash}\n\nTry again.");
+            }
+        }
+        else
+        {
+            throw new VehicleModelNotFoundException($"Invalid vehicle model: {vehicleHash}\n\nAre you sure this model exists?");
+        }
 
 ```  
+
+If the model is valid and present in the game's CD image, a request is made to load the model with a 1-second timeout. If the model fails to load within the timeout, a VehicleModelRequestTimedOutException is thrown with a custom error message.  
+
+If the model is not valid or not present in the game's CD image, a VehicleModelNotFoundException is thrown with a custom error message.  
+
+```C#
+        // Ensure the vehicle is actually spawned
+        if (vehicle != null && vehicle.Exists())
+        {
+            // Places the Vehicle on all wheels
+            vehicle.PlaceOnGround();
+        }
+        else
+        {
+            throw new VehicleSpawnFailedException($"Failed to spawn the actual vehicle object: {vehicleHash}\n\nThe model was loaded successfully, but the object failed to spawn.\n\nTry again.");
+        }
+```  
+
+If the vehicle is successfully created and exists, it is placed on the ground.
+
+If the vehicle is not created or does not exist, a VehicleSpawnFailedException is thrown with a custom error message.  
 
 #### Using a retry-mechanism
 
