@@ -599,8 +599,8 @@ Therefore, when designing exception handling for a program, it's crucial to cons
 
 In this section of the guide, we will dive deeper into this concept and explore how to create custom exceptions instead of relying solely on catch-all mechanisms. By throwing our own custom exceptions, we can better control the flow of exceptions, differentiate between those shown to the user and those logged in a file for sharing with the developer. Furthermore, exceptions can be used to alter the code flow and attempt automatic fixes, such as implementing a retry mechanism before the exception is ultimately handled. We will discuss more about logging and error handling strategies later in the guide.  
 
-### Creating a CustomExceptionClass
-Let's **create** a **class** that can handle **custom exceptions** defined by us. This **class** is responsible for all **exceptions** we might encounter when spawning a vehicle.  
+### Creating a Custom Exception Class
+Let's **create** a **class** that can handle **custom exceptions** defined by us. This **class** is responsible for all **exceptions** we **might encounter** when **spawning a vehicle**.  
 
 ### The Code
 
