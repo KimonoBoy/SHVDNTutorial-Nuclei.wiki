@@ -1383,7 +1383,7 @@ This method creates a Model object from a given VehicleHash. It checks whether t
 This method creates a vehicle object using the provided Model object and positions it relative to the player's character. If the vehicle object is not created successfully or does not exist, it throws a VehicleSpawnFailedException.  
 
 ## Conclusion
-In conclusion, exception handling is a fundamental aspect of software development, as it helps maintain the robustness and stability of a program when unexpected issues arise. The three main components of exception handling are throw, try-catch, and retry mechanisms.
+In conclusion, exception handling is a fundamental aspect of software development, as it helps maintain the robustness and stability of a program when unexpected issues arise. The two main components of exception handling are throw and try-catch - we can then take measures when an exception are caught and try to handle it before throwing the exception to the end user.
 
 * **throw** is used to signal that an exceptional condition has occurred, often in the form of an exception object. This can be a built-in exception type, or a custom one, like the VehicleException hierarchy we created in this example.
 
