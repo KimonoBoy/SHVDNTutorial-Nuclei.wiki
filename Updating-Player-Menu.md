@@ -2,9 +2,9 @@ We've established the fundamental workings of our Menus. Our next step is to inc
 
 Let's have a look at how the **Menu** looks after we've finished this topic  
 
-![image](https://user-images.githubusercontent.com/126190439/229530154-1a8550e2-7e82-4cf2-b12e-a36cd14a0116.png)  
+![image](https://user-images.githubusercontent.com/126190439/229531220-1f0c3ba5-2f5b-406a-bd95-53d22f9a27d8.png)  
 
-![image](https://user-images.githubusercontent.com/126190439/229530284-3bdde8ad-0025-45be-b248-4ad50ed55d30.png)  
+![image](https://user-images.githubusercontent.com/126190439/229531366-d03ccc5c-ead8-46d0-9035-42a51797dbb6.png)  
 
 ## Plumbing
 
