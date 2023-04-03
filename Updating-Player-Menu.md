@@ -253,7 +253,7 @@ public class PlayerMenu : MenuBase
 
     private void SetCash()
     {
-        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.SetCashInput(); });
+        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { });
     }
 
 
