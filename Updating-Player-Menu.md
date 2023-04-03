@@ -204,6 +204,8 @@ public class PlayerMenu : MenuBase
         Invisible();
     }
 
+    #region Sub Menus
+
     private void SkinChangerMenu()
     {
         var skinChangerMenu = new SkinChangerMenu(MenuTitles.SkinChanger);
@@ -215,6 +217,10 @@ public class PlayerMenu : MenuBase
         var playerStatsMenu = new PlayerStatsMenu(MenuTitles.ChangeStats);
         var playerStatsMenuItem = AddMenu(playerStatsMenu);
     }
+
+    #endregion
+
+    #region Basics
 
     private void FixPlayer()
     {
@@ -252,8 +258,12 @@ public class PlayerMenu : MenuBase
 
     private void SetCash()
     {
-        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { });
+        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.SetCashInput(); });
     }
+
+    #endregion
+
+    #region Utilities
 
     private void SetInfiniteStamina()
     {
@@ -282,6 +292,10 @@ public class PlayerMenu : MenuBase
         var checkBoxRideOnCars = AddCheckbox(PlayerItemTitles.RideOnCars, false, @checked => { });
     }
 
+    #endregion
+
+    #region Super Powers
+
     private void SuperJump()
     {
         var checkBoxSuperJump = AddCheckbox(PlayerItemTitles.SuperJump, false, @checked => { });
@@ -306,10 +320,18 @@ public class PlayerMenu : MenuBase
     {
         var checkBoxInvisible = AddCheckbox(PlayerItemTitles.Invisible, false, @checked => { });
     }
+
+    #endregion
 }
 ```  
 
 I made some minor **tweaks** and **changes**  
 * Rather than **creating items** directly in the **constructor** we've **moved** each **item** to their own **method**  
 * Added **three** **NativeHeaderItems** to **Categorize** our **Items**   
+* Added **Regions** per **Request** of a **user**  
+  **Note**: _Regions are **tags** that surrounds a piece of code to group related **methods** and **properties** together. Regions are **collapsable** meaning they (continue here - food)_
 
+2. **Build** and **Reload** and you should see the **Player Menu** as shown by the **images** in the beginning of this section.  
+
+## Conclusion
+We've set-up our **Player Menu** to include the **Items** and **Sub Menus** we **KNOW** at this point in time we want.
