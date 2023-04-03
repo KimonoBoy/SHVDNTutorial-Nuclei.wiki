@@ -156,9 +156,9 @@
       * [The Code]()  
       * [Code Breakdown]()  
     * [The Script]()  
-      * [The Code]()  
       * [Updating our Exception Class]()  
         * [Code Breakdown]()  
+      * [The Code]()  
       * [Code Breakdown]()  
   * [Conclusion]()  
   
