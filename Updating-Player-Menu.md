@@ -12,7 +12,7 @@ Let's start by **adding** all the **functions** we'll know our **Player Menu** w
 ### The Code
 Below is the **code** divided into their sections, respectively.
 
-#### Update the Enum Collections
+### Update the Enum Collections
 
 1. **Copy** and **Paste** the below **code** to your **PlayerItemTitles.cs** file  
 
@@ -115,7 +115,7 @@ public enum MenuTitles
 
 3. **Build** and **Reload** and **Open** your **Menu** - the items you've already added should now have new, cooler, descriptions.  
 
-#### Create Two new Sub Menu Classes
+### Create Two new Sub Menu Classes
 We want to **add two** new **menus** to our **Player Menu**, one for **changing skins** and one for **changing stats**  
 
 1. **Create two new class files** inside your **UI/Menus/Player Folder**  
@@ -158,7 +158,7 @@ public class PlayerStatsMenu : MenuBase
 
 We can now **create** new **instances** of these **two menus**.
 
-#### Updating our Player Menu
+### Updating our Player Menu
 Now let's update the **Player Menu** with the new **Sub Menus** and the **new Items**  
 
 1. **Copy** and **Paste** the below **code** to your **PlayerMenu.cs** 
