@@ -592,8 +592,7 @@ Add(headerItem);
 ## Skip the **HeaderItem** when **selected**  
 So we want our **HeaderItem** to simply just **group items**, we don't want to be able to **select** it, but simply **skip** it and **select** the **next item** instead, automatically (see GIF below)  
 
-
-![Video uden titel (2)](https://user-images.githubusercontent.com/126190439/229218351-ea899514-83b0-4480-a2b1-741d75b6966d.gif)  
+![MenuSkip - Large](https://user-images.githubusercontent.com/126190439/229589686-f94dc2de-c3d9-4bfc-ab58-1eeb0d7a6c46.gif)  
 
 To do this follow the instructions below  
 
