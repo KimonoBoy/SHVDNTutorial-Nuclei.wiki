@@ -319,4 +319,4 @@ I made some minor **tweaks** and **changes**
 2. **Build** and **Reload** and you should see the **Player Menu** as shown by the **images** in the beginning of this section.  
 
 ## Conclusion
-We've set-up our **Player Menu** to include the **Items** and **Sub Menus** we **KNOW** our mod will feature.
+We've set-up our **Player Menu** to include the **Items** and **Sub Menus** we **know at this point in time** our mod will feature. We've made it easy to further add functionality to our menu following the principles we've learned so far.
