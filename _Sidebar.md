@@ -128,10 +128,17 @@
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
   * ["Two-Way Binding"]()  
-* [Localized Strings]()  
 
 #### Implementing more Scripts
-* [Native Calls]()  
+* [Infinite Stamina Script]()  
+  * [The Code]()  
+  * [Code Breakdown]()  
+    * [Native Calls]() 
+* [Infinite Breath]()  
+  * [The Code]()  
+  * [Code Breakdown]()  
+    
+
 * [LINQ-Expressions]()  
 * [Reacting to Character Change]()  
 * [Reacting to Vehicle Change]()  
