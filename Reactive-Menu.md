@@ -345,6 +345,7 @@ public class PlayerScript : Script
 #### Code Breakdown
 To be updated
 
-
+## Conclusion
+We've created a **BindableProperty** that can be **listened** to from both the **Script** and the **Menu** through the **Service** - this **BindableProperty** defines the **state** of the **service** which both the **script** and the **menu** will **react** to. So if the **state changes**, the **menu** and the **script** **changes** respectively. 
 
  
