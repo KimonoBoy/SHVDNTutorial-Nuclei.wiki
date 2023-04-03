@@ -1,6 +1,6 @@
 Learn **C#** and get the documentation from here [C# Documentation](https://learn.microsoft.com/en-us/dotnet/csharp/)  
 
-See the full **ScriptHookVDotNet** documentation here [NucleiLite - Documentation](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#documentation)  
+See the full **ScriptHookVDotNet** documentation here (**CTRL + Click**) [NucleiLite - Documentation](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu#documentation)  
 
 See the **LemonUI** **Code** here [LemonUI](https://github.com/LemonUIbyLemon/LemonUI)  
 Also have a look at the [LemonUI Wiki](https://github.com/LemonUIbyLemon/LemonUI/wiki/Quick-Start)  
