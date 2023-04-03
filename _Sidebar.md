@@ -160,6 +160,3 @@
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
-
-#### Finishing the Mod
-List of all scripts.
