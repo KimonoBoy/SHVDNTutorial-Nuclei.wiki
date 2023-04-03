@@ -127,8 +127,19 @@
 
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
-  * ["Two-Way Binding"]()  
-
+  * ["Two-Way Binding"](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#updating-our-current-implementation)  
+    * [BindableProperty Class](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#creating-a-bidirectional-bindable-property-class)  
+      * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown)  
+      * [Updating the Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#updating-the-service-with-the-bindableproperty)  
+        * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#the-code)  
+        * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-1)  
+      * [Updating the Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#updating-the-menu-with-the-bindableproperties)  
+        * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#the-code-1)  
+        * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-2)  
+      * [Updating the Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#updating-the-script-with-the-bindableproperties)  
+        * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#the-code-2)  
+        * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-3)  
+    * [Conclusion]()  
 #### Implementing more Scripts
 * [Set Cash by Input]()  
     * [The Menu]()  
