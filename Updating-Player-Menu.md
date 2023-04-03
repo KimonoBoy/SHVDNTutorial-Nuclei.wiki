@@ -7,5 +7,6 @@ Let's have a look at how the **Menu** looks after we've finished this topic
 ![image](https://user-images.githubusercontent.com/126190439/229531366-d03ccc5c-ead8-46d0-9035-42a51797dbb6.png)  
 
 ## Plumbing
+Let's start by **adding** all the **functions** we'll know our **Player Menu** will have. The first thing to do is to **update** our **PlayerItemTitles.cs Enum Collection**  
 
 
