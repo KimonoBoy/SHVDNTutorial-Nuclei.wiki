@@ -141,7 +141,7 @@
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-3)  
     * [Conclusion]()  
 #### Implementing more Scripts
-[Player Menu]()  
+[Updating Player Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu)  
   * [Plumbing]()  
   * [Conclusion]()  
 * [Set Cash by Input]()  
