@@ -511,7 +511,7 @@ We've defined a new **Constructor** which takes an **enum** as a parameter, we t
         AddPlayerMenu();
     }
 ```  
-We've also updated our two **Menus** to reflect this change, now these menus can be generated simply by adding the **Enum** as the parameter. The current example is very basic, but think about how we can organize and make item & menu creation so much easier (Yes, we will apply the same to the different items in our MenuBase) - so for e.g. the **PlayerMenu** we could have a **Enum** collection named **PlayerTitles.cs** and define all functions associated with the **Player (and character)** and a description, and then when we add an item we only have to specify an **Enum** rather than typing out the **Title** and **Description** making our code much more manageable. 
+We've also updated our two **Menus** to reflect this change, now these menus can be generated simply by adding the **Enum** as the parameter. The current example is very basic, but think about how we can organize and make item & menu creation so much easier (Yes, we will apply the same to the different items in our MenuBase) - so for e.g. the **PlayerMenu** we could have a **Enum** collection named **PlayerItemTitles.cs** and define all functions associated with the **Player (and character)** and a description, and then when we add an item we only have to specify an **Enum** rather than typing out the **Title** and **Description** making our code much more manageable. 
 
 **Update** your **MenuBase.cs** to the following  
 
@@ -659,17 +659,17 @@ public abstract class MenuBase : NativeMenu
 
 ##### Implementing the items
 
-1. In your Enums folder create a new class named **PlayerTitles.cs**  
+1. In your Enums folder create a new class named **PlayerItemTitles.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/223874626-564afb7b-6dd1-4309-a00b-3747fddf03f1.png)
 
-2. Add the following Enums to **PlayerTitles**  
+2. Add the following Enums to **PlayerItemTitles**  
 ```C#
 using System.ComponentModel;
 
 namespace Nuclei.Enums;
 
-public enum PlayerTitles
+public enum PlayerItemTitles
 {
     [Description("Restores Player's Health and Armor.")]
     FixPlayer,
@@ -695,13 +695,13 @@ public class PlayerMenu : MenuBase
 
     public PlayerMenu(Enum @enum) : base(@enum)
     {
-        AddItem(PlayerTitles.FixPlayer,
+        AddItem(PlayerItemTitles.FixPlayer,
             () => { _playerService.FixPlayer(); });
 
-        AddCheckbox(PlayerTitles.Invincible, false,
+        AddCheckbox(PlayerItemTitles.Invincible, false,
             @checked => { _playerService.SetInvincible(@checked); });
 
-        AddListItem(PlayerTitles.WantedLevel,
+        AddListItem(PlayerItemTitles.WantedLevel,
             (item, index) => { _playerService.SetWantedLevel(item); }, 0, 1, 2, 3, 4, 5);
     }
 }
