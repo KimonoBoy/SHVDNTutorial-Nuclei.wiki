@@ -130,13 +130,27 @@
   * ["Two-Way Binding"]()  
 
 #### Implementing more Scripts
-* [Infinite Stamina Script]()  
+* [Set Cash by Input]()  
+    * [The Menu]()  
+      * [The Code]()  
+      * [Code Breakdown]()  
+    * [The Service]()  
+      * [The Code]()  
+      * [Code Breakdown]()  
+    * [The Script]()  
+      * [The Code]()  
+      * [Updating our Exception Class]()  
+        * [Code Breakdown]()  
+      * [Code Breakdown]()  
+  * [Conclusion]()  
+  
+* [Infinite Stamina]()  
   * [The Code]()  
-  * [Code Breakdown]()  
-    * [Native Calls]() 
+    * [Code Breakdown]()  
+      * [Native Calls]() 
 * [Infinite Breath]()  
   * [The Code]()  
-  * [Code Breakdown]()  
+     * [Code Breakdown]()  
     
 
 * [LINQ-Expressions]()  
