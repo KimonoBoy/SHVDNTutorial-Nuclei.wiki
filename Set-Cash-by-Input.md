@@ -1,9 +1,10 @@
 In this section we'll **create** the **script** and the **service event** associated with the **Set Cash Item** in our **Player Menu**  
 
-## The Code
-(Will be updated soon, for clearer process)  
+### The Service
+Just like any other **script** we'll ever create, we'll first have to define it in our **IPlayerService Interface** and our **PlayerService class**  
 
-1. **Copy** and **Paste** the below **code** to your **IPlayerService.cs Interface**  
+### The Code
+1. **Copy** and **Paste** the below **code** to your **IPlayerService.cs**  
 
 **IPlayerService.cs**  
 ```C#
@@ -25,41 +26,260 @@ public interface IPlayerService
 }
 ```  
 
-2. Now **Visual Studio** will complain inside your **PlayerService.cs** that you didn't **implement** the **interface** properly  
+2. **Copy** and **Paste** the below **code** to your **PlayerService.cs** 
 
-![image](https://user-images.githubusercontent.com/126190439/229614258-8c94b5ac-f5af-422b-97ec-909ed1ffa085.png)  
-
-3. **Put** your **cursor** on the **word** with the **red squiggly line**  
-4. **Press** the following **CTRL + .**  
-5. In the pop-up that appears select **Implement Interface**  
-  
-![image](https://user-images.githubusercontent.com/126190439/229614569-44be5d3f-eac0-428c-abd1-d3d58d5da8cf.png)  
-
-The **event** and the **method** from your **IPlayerService.cs** should now be implemented in your **PlayerService.cs**  
-
-![image](https://user-images.githubusercontent.com/126190439/229615400-0c40a297-a39c-495f-8711-ece917b8a42c.png)  
-
-6. **Invoke** the **event** inside the **RequestCashInput() method** with an **empty argument** like so (just like we did FixPlayer)  
-
+**PlayerService.cs**  
 ```C#
+using System;
+using Nuclei.Helpers.Utilities;
+
+namespace Nuclei.Services.Player;
+
+/// <summary>
+///     This class represents the PlayerService and serves as a layer between the PlayerMenu and the PlayerScript.
+///     The primary responsibility of this class is state management.
+/// </summary>
+public class PlayerService : IPlayerService
+{
+    /// <summary>
+    ///     A singleton instance of the PlayerService class.
+    /// </summary>
+    public static readonly PlayerService Instance = new();
+
+    /// <summary>
+    ///     A property that defines whether or not the player has infinite stamina.
+    /// </summary>
+    public BindableProperty<bool> HasInfiniteStamina { get; } = new();
+
+    /// <summary>
+    ///     A property that determines whether the player is invincible or not.
+    /// </summary>
+    public BindableProperty<bool> IsInvincible { get; } = new();
+
+    /// <summary>
+    ///     A property that represents the wanted level of the player.
+    /// </summary>
+    public BindableProperty<int> WantedLevel { get; } = new();
+
+    /// <summary>
+    ///     An event that is invoked when the player is fixed.
+    /// </summary>
+    public event EventHandler PlayerFixed;
+
+    /// <summary>
+    ///     A method that invokes the `PlayerFixed` event.
+    /// </summary>
+    public void FixPlayer()
+    {
+        PlayerFixed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    ///     An event that is invoked when the RequestCashInput is called.
+    /// </summary>
+    public event EventHandler CashInputRequested;
+
+    /// <summary>
+    ///     A method that invokes the `CashInputRequested` event.
+    /// </summary>
     public void RequestCashInput()
     {
         CashInputRequested?.Invoke(this, EventArgs.Empty);
     }
+}
 ```
 
-7. In your **PlayerMenu.cs class** inside the **SetCash() method** call the **RequestCashInput()** from the **PlayerService** like so  
+### Code Breakdown
+We've added an **EventHandler** and a **Method** in our **IPlayerService**, this forces us to **Update** the **PlayerService** with an **implementation** of the new **CashInputRequested event** and the **RequestCashInput() method**, the **RequestCashInput() method** basically just **raises/triggers** the **event** which our **script** will **listen** for and **prompt** the **user** with a **input-field** (You'll see eventually)    
+
+### The Menu
+1. **Copy** and **Paste** the below **code** to your **PlayerMenu**  
+
+**PlayerMenu.cs**  
+```C#
+using System;
+using GTA;
+using Nuclei.Enums;
+using Nuclei.Services.Player;
+using Nuclei.UI.Menus.Abstracts;
+
+namespace Nuclei.UI.Menus.Player;
+
+public class PlayerMenu : MenuBase
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
+    public PlayerMenu(Enum @enum) : base(@enum)
+    {
+        SkinChangerMenu();
+        PlayerStatsMenu();
+
+        AddHeader("Basics");
+        FixPlayer();
+        SetInvincible();
+        AdjustWantedLevel();
+        LockWantedLevel();
+        AddCash();
+        SetCash();
+
+        AddHeader("Utilities");
+        SetInfiniteStamina();
+        SetInfiniteBreath();
+        SetInfiniteSpecialAbility();
+        SetNoiseless();
+        SetRideOnCars();
+
+        AddHeader("Super Powers");
+        SuperJump();
+        OnePunchMan();
+        SuperSpeed();
+        Invisible();
+    }
+
+    private void SkinChangerMenu()
+    {
+        var skinChangerMenu = new SkinChangerMenu(MenuTitles.SkinChanger);
+        var skinChangerMenuItem = AddMenu(skinChangerMenu);
+    }
+
+    private void PlayerStatsMenu()
+    {
+        var playerStatsMenu = new PlayerStatsMenu(MenuTitles.ChangeStats);
+        var playerStatsMenuItem = AddMenu(playerStatsMenu);
+    }
+
+
+    private void FixPlayer()
+    {
+        AddItem(PlayerItemTitles.FixPlayer,
+            () => { _playerService.FixPlayer(); });
+    }
+
+    private void SetInvincible()
+    {
+        var checkBoxInvincible = AddCheckbox(PlayerItemTitles.Invincible, Game.Player.Character.IsInvincible,
+            @checked => { _playerService.IsInvincible.Value = @checked; });
+
+        _playerService.IsInvincible.ValueChanged += (sender, e) => { checkBoxInvincible.Checked = e.Value; };
+    }
+
+    private void AdjustWantedLevel()
+    {
+        var listItemWantedLevel = AddListItem(PlayerItemTitles.WantedLevel,
+            (item, index) => { _playerService.WantedLevel.Value = item; }, 0, 1, 2, 3, 4, 5);
+
+        _playerService.WantedLevel.ValueChanged += (sender, e) => { listItemWantedLevel.SelectedItem = e.Value; };
+    }
+
+    private void LockWantedLevel()
+    {
+        var checkBoxLockWantedLevel = AddCheckbox(PlayerItemTitles.LockWantedLevel, false, @checked => { });
+    }
+
+    private void AddCash()
+    {
+        // We'll update this later, with better values than strings.
+        var listItemAddCash = AddListItem(PlayerItemTitles.AddCash, (selected, index) => { }, "$10.000", "$100.000",
+            "$1.000.000", "$100.000.000");
+    }
+
+    private void SetCash()
+    {
+        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
+    }
+
+
+    private void SetInfiniteStamina()
+    {
+        var checkBoxInfiniteStamina = AddCheckbox(PlayerItemTitles.InfiniteStamina, false,
+            @checked => { _playerService.HasInfiniteStamina.Value = @checked; });
+    }
+
+    private void SetInfiniteBreath()
+    {
+        var checkBoxInfiniteBreath = AddCheckbox(PlayerItemTitles.InfiniteBreath, false, @checked => { });
+    }
+
+    private void SetInfiniteSpecialAbility()
+    {
+        var checkBoxInfiniteSpecialAbility = AddCheckbox(PlayerItemTitles.InfiniteSpecialAbility, false,
+            @checked => { });
+    }
+
+    private void SetNoiseless()
+    {
+        var checkBoxNoiseless = AddCheckbox(PlayerItemTitles.Noiseless, false, @checked => { });
+    }
+
+    private void SetRideOnCars()
+    {
+        var checkBoxRideOnCars = AddCheckbox(PlayerItemTitles.RideOnCars, false, @checked => { });
+    }
+
+
+    private void SuperJump()
+    {
+        var checkBoxSuperJump = AddCheckbox(PlayerItemTitles.SuperJump, false, @checked => { });
+    }
+
+    private void OnePunchMan()
+    {
+        var checkBoxOnePunchMan = AddCheckbox(PlayerItemTitles.OnePunchMan, false, @checked => { });
+    }
+
+    private void SuperSpeed()
+    {
+        // Will be updated later to use enums instead.
+        var listItemSuperSpeed = AddListItem(PlayerItemTitles.SuperSpeed, (selected, index) => { }, "Normal", "Fast",
+            "Faster", "Sonic", "The Flash");
+
+        // Depending on the selected item, if "Sonic" or "The Flash" a new Sub Menu will be available
+        // Needs implementation.
+    }
+
+    private void Invisible()
+    {
+        var checkBoxInvisible = AddCheckbox(PlayerItemTitles.Invisible, false, @checked => { });
+    }
+}
+```  
+
+### Code Breakdown
+The **SetCash() method** we defined has now been **updated** to call the **RequestCashInput()** from our **service** when the **itemSetCash item** is **activated**  
 
 ```C#
     private void SetCash()
     {
         var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
     }
-```  
+``` 
 
-8. In your **PlayerScript.cs** you must **subscribe** to the **CashInputRequested event** like so  
+### The Script
+Our **menu** calls our **service** and **triggers** the **CashInputRequested event**. Our **script** can now **listen** to this **event** and **create** a **input-field** for the **user** to **input** a desired **cash amount**
 
+Let's see how that works
+
+### The Code
+1. **Copy** and **Paste** the below **code** to your **PlayerScript.cs class**  
+
+**PlayerScript.cs**  
 ```C#
+using System;
+using System.Windows.Forms;
+using GTA;
+using GTA.Native;
+using Nuclei.Helpers.ExtensionMethods;
+using Nuclei.Helpers.Utilities;
+using Nuclei.Services.Exception;
+using Nuclei.Services.Exception.CustomExceptions;
+using Nuclei.Services.Player;
+
+namespace Nuclei.Scripts.Player;
+
+public class PlayerScript : Script
+{
+    private readonly PlayerService _playerService = PlayerService.Instance;
+
     public PlayerScript()
     {
         Tick += OnTick;
@@ -69,38 +289,76 @@ The **event** and the **method** from your **IPlayerService.cs** should now be i
         _playerService.WantedLevel.ValueChanged += OnWantedLevelChanged;
         _playerService.CashInputRequested += OnCashInputRequested;
     }
-```  
 
-9. The **OnCashInputRequested method** looks like the following  
-
-```C#
     private void OnCashInputRequested(object sender, EventArgs e)
     {
         RequestCashInput();
     }
-```  
 
-10. The **RequestCashInput() method** is defined like this  
-
-```C#
     /// <summary>
     ///    Requests a UserInput Window for setting Player Money.
     /// </summary>
     private static void RequestCashInput()
     {
-         var maxLength = 12;
-         var cashInput = Game.GetUserInput(WindowTitle.EnterMessage20, "", 20);
-         if (cashInput.Length > maxLength)
-             cashInput = cashInput.Substring(0, maxLength);
+        var maxLength = 12;
+        var cashInput = Game.GetUserInput(WindowTitle.EnterMessage20, "", 20);
+        if (cashInput.Length > maxLength)
+            cashInput = cashInput.Substring(0, maxLength);
 
-         var cashInputAsULong = ulong.TryParse(cashInput, out var result);
+        var cashInputAsULong = ulong.TryParse(cashInput, out var result);
 
-         if (cashInputAsULong)
-             Game.Player.Money = result > int.MaxValue ? int.MaxValue : (int)result;
+        if (cashInputAsULong)
+            Game.Player.Money = result > int.MaxValue ? int.MaxValue : (int)result;
     }
-```  
 
-11. **Build** and **Reload** and **activate** the **Set Cash item**  
+    private void OnTick(object sender, EventArgs e)
+    {
+        /*
+         * Updates the different states in the PlayerService, when
+         * changes in the game happens.
+         */
+        UpdateInvincible();
+        UpdateWantedLevel();
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.T && e.Control)
+            Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);
+    }
+
+    private void OnPlayerFixed(object sender, EventArgs e)
+    {
+        Game.Player.Character.Health = Game.Player.Character.MaxHealth;
+        Game.Player.Character.Armor = Game.Player.MaxArmor;
+    }
+
+    private void OnInvincibleChanged(object sender, ValueEventArgs<bool> e)
+    {
+        Game.Player.Character.IsInvincible = e.Value;
+    }
+
+    private void OnWantedLevelChanged(object sender, ValueEventArgs<int> e)
+    {
+        Game.Player.WantedLevel = e.Value;
+    }
+
+    private void UpdateWantedLevel()
+    {
+        if (_playerService.WantedLevel.Value != Game.Player.WantedLevel)
+            _playerService.WantedLevel.Value = Game.Player.WantedLevel;
+    }
+
+    private void UpdateInvincible()
+    {
+        if (_playerService.IsInvincible.Value != Game.Player.IsInvincible)
+            _playerService.IsInvincible.Value = Game.Player.Character.IsInvincible;
+    }
+}
+```
+
+### Code Breakdown
+
 
 ![image](https://user-images.githubusercontent.com/126190439/229618287-678c409a-5e68-4d09-a005-dc5975f9082f.png)  
 
