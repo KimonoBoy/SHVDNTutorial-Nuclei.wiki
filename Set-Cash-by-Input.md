@@ -1,6 +1,8 @@
 In this section we'll **create** the **script** and the **service event** associated with the **Set Cash Item** in our **Player Menu**  
 
 ## The Code
+(Will be updated soon, for clearer process)  
+
 1. **Copy** and **Paste** the below **code** to your **IPlayerService.cs Interface**  
 
 **IPlayerService.cs**  
