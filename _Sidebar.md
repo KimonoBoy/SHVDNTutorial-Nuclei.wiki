@@ -7,7 +7,7 @@
 * [Note](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/#note)  
 
 ## Updating C# Language Support
-* [Optional - Applying Latest C# Language](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Applying-Latest-C%23-Support)  
+* [Highly Recommended - Applying Latest C# Language](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Applying-Latest-C%23-Support)  
 
 ## Useful Resources
 [Useful Resources](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Useful-Resources)  
