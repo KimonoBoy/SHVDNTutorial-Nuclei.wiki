@@ -368,8 +368,7 @@ public class PlayerScript : Script
 ### Code Breakdown
 
 
-### Updating our Exception Classs
-Right now the **SetCash** works, but what if the **user** types 
+### Updating our Exception Class
 
 ### Adding the Exceptions to the Script
 Just like we did in this section [Exception Handling](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#handling-exceptions) we're going to create a new **Exception class** of type **PlayerException**  
