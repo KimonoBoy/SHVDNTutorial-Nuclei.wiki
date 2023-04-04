@@ -185,7 +185,7 @@ public class PlayerMenu : MenuBase
 
     private void SetCash()
     {
-        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
+        var itemSetCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
     }
 
 
@@ -250,7 +250,7 @@ The **SetCash() method** we defined has now been **updated** to call the **Reque
 ```C#
     private void SetCash()
     {
-        var itemAddCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
+        var itemSetCash = AddItem(PlayerItemTitles.SetCash, () => { _playerService.RequestCashInput(); });
     }
 ``` 
 
