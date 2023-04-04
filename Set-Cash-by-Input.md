@@ -1,5 +1,9 @@
 In this section we'll **create** the **script** and the **service event** associated with the **Set Cash Item** in our **Player Menu**  
 
+![image](https://user-images.githubusercontent.com/126190439/229618287-678c409a-5e68-4d09-a005-dc5975f9082f.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/229618334-fd81d81c-8b71-4208-add6-5203b2f1cbf9.png)  
+
 ### The Service
 Just like any other **script** we'll ever create, we'll first have to define it in our **IPlayerService Interface** and our **PlayerService class**  
 
@@ -355,11 +359,15 @@ public class PlayerScript : Script
             _playerService.IsInvincible.Value = Game.Player.Character.IsInvincible;
     }
 }
-```
-
-### Code Breakdown
-
+```  
 
 ![image](https://user-images.githubusercontent.com/126190439/229618287-678c409a-5e68-4d09-a005-dc5975f9082f.png)  
 
 ![image](https://user-images.githubusercontent.com/126190439/229618334-fd81d81c-8b71-4208-add6-5203b2f1cbf9.png)  
+
+### Code Breakdown
+
+### Updating our Exception Classs
+
+
+
