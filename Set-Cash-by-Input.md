@@ -372,5 +372,40 @@ public class PlayerScript : Script
 Right now the **SetCash** works, but what if the **user** types 
 
 ### Adding the Exceptions to the Script
+Just like we did in this section [Exception Handling](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#handling-exceptions) we're going to create a new **Exception class** of type **PlayerException**  
 
+1. **Create** a new **class** in your **Services/Exception/CustomExceptions folder** called **PlayerException.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/229729682-244f97ba-83fe-4523-8560-7ed32097e5d3.png)  
+
+2. **Copy** and **Paste** the below **code** to the **PlayerException.cs**  
+
+```C#
+namespace Nuclei.Services.Exception.CustomExceptions;
+
+public class PlayerException : System.Exception
+{
+    public PlayerException() { }
+
+    public PlayerException(string message) : base(message) { }
+
+    public PlayerException(string message, System.Exception innerException) : base(message, innerException) { }
+}
+
+public class EmptyCashInputException : PlayerException
+{
+    public EmptyCashInputException() : base("Cash input is empty.") { }
+
+    public EmptyCashInputException(string message) : base(message) { }
+}
+
+public class InvalidCashInputException : PlayerException
+{
+    public InvalidCashInputException() : base("Invalid cash input.\n\nPlease enter a valid numeric value.") { }
+
+    public InvalidCashInputException(string message) : base(message) { }
+}
+```  
+
+You'll notice that the **
 
