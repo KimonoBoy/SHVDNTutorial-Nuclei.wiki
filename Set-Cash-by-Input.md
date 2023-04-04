@@ -367,7 +367,10 @@ public class PlayerScript : Script
 
 ### Code Breakdown
 
-### Updating our Exception Classs
 
+### Updating our Exception Classs
+Right now the **SetCash** works, but what if the **user** types 
+
+### Adding the Exceptions to the Script
 
 
