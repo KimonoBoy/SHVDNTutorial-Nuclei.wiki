@@ -304,7 +304,7 @@ public class PlayerScript : Script
     /// </summary>
     private static void RequestCashInput()
     {
-        var maxLength = 12;
+        var maxLength = int.MaxValue.ToString().Length;
         var cashInput = Game.GetUserInput(WindowTitle.EnterMessage20, "", 20);
         if (cashInput.Length > maxLength)
             cashInput = cashInput.Substring(0, maxLength);
