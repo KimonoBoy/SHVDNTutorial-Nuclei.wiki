@@ -407,5 +407,11 @@ public class InvalidCashInputException : PlayerException
 }
 ```  
 
-You'll notice that the **
+### Improving our Exception System
+You'll notice that the **PlayerException class** looks almost identical to the **VehicleException class** - let's be smart about this.  
+
+
+
+
+
 
