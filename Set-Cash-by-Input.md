@@ -389,12 +389,18 @@ public class PlayerScript : Script
 
 **ExceptionType.cs**  
 ```C#
+using System.ComponentModel;
+
 namespace Nuclei.Enums.Exception;
 
 public enum ExceptionType
 {
+    [Description("Something went wrong")] Unknown,
+
+    [Description("Failed to spawn vehicle")]
     SpawnVehicle,
-    CashInput
+
+    [Description("Set cash input failed")] CashInput
 }
 ```  
 
@@ -407,41 +413,30 @@ public enum ExceptionType
 
 **CustomExceptionBase.cs**
 ```C#
-using System.Collections.Generic;
 using Nuclei.Enums.Exception;
+using Nuclei.Helpers.ExtensionMethods;
 
 namespace Nuclei.Services.Exception.CustomExceptions;
 
 public class CustomExceptionBase : System.Exception
 {
-    private static readonly Dictionary<ExceptionType, string> ExceptionTypePrefixes = new()
-    {
-        { ExceptionType.SpawnVehicle, "Failed to Spawn Vehicle" },
-        { ExceptionType.CashInput, "Set Cash Input Failed" }
-    };
-
-    private readonly string _prefix;
-
     public CustomExceptionBase(ExceptionType exceptionType)
     {
-        _prefix = ExceptionTypePrefixes[exceptionType];
+        Prefix = exceptionType.GetDescription();
     }
 
     public CustomExceptionBase(ExceptionType exceptionType, string message) : base(message)
     {
-        _prefix = ExceptionTypePrefixes[exceptionType];
+        Prefix = exceptionType.GetDescription();
     }
 
     public CustomExceptionBase(ExceptionType exceptionType, string message, System.Exception innerException) : base(
         message, innerException)
     {
-        _prefix = ExceptionTypePrefixes[exceptionType];
+        Prefix = exceptionType.GetDescription();
     }
 
-    public override string ToString()
-    {
-        return $"~h~{_prefix}~h~:\n\n{Message}";
-    }
+    public string Prefix { get; }
 }
 ```
 
@@ -493,7 +488,7 @@ public class VehicleSpawnFailedException : CustomExceptionBase
                 var vehicleModel = CreateVehicleModel(vehicleHash);
                 var vehicle = CreateAndPositionVehicle(vehicleModel, vehicleHash);
 
-                break; // We successfully spawned the vehicle, therefore stopping the loop.
+                break;
             }
             catch (CustomExceptionBase vehicleSpawnerException)
             {
@@ -501,17 +496,14 @@ public class VehicleSpawnFailedException : CustomExceptionBase
 
                 if (currentAttempt == maxAttempts)
                 {
-                    ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
-                    // Logging will be implemented later.
-                    break; // We've tried to spawn the vehicle 3 times, break the loop.
+                    ExceptionService.Instance.RaiseError(vehicleSpawnerException);
+                    break;
                 }
             }
             catch (Exception ex)
             {
-                ExceptionService.Instance.RaiseError(
-                    $"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
-                // Logging will be implemented later.
-                break; // If we reach this exception, something else happened, therefore break.
+                ExceptionService.Instance.RaiseError(ex);
+                break;
             }
     }
 ```  
@@ -575,13 +567,10 @@ public class InvalidCashInputException : CustomExceptionBase
 ```  
 
 **Set Cash Success**
-![image](https://user-images.githubusercontent.com/126190439/229952414-4f6fd189-4599-4a08-aeb9-7b1e9115e912.png)  
-![image](https://user-images.githubusercontent.com/126190439/229952436-bccd1162-4f11-4a0b-952f-b38115b3b9d2.png)
+
 
 **Invalid Input - When a whole positive number is not applied**  
-![image](https://user-images.githubusercontent.com/126190439/229953584-56dd04ee-bd38-47b2-9ae5-70b6e106a77d.png)  
-![image](https://user-images.githubusercontent.com/126190439/229953643-7582df38-4e87-43e0-85da-43779a4b4279.png)  
-![image](https://user-images.githubusercontent.com/126190439/229953378-7b1a1a36-db68-4459-ad61-abd2ce5d730b.png)  
+ 
 
 
 
