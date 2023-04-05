@@ -148,7 +148,7 @@
       * [Create Two Sub Menus](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#create-two-new-sub-menu-classes)  
       * [Implementing the Update](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#updating-our-player-menu)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#conclusion)  
-* [Set Cash by Input]()  
+* [Set Cash by Input](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input)  
     * [The Menu]()  
       * [The Code]()  
       * [Code Breakdown]()  
