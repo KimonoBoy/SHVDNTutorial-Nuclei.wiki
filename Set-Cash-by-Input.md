@@ -370,44 +370,182 @@ public class PlayerScript : Script
 
 ### Updating our Exception Class
 
-### Adding the Exceptions to the Script
-Just like we did in this section [Exception Handling](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#handling-exceptions) we're going to create a new **Exception class** of type **PlayerException**  
+### ExceptionType Enum
+1. In your **Enums Folder** create a new **Folder** called **Exception** and one called **UI** (See image below)   
 
+2. Move your **MenuTitles Enum** and **PlayerItemTitles Enum** to the **UI Folder** (See image below)  
+
+![image](https://user-images.githubusercontent.com/126190439/229949884-5ecda8c1-1481-4a2c-aeb6-ec302e18d1a1.png)  
+
+3. Remember to change the **namespace** of **MenuTitles** and **PlayerItemTitles** to ```namespace Nuclei.Enums.UI;```  
+
+![image](https://user-images.githubusercontent.com/126190439/229950427-baa9504c-cba9-4162-bd10-d599d0015e16.png)  
+
+4. In your **Enums/Exception Folder** create a new file named **ExceptionType.cs** 
+
+![image](https://user-images.githubusercontent.com/126190439/229950591-b00166c7-27b3-4819-b66a-0cc129fee125.png)  
+
+5. **Copy** and **Paste** the below **code** to **ExceptionType.cs**  
+
+**ExceptionType.cs**  
+```C#
+namespace Nuclei.Enums.Exception;
+
+public enum ExceptionType
+{
+    SpawnVehicle,
+    CashInput
+}
+```  
+
+### The CustomExceptionBase Class
+1. **Create** a new file **inside** your **Services/Exception/CustomExceptions Folder** called **CustomExceptionBase**  
+
+![image](https://user-images.githubusercontent.com/126190439/229949665-dd259641-7c58-4712-abb0-32169343abe4.png)  
+
+2. **Copy** and **Paste** the below **code** to your **CustomExceptionBase.cs**  
+
+**CustomExceptionBase.cs**
+```C#
+using System.Collections.Generic;
+using Nuclei.Enums.Exception;
+
+namespace Nuclei.Services.Exception.CustomExceptions;
+
+public class CustomExceptionBase : System.Exception
+{
+    private static readonly Dictionary<ExceptionType, string> ExceptionTypePrefixes = new()
+    {
+        { ExceptionType.SpawnVehicle, "Failed to Spawn Vehicle" },
+        { ExceptionType.CashInput, "Set Cash Input Failed" }
+    };
+
+    private readonly string _prefix;
+
+    public CustomExceptionBase(ExceptionType exceptionType)
+    {
+        _prefix = ExceptionTypePrefixes[exceptionType];
+    }
+
+    public CustomExceptionBase(ExceptionType exceptionType, string message) : base(message)
+    {
+        _prefix = ExceptionTypePrefixes[exceptionType];
+    }
+
+    public CustomExceptionBase(ExceptionType exceptionType, string message, System.Exception innerException) : base(
+        message, innerException)
+    {
+        _prefix = ExceptionTypePrefixes[exceptionType];
+    }
+
+    public override string ToString()
+    {
+        return $"~h~{_prefix}~h~:\n\n{Message}";
+    }
+}
+```
+
+### Updating our Exception Classes
+
+### VehicleException class
+1. **Copy** and **Paste** the below **code** to your **VehicleException.cs**  
+
+**VehicleException.cs** 
+```C#
+using Nuclei.Enums.Exception;
+
+namespace Nuclei.Services.Exception.CustomExceptions;
+
+public class VehicleModelRequestTimedOutException : CustomExceptionBase
+{
+    public VehicleModelRequestTimedOutException() : base(ExceptionType.SpawnVehicle,
+        "Loading of vehicle model timed out.") { }
+
+    public VehicleModelRequestTimedOutException(string message) : base(ExceptionType.SpawnVehicle, message) { }
+}
+
+public class VehicleModelNotFoundException : CustomExceptionBase
+{
+    public VehicleModelNotFoundException() : base(ExceptionType.SpawnVehicle, "Vehicle model not found.") { }
+
+    public VehicleModelNotFoundException(string message) : base(ExceptionType.SpawnVehicle, message) { }
+}
+
+public class VehicleSpawnFailedException : CustomExceptionBase
+{
+    public VehicleSpawnFailedException() : base(ExceptionType.SpawnVehicle, "Failed to spawn the vehicle object.") { }
+
+    public VehicleSpawnFailedException(string message) : base(ExceptionType.SpawnVehicle, message) { }
+}
+```  
+
+2. In your **VehicleSpawnerScript.cs** update your **SpawnVehicle(VehicleHash vehicleHash) method** with the following content  
+
+```C#
+    private void SpawnVehicle(VehicleHash vehicleHash)
+    {
+        const int maxAttempts = 3;
+        var currentAttempt = 1;
+
+        while (currentAttempt <= maxAttempts)
+            try
+            {
+                var vehicleModel = CreateVehicleModel(vehicleHash);
+                var vehicle = CreateAndPositionVehicle(vehicleModel, vehicleHash);
+
+                break; // We successfully spawned the vehicle, therefore stopping the loop.
+            }
+            catch (CustomExceptionBase vehicleSpawnerException)
+            {
+                currentAttempt++;
+
+                if (currentAttempt == maxAttempts)
+                {
+                    ExceptionService.Instance.RaiseError($"{vehicleSpawnerException}");
+                    // Logging will be implemented later.
+                    break; // We've tried to spawn the vehicle 3 times, break the loop.
+                }
+            }
+            catch (Exception ex)
+            {
+                ExceptionService.Instance.RaiseError(
+                    $"Something went wrong:\n\n{ex.Message}\n\nSee log for more info!");
+                // Logging will be implemented later.
+                break; // If we reach this exception, something else happened, therefore break.
+            }
+    }
+```  
+
+### PlayerException class
 1. **Create** a new **class** in your **Services/Exception/CustomExceptions folder** called **PlayerException.cs**  
 
 ![image](https://user-images.githubusercontent.com/126190439/229729682-244f97ba-83fe-4523-8560-7ed32097e5d3.png)  
 
-2. **Copy** and **Paste** the below **code** to the **PlayerException.cs**  
+2. **Copy** and **Paste** the below **code** to your **PlayerException.cs**  
 
 ```C#
+using Nuclei.Enums.Exception;
+
 namespace Nuclei.Services.Exception.CustomExceptions;
 
-public class PlayerException : System.Exception
+public class EmptyCashInputException : CustomExceptionBase
 {
-    public PlayerException() { }
+    public EmptyCashInputException() : base(ExceptionType.CashInput, "Cash input is empty.") { }
 
-    public PlayerException(string message) : base(message) { }
-
-    public PlayerException(string message, System.Exception innerException) : base(message, innerException) { }
+    public EmptyCashInputException(string message) : base(ExceptionType.CashInput, message) { }
 }
 
-public class EmptyCashInputException : PlayerException
+public class InvalidCashInputException : CustomExceptionBase
 {
-    public EmptyCashInputException() : base("Cash input is empty.") { }
+    public InvalidCashInputException() : base(ExceptionType.CashInput,
+        "Please enter a numeric value.") { }
 
-    public EmptyCashInputException(string message) : base(message) { }
-}
-
-public class InvalidCashInputException : PlayerException
-{
-    public InvalidCashInputException() : base("Invalid cash input.\n\nPlease enter a valid numeric value.") { }
-
-    public InvalidCashInputException(string message) : base(message) { }
+    public InvalidCashInputException(string message) : base(ExceptionType.CashInput, message) { }
 }
 ```  
 
-### Improving our Exception System
-You'll notice that the **PlayerException class** looks almost identical to the **VehicleException class** - let's be smart about this.  
+
+
 
 
 
