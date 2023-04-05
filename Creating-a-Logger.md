@@ -163,13 +163,12 @@ This line creates a new StreamWriter object named streamWriter. The StreamWriter
 
 StreamWriter is a class in C# that belongs to the System.IO namespace. It is derived from the TextWriter abstract class and is used for writing characters to a stream, typically a file, in a specific encoding, such as UTF-8 or Unicode. StreamWriter is particularly useful for writing text-based data, like logs or configuration files.
 
-And guess what the class for **Reading** files is named?
-
-You're correct: **StreamReader**  
-
 ```C#
 streamWriter.WriteLine(logMessage);
 ```  
 
 Writes the formatted log message (logMessage) to the log file. The WriteLine() method automatically appends a newline character at the end of the message.
 
+And guess what the class for **Reading** files is named?
+
+You're correct: **StreamReader** and we'll user it later!  
