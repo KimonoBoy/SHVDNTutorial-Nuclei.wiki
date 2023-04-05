@@ -163,9 +163,6 @@
       * [Code Breakdown]()  
   * [Conclusion]()  
 
-* [Refactoring]()  
-  * [Dependency Injection]()  
-  
 * [Infinite Stamina]()  
   * [The Code]()  
     * [Code Breakdown]()  
