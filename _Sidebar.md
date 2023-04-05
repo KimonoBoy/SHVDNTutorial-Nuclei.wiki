@@ -124,6 +124,7 @@
             * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-refactored-code)  
             * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown-5)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#conclusion)   
+* [Creating a Logger]()  
 
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
@@ -140,7 +141,6 @@
       * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#the-code-2)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-3)  
     * [Conclusion]()  
-* [Creating a Logger]()  
 
 #### Implementing more Scripts
 [Updating Player Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu)  
