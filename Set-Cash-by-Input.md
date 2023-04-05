@@ -567,10 +567,13 @@ public class InvalidCashInputException : CustomExceptionBase
 ```  
 
 **Set Cash Success**
-
+![image](https://user-images.githubusercontent.com/126190439/230193832-7d7c08c3-b294-4803-922c-9b530f668108.png)  
+![image](https://user-images.githubusercontent.com/126190439/230194131-6234ab3d-d843-480a-bd2f-b269a14bdc74.png)  
 
 **Invalid Input - When a whole positive number is not applied**  
- 
+![image](https://user-images.githubusercontent.com/126190439/230194483-9d1eea63-d4a9-4152-bfcf-ab506695ac67.png)  
+![image](https://user-images.githubusercontent.com/126190439/230194330-08942bc8-5f4e-4672-95d1-274c0be3803d.png)  
+
 
 
 
