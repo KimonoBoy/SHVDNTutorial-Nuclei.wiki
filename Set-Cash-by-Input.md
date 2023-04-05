@@ -528,21 +528,59 @@ using Nuclei.Enums.Exception;
 
 namespace Nuclei.Services.Exception.CustomExceptions;
 
-public class EmptyCashInputException : CustomExceptionBase
-{
-    public EmptyCashInputException() : base(ExceptionType.CashInput, "Cash input is empty.") { }
-
-    public EmptyCashInputException(string message) : base(ExceptionType.CashInput, message) { }
-}
-
 public class InvalidCashInputException : CustomExceptionBase
 {
     public InvalidCashInputException() : base(ExceptionType.CashInput,
-        "Please enter a numeric value.") { }
+        "Please enter a whole number.")
+    {
+    }
 
-    public InvalidCashInputException(string message) : base(ExceptionType.CashInput, message) { }
+    public InvalidCashInputException(string message) : base(ExceptionType.CashInput, message)
+    {
+    }
 }
 ```  
+
+### Updating the Script with Exception Handling
+1. In your **PlayerScript.cs** update your **RequestCashInput() method** with the following  
+
+```C#
+    private void RequestCashInput()
+    {
+        try
+        {
+            var maxLength = int.MaxValue.ToString().Length;
+            var cashInput = Game.GetUserInput(WindowTitle.EnterMessage20, "", 20);
+            if (cashInput.Length > maxLength)
+                cashInput = cashInput.Substring(0, maxLength);
+
+            if (string.IsNullOrEmpty(cashInput)) return;
+
+            var cashInputAsULong = ulong.TryParse(cashInput, out var result);
+
+            if (cashInputAsULong)
+                Game.Player.Money = result > int.MaxValue ? int.MaxValue : (int)result;
+            else
+                throw new InvalidCashInputException();
+        }
+        catch (CustomExceptionBase cashInputException)
+        {
+            ExceptionService.Instance.RaiseError(cashInputException.ToString());
+        }
+        catch (Exception ex)
+        {
+            ExceptionService.Instance.RaiseError(ex.Message);
+        }
+    }
+```  
+
+**Set Cash Success**
+![image](https://user-images.githubusercontent.com/126190439/229952414-4f6fd189-4599-4a08-aeb9-7b1e9115e912.png)  
+![image](https://user-images.githubusercontent.com/126190439/229952436-bccd1162-4f11-4a0b-952f-b38115b3b9d2.png)
+
+**Invalid Input - When a whole positive number is not applied**  
+![image](https://user-images.githubusercontent.com/126190439/229952943-be864da3-1d10-4956-8beb-693dc811d935.png)  
+
 
 
 
