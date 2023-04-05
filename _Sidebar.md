@@ -140,6 +140,7 @@
       * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#the-code-2)  
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-3)  
     * [Conclusion]()  
+
 #### Implementing more Scripts
 [Updating Player Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu)  
   * [Plumbing](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#plumbing)  
@@ -161,6 +162,9 @@
       * [The Code]()  
       * [Code Breakdown]()  
   * [Conclusion]()  
+
+* [Refactoring]()  
+  * [Dependency Injection]()  
   
 * [Infinite Stamina]()  
   * [The Code]()  
