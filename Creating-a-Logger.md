@@ -165,7 +165,7 @@ StreamWriter is a class in C# that belongs to the System.IO namespace. It is der
 
 And guess what the class for **Reading** files is named?
 
-- You're correct: **StreamReader**  
+You're correct: **StreamReader**  
 
 ```C#
 streamWriter.WriteLine(logMessage);
