@@ -17,14 +17,12 @@ In order to follow this curriculum, I highly recommend you to complete the **Nuc
 If you already did this, and **NucleiLite** forwarded you to this **page**, feel free to continue!
 
 ## What you can expect
-We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process, I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
+We'll develop a complete Mod Menu together using **ScriptHookVDotNet** and **LemonUI**. I will share with you my ideas as we go through the development process - meaning that we will revisit topics and further enhance, organize and optimize them. I will also add comments and documentation to my code. You can see the changes we make by looking at the [Code History](https://github.com/KimonoBoy/SHVDN-Tutorial/commits/main). (Later it will be split into smaller digestable parts) Each new feature added will be a resource in the **Wiki** - feel free to ask questions, correct me or suggest improvements (to both the **Code** and the **Wiki**).  
 
 ## Suggestion
 I suggest you **open links** to external sites **holding down** the **CTRL Key** - this will open them in a new **Tab**. **GitHub** does not allow me to **link** as new **Tabs** using the **target="_blank"**, so you'll have to do it yourself...
 
 ### Note
 Please note that this is still under development and some of the links may not be functional. The information presented on each **Wiki** page is just a preliminary draft. If you wish to see the complete **Wiki**, please wait for the official release of the **Mod Menu**.
-
-Also note that some of the things I covered was written using **Resharper**. Gonna have to revisit these areas, expecting newcomers not to have **Resharper** installed and won't expect people to pay for it - so we'll use the **Visual Studio** build in tools instead.
 
 [Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
