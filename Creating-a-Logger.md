@@ -114,6 +114,17 @@ InitializeLogFile();
 
 This method is responsible for creating the log file at the specified path if it doesn't already exist. 
 
+The using block ensures that the file stream created by File.Create(_logFilePath) is properly disposed of, which means the file is closed and any used resources are released after the file is created.  
+
+"Wait a minute? I thought the using statement is for importing libraries?"  
+
+Well, yes and no, I actually often interchange that myself, but e.g. **using System;** is a **using-directive**  
+
+The using keyword in C# is used to define a scope for an object for which the object is properly disposed of after it has been used (removed from resources). The using statement is particularly useful when working with objects that implement the IDisposable interface, which provides a way to release unmanaged resources like file handles, network connections, or database connections.
+
+When you use the using statement, the C# compiler automatically generates a try-finally block, and in the finally block, the Dispose() method is called on the object created within the using block. This ensures that the object's resources are properly released even if an exception is thrown within the block.
+
+You can learn more about the using statement here [using statement](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using)  
 
 ```C#
     public void Log(string message)
@@ -126,5 +137,39 @@ This method is responsible for creating the log file at the specified path if it
     }
 ``` 
 
+```C#
+var timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+```  
 
+The **DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")** expression retrieves the current date and time as a DateTime object, and formats it into a string representation with the pattern "yyyy-MM-dd HH:mm:ss.fff". This pattern results in timestamps like "2023-04-05 15:30:10.123", where yyyy is the year, MM is the month, dd is the day, HH is the hour (00-23), mm is the minute (00-59), ss is the second (00-59), and fff is the fraction of a second (000-999).  
+
+```C#
+var logMessage = $"{timestamp} - {message}";
+```
+
+Formats the **log-output** 
+
+**Example**  
+```
+2023-04-05 21:59:29.676 - Exception: Nuclei.Services.Exception.CustomExceptions.InvalidCashInputException: Please enter a whole number.
+   ved Nuclei.Scripts.Player.PlayerScript.RequestCashInput()
+```  
+
+```C#
+using var streamWriter = new StreamWriter(_logFilePath, true);
+```  
+
+This line creates a new StreamWriter object named streamWriter. The StreamWriter constructor takes two arguments: the first is the log file path (_logFilePath), and the second is a boolean that specifies whether to append the log data to the file or overwrite it. The value true is passed for the second argument, meaning the log data will be appended to the existing file.  
+
+StreamWriter is a class in C# that belongs to the System.IO namespace. It is derived from the TextWriter abstract class and is used for writing characters to a stream, typically a file, in a specific encoding, such as UTF-8 or Unicode. StreamWriter is particularly useful for writing text-based data, like logs or configuration files.
+
+And guess what the class for **Reading** files is named?
+
+- You're correct: **StreamReader**  
+
+```C#
+streamWriter.WriteLine(logMessage);
+```  
+
+Writes the formatted log message (logMessage) to the log file. The WriteLine() method automatically appends a newline character at the end of the message.
 
