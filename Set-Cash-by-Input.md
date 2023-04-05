@@ -579,7 +579,7 @@ public class InvalidCashInputException : CustomExceptionBase
 ![image](https://user-images.githubusercontent.com/126190439/229952436-bccd1162-4f11-4a0b-952f-b38115b3b9d2.png)
 
 **Invalid Input - When a whole positive number is not applied**  
-![image](https://user-images.githubusercontent.com/126190439/229952943-be864da3-1d10-4956-8beb-693dc811d935.png)  
+![image](https://user-images.githubusercontent.com/126190439/229953378-7b1a1a36-db68-4459-ad61-abd2ce5d730b.png)  
 
 
 
