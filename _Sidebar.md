@@ -182,7 +182,7 @@
       * [Code Breakdown]()  
   * [Conclusion]()  
 
-* [Infinite Stamina]()  
+* [Infinite Stamina](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina)  
   * [The Code]()  
     * [Code Breakdown]()  
       * [Native Calls]() 
