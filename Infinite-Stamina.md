@@ -251,3 +251,5 @@ public class PlayerScript : Script
 2. **Build** and **Reload**  
 
 ### Code Breakdown  
+
+### Native Functions
