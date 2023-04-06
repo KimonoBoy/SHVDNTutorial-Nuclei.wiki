@@ -183,12 +183,18 @@
   * [Conclusion]()  
 
 * [Infinite Stamina](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina)  
-  * [The Code]()  
-    * [Code Breakdown]()  
-      * [Native Calls]() 
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-service) 
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-code-1)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#code-breakdown)  
+      * [Native Functions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#native-functions)  
 * [Infinite Breath]()  
-  * [The Code]()  
-     * [Code Breakdown]()  
+  * [The Service]()  
+  * [The Menu]()  
+  * [The Script]()  
     
 
 * [LINQ-Expressions]()  
