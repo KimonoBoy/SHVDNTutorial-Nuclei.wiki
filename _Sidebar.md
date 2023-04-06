@@ -128,6 +128,11 @@
   * [Creating a Log Class](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#creating-a-log-class)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#the-code)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#code-breakdown)  
+  * [Implementing the Logger](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#implementing-the-log-in-the-exceptionservice)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#implementing-the-log-in-the-exceptionservice)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#code-breakdown-1)  
+  * [Constants](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#constants)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#the-code-2)  
 
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
