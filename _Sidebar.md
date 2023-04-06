@@ -124,7 +124,10 @@
             * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#the-refactored-code)  
             * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#code-breakdown-5)  
     * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Improving-Stability#conclusion)   
-* [Creating a Logger]()  
+* [Creating a Logger](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger)  
+  * [Creating a Log Class](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#creating-a-log-class)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#the-code)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#code-breakdown)  
 
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
