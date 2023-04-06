@@ -97,6 +97,9 @@ public class PlayerService : IPlayerService
 We've added an **EventHandler** and a **Method** in our **IPlayerService**, this forces us to **Update** the **PlayerService** with an **implementation** of the new **CashInputRequested event** and the **RequestCashInput() method**, the **RequestCashInput() method** basically just **raises/triggers** the **event** which our **script** will **listen** for and **prompt** the **user** with a **input-field** (You'll see eventually)    
 
 ### The Menu
+Let's reflect the added functionality made in the **service** in our **menu**  
+
+### The Code
 1. **Copy** and **Paste** the below **code** to your **PlayerMenu**  
 
 **PlayerMenu.cs**  
