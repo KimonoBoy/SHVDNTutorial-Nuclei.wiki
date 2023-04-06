@@ -178,7 +178,7 @@
         * [Updating the Derived Exception Classes](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input#updating-our-exception-classes)  
           * [VehicleException Class](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input#vehicleexception-class)  
           * [PlayerException Class](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input#playerexception-class)  
-      * [Updating the Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input#updating-the-script-with-exception-handling)  
+      * [Implementing the Exceptions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Set-Cash-by-Input#updating-the-script-with-exception-handling)  
       * [Code Breakdown]()  
   * [Conclusion]()  
 
