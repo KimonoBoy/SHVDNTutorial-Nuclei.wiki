@@ -190,7 +190,9 @@
   * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-script)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-code-2)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#code-breakdown)  
-      * [Native Functions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#native-functions)  
+
+* [Understanding Native Functions]()  
+
 * [Infinite Breath]()  
   * [The Service]()  
   * [The Menu]()  
