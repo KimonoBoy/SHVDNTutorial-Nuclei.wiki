@@ -328,6 +328,6 @@ if (Game.Player.RemainingSprintTime <= 5.0f)
             Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);
 ```
 
-  
+We only want to reset the **stamina** when the **ramaining sprint time** drops below or is equal to **5 seconds**.  
 
-### Native Functions
+Something completely different is going on in the next line of code. The **Function.Call method** is a way for **ScriptHookVDotNet** to use the **Native Functions** from **ScriptHookV** - we'll cover **Native Functions** in the next section, for now just know that the **Hash.RESET_PLAYER_STAMINA** will **RESET** the **Stamina** of the **Player**  
