@@ -182,7 +182,6 @@ Next we'll have to make the **ExceptionService** log the **exception**
 **ExceptionService.cs**  
 ```C#
 using System;
-using Nuclei.Constants;
 using Nuclei.Enums.Exception;
 using Nuclei.Helpers.Utilities;
 using Nuclei.Services.Exception.CustomExceptions;
@@ -241,7 +240,9 @@ Using a constant for a file path has several advantages over hard-coding the pat
 
 * Avoiding mistakes: Since constants cannot be modified during program execution, you can avoid accidentally changing the value of a path while the program is running, which can lead to unexpected behavior and bugs.  
 
-Overall, constants in C# provide a convenient way to store values that never change, and using them for file paths can make your code more readable, maintainable, and less prone to errors.
+Overall, constants in C# provide a convenient way to store values that never change, and using them for file paths can make your code more readable, maintainable, and less prone to errors.  
+
+You can learn more about constants here [Constants](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/constants)  
 
 ### The Code
 1. **Create** a new **Folder** called **Constants**  
