@@ -51,11 +51,6 @@ public class PlayerService : IPlayerService
     public static readonly PlayerService Instance = new();
 
     /// <summary>
-    ///     A property that defines whether or not the player has infinite stamina.
-    /// </summary>
-    public BindableProperty<bool> HasInfiniteStamina { get; } = new();
-
-    /// <summary>
     ///     A property that determines whether the player is invincible or not.
     /// </summary>
     public BindableProperty<bool> IsInvincible { get; } = new();
@@ -199,7 +194,7 @@ public class PlayerMenu : MenuBase
     private void SetInfiniteStamina()
     {
         var checkBoxInfiniteStamina = AddCheckbox(PlayerItemTitles.InfiniteStamina, false,
-            @checked => { _playerService.HasInfiniteStamina.Value = @checked; });
+            @checked => {  });
     }
 
     private void SetInfiniteBreath()
