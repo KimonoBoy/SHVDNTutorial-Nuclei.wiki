@@ -260,7 +260,7 @@ public class PlayerMenu : MenuBase
     private void SetInfiniteStamina()
     {
         var checkBoxInfiniteStamina = AddCheckbox(PlayerItemTitles.InfiniteStamina, false,
-            @checked => { _playerService.HasInfiniteStamina.Value = @checked; });
+            @checked => { });
     }
 
     private void SetInfiniteBreath()
