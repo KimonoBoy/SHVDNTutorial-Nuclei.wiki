@@ -316,10 +316,7 @@ So rather than providing a **string literal** we've put in one of our **constant
 
 If you're wondering why the **scripts** is included in the **Path** it's because **ScriptHookVDotNet** is considered the **root** and is placed inside the **Grand Theft Auto V Folder**, this is not where our **.dll** is located.
 
-## Building to Nuclei Folder
-So we've set-up a **logger** that **logs**, this **logs** to the **Nuclei/Logs** folder, but our **.dll** is placed in **scripts** - we want to place **everything** related to **Nuclei** in its own folder respectively.  
-
-### Updating our Post-Build Events
+## Conclusion
 
 
 
