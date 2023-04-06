@@ -243,4 +243,76 @@ Using a constant for a file path has several advantages over hard-coding the pat
 
 Overall, constants in C# provide a convenient way to store values that never change, and using them for file paths can make your code more readable, maintainable, and less prone to errors.
 
+## The Code
+1. **Create** a new **Folder** called **Constants**  
+
+![image](https://user-images.githubusercontent.com/126190439/230347660-c4ced8d0-7e88-4d31-b804-127039d21191.png)  
+
+2. Inside your **Constants Folder** - **Create** a new file called **Paths.cs**  
+
+![image](https://user-images.githubusercontent.com/126190439/230347791-0dfa55ec-43a2-4759-a618-71476f9e50ea.png)  
+
+3. In your **Paths.cs** - **Copy** and **Paste** the below **code**  
+
+**Paths.cs**  
+```C#
+namespace Nuclei.Constants;
+
+public static class Paths
+{
+    public const string BasePath = "scripts/Nuclei";
+    public const string LoggerPath = $"{BasePath}/logs/logs.log";
+}
+```  
+
+4. In your **ExceptionService.cs** - **Copy** and **Paste** the below **code**  
+
+**ExceptionService.cs**  
+```C#
+using System;
+using Nuclei.Constants;
+using Nuclei.Enums.Exception;
+using Nuclei.Helpers.Utilities;
+using Nuclei.Services.Exception.CustomExceptions;
+
+namespace Nuclei.Services.Exception;
+
+public class ExceptionService
+{
+    private static readonly Lazy<ExceptionService> _instance = new(() => new ExceptionService());
+    private readonly Logger _logger;
+
+    private ExceptionService()
+    {
+        _logger = new Logger(Paths.LoggerPath);
+    }
+
+    public static ExceptionService Instance => _instance.Value;
+
+    public event EventHandler<CustomExceptionBase> ErrorOccurred;
+
+    public void RaiseError(CustomExceptionBase customException)
+    {
+        _logger.LogException(customException);
+        ErrorOccurred?.Invoke(this, customException);
+    }
+
+    public void RaiseError(System.Exception exception)
+    {
+        _logger.LogException(exception);
+        ErrorOccurred?.Invoke(this, new CustomExceptionBase(ExceptionType.Unknown, exception.Message));
+    }
+}
+```  
+
+The line we've changed is the following  
+
+```C#
+_logger = new Logger(Paths.LoggerPath);
+```  
+
+So rather than providing a **string literal** we've put in one of our **constant paths** - this is less prone to error.  
+
+
+
 
