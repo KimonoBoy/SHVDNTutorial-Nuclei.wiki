@@ -279,22 +279,7 @@ Here we'll place all our **event subscribtions**!
     }
 ```  
 
-```C#
-    private void UpdateStates()
-    {
-        UpdateInvincible();
-        UpdateWantedLevel();
-    }
-```  
-
-In the **OnTick method** we've defined two new **methods**, the **first** is **responsible** for **updating** all of the **states** in our **service** currently the following two  
-
-```C#
-    private void ProcessFunctions()
-    {
-        ProcessInfiniteStamina();
-    }
-```
+In the **OnTick method** we've defined two new **methods**, the **first** is **responsible** for **updating** all of the **states** in our **service** 
 
 The **second** is **responsible** for **processing specific scripts** each **frame**, one of these **scripts** will be our **InfiniteStamina script**. The **ProcessInfiniteStamina() method** looks like the following  
 
