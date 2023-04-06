@@ -5,7 +5,7 @@ In our software, the logger automatically records important information in a fil
 ## Creating a Log Class
 Let's create a class that handles the task of logging to a file.
 
-## The Code
+### The Code
 
 1. In your **Helpers/Utilities Folder** create a new file called **Logger.cs**  
 
@@ -54,7 +54,7 @@ public class Logger
 }
 ```  
 
-## Code Breakdown
+### Code Breakdown
 This is a simple logger class called Logger. This class is responsible for creating and writing logs to a file.
 
 ```C#
@@ -176,7 +176,7 @@ You're correct: **StreamReader** and we'll user it later!
 ## Implementing the Log in the ExceptionService
 Next we'll have to make the **ExceptionService** log the **exception**  
 
-## The Code
+### The Code
 1. **Copy** and **Paste** the below **code** to your **ExceptionService.cs**  
 
 **ExceptionService.cs**  
@@ -225,7 +225,7 @@ public class ExceptionService
 
 ![image](https://user-images.githubusercontent.com/126190439/230346824-457dfe6b-a9ca-477f-9df9-e0622c4a0952.png)  
 
-## Code Breakdown
+### Code Breakdown
 Will be updated later.
 
 ## Constants
@@ -243,7 +243,7 @@ Using a constant for a file path has several advantages over hard-coding the pat
 
 Overall, constants in C# provide a convenient way to store values that never change, and using them for file paths can make your code more readable, maintainable, and less prone to errors.
 
-## The Code
+### The Code
 1. **Create** a new **Folder** called **Constants**  
 
 ![image](https://user-images.githubusercontent.com/126190439/230347660-c4ced8d0-7e88-4d31-b804-127039d21191.png)  
