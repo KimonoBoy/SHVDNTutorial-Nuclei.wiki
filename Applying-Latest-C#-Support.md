@@ -1,4 +1,4 @@
-I prefer to use the latest stable version of C# for all of my projects. You don't have to, but if you want to, you can follow the steps below
+I prefer to use the latest stable version of C# for all of my projects.
 
 1. Locate your mod folder. e.g. _C:\Users\username\Desktop\GTA V Mod Tutorials\Tutorial\Nuclei\Nuclei_
 2. **Open** your **.csproj** file, in my case **Nuclei.csproj**
