@@ -151,8 +151,8 @@ Formats the **log-output**
 
 **Example**  
 ```
-2023-04-05 21:59:29.676 - Exception: Nuclei.Services.Exception.CustomExceptions.InvalidCashInputException: Please enter a whole number.
-   ved Nuclei.Scripts.Player.PlayerScript.RequestCashInput()
+2023-04-06 00:27:21.396 - Exception: Nuclei.Services.Exception.CustomExceptions.VehicleModelRequestTimedOutException: Loading of vehicle model timed out.
+   at Nuclei.Scripts.Vehicle.VehicleSpawner.VehicleSpawnerScript.SpawnVehicle(VehicleHash vehicleHash) in \Nuclei\Scripts\Vehicle\VehicleSpawner\VehicleSpawnerScript.cs:line 38
 ```  
 
 ```C#
