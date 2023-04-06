@@ -59,7 +59,7 @@ public static class EntityExtensions
     }
 }
 ```
-We'll break down how this **Teleport Script** works at a later time, for now we'll only care about the extension part.
+We'll break down how this **Teleport Script** works at a later time and improve on it to better utilize the antiFreezeCounter, for now we'll only care about the extension part.
 
 ### Code Breakdown
 ```C#
