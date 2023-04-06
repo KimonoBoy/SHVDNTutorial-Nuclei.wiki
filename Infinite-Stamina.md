@@ -250,6 +250,84 @@ public class PlayerScript : Script
 
 2. **Build** and **Reload**  
 
-### Code Breakdown  
+### Code Breakdown
+```C#
+SubscribeToEvents();
+```  
+
+This **method** is called from the **constructor** it basically just **subscribes** to our **events**  
+
+```C#
+    private void SubscribeToEvents()
+    {
+        Tick += OnTick;
+        KeyDown += OnKeyDown;
+        _playerService.PlayerFixed += OnPlayerFixed;
+        _playerService.IsInvincible.ValueChanged += OnInvincibleChanged;
+        _playerService.WantedLevel.ValueChanged += OnWantedLevelChanged;
+        _playerService.CashInputRequested += OnCashInputRequested;
+    }
+```  
+
+Here we'll place all our **event subscribtions**!
+
+```C#
+    private void OnTick(object sender, EventArgs e)
+    {
+        UpdateStates();
+        ProcessFunctions();
+    }
+```  
+
+```C#
+    private void UpdateStates()
+    {
+        UpdateInvincible();
+        UpdateWantedLevel();
+    }
+```  
+
+In the **OnTick method** we've defined two new **methods**, the **first** is **responsible** for **updating** all of the **states** in our **service** currently the following two  
+
+```C#
+    private void ProcessFunctions()
+    {
+        ProcessInfiniteStamina();
+    }
+```
+
+The **second** is **responsible** for **processing specific scripts** each **frame**, one of these **scripts** will be our **InfiniteStamina script**. The **ProcessInfiniteStamina() method** looks like the following  
+
+```C#
+    private void ProcessInfiniteStamina()
+    {
+        if (!_playerService.HasInfiniteStamina.Value) return;
+        if (!Game.Player.Character.IsRunning && !Game.Player.Character.IsSprinting &&
+            !Game.Player.Character.IsSwimming) return;
+
+        if (Game.Player.RemainingSprintTime <= 5.0f)
+            Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);
+    }
+```  
+
+```C#
+if (!_playerService.HasInfiniteStamina.Value) return;
+```
+
+This simply just **returns** doing **nothing** if the **HasInfiniteStamina state** is not **true**  
+
+```C#
+if (!Game.Player.Character.IsRunning && !Game.Player.Character.IsSprinting &&
+            !Game.Player.Character.IsSwimming) return;
+```  
+
+This checks whether the **Character** is **Running/Sprinting/Swimming** if it's **not** we again just **return** without doing anything - there is no reason to **RESET** the **STAMINA** if it's not dropping anyways.  
+
+```C#
+if (Game.Player.RemainingSprintTime <= 5.0f)
+            Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);
+```
+
+  
 
 ### Native Functions
