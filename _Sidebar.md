@@ -133,7 +133,9 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#code-breakdown-1)  
   * [Constants](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#constants)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Creating-a-Logger#the-code-2)  
-* [Building to Nuclei Folder]()  
+* [Building to Nuclei Folder](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Building-to-Nuclei-Folder)  
+  * [Updating our Post-Build Event](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Building-to-Nuclei-Folder#updating-our-post-build-events)  
+  * [Note](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Building-to-Nuclei-Folder#note)  
 
 #### Improving our Menu further
 * [Reactive Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu)  
