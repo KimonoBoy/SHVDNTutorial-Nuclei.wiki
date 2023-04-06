@@ -24,5 +24,24 @@ xcopy /y "$(TargetDir)$(TargetName).pdb" "C:\Program Files (x86)\Steam\steamapps
 
 ![image](https://user-images.githubusercontent.com/126190439/230353562-7b1fd3e8-4ba7-4384-8334-bfd56930f968.png)  
 
+## Note
+In a .NET application, a .pdb (Program Database) file contains debugging and symbol information that is used by the debugger to help developers understand and troubleshoot issues in their code. The .pdb file is generated during the build process of a .NET application and contains information about the code structure, line numbers, variable names, and function names.
 
+Advantages of including a .pdb file in a release of a .dll:
+
+* Debugging: If an error occurs in the application, the .pdb file can help identify the exact location and nature of the problem, making it easier to fix.
+
+* Faster Troubleshooting: Having a .pdb file available can speed up the debugging process and reduce the time it takes to diagnose and fix errors.
+
+* Third-Party Debugging: The .pdb file can be used by third-party debugging tools to help diagnose issues in the application.
+
+Disadvantages of including a .pdb file in a release of a .dll:
+
+* Increased File Size: Including the .pdb file in a release of a .dll can increase the size of the file, which may cause performance issues, especially in cases where the .dll is frequently loaded and unloaded.  
+
+* Security: Including the .pdb file in a release of a .dll can reveal sensitive information about the application's internal workings, such as function and variable names, making it easier for attackers to understand and exploit vulnerabilities in the code.  
+
+In summary, including a .pdb file in a release of a .dll can be helpful for debugging and troubleshooting issues in the application, but it can also increase file size and reveal sensitive information about the code. It's important to carefully consider the trade-offs and determine if including the .pdb file is necessary for your specific use case.
+
+Our code is **open-source** and therefor I include it - the **.PDB** might also expose information about the **developers** system and **username**  
 
