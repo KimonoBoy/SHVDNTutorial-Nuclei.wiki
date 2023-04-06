@@ -172,3 +172,75 @@ Writes the formatted log message (logMessage) to the log file. The WriteLine() m
 And guess what the class for **Reading** files is named?
 
 You're correct: **StreamReader** and we'll user it later!  
+
+## Implementing the Log in the ExceptionService
+Next we'll have to make the **ExceptionService** log the **exception**  
+
+## The Code
+1. **Copy** and **Paste** the below **code** to your **ExceptionService.cs**  
+
+**ExceptionService.cs**  
+```C#
+using System;
+using Nuclei.Constants;
+using Nuclei.Enums.Exception;
+using Nuclei.Helpers.Utilities;
+using Nuclei.Services.Exception.CustomExceptions;
+
+namespace Nuclei.Services.Exception;
+
+public class ExceptionService
+{
+    private static readonly Lazy<ExceptionService> _instance = new(() => new ExceptionService());
+    private readonly Logger _logger;
+
+    private ExceptionService()
+    {
+        _logger = new Logger("scripts/Nuclei/logs/logs.log");
+    }
+
+    public static ExceptionService Instance => _instance.Value;
+
+    public event EventHandler<CustomExceptionBase> ErrorOccurred;
+
+    public void RaiseError(CustomExceptionBase customException)
+    {
+        _logger.LogException(customException);
+        ErrorOccurred?.Invoke(this, customException);
+    }
+
+    public void RaiseError(System.Exception exception)
+    {
+        _logger.LogException(exception);
+        ErrorOccurred?.Invoke(this, new CustomExceptionBase(ExceptionType.Unknown, exception.Message));
+    }
+}
+```  
+
+2. **Cause** an **Exception**  
+
+3. Locate your **logs file**  (My path: **C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V\scripts\Nuclei\logs**)  
+
+![image](https://user-images.githubusercontent.com/126190439/230346908-80fb8cc7-feae-4ac5-88c5-06e6512c853a.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/230346824-457dfe6b-a9ca-477f-9df9-e0622c4a0952.png)  
+
+## Code Breakdown
+Will be updated later.
+
+## Constants
+In C#, a constant is a fixed value that cannot be modified during program execution. They are declared using the keyword const and must be initialized with a value at the time of declaration. Constants are a type of variable that holds a value that never changes throughout the life of the program.
+
+Constants are smart for storing paths for logging, saving, and loading files because they ensure that the path remains the same throughout the execution of the program. This means that if you need to reference a file path multiple times in your program, you can define it once as a constant and use that constant everywhere you need to reference the path.
+
+Using a constant for a file path has several advantages over hard-coding the path in your program:
+
+* Readability: Constants provide a meaningful name to a path, making it easier for developers to understand the purpose of the path.  
+
+* Maintenance: If the file path changes, you only need to update the value of the constant declaration instead of searching and updating every instance of the path in your code. This can save a lot of time and effort.  
+
+* Avoiding mistakes: Since constants cannot be modified during program execution, you can avoid accidentally changing the value of a path while the program is running, which can lead to unexpected behavior and bugs.  
+
+Overall, constants in C# provide a convenient way to store values that never change, and using them for file paths can make your code more readable, maintainable, and less prone to errors.
+
+
