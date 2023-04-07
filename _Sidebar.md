@@ -217,6 +217,7 @@
   * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-script)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-code-2)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#code-breakdown)  
+      * [Config Flags](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#config-flags)  
   * [Conclusion]()  
 
 * [Lock Wanted Level](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level)  
