@@ -151,11 +151,11 @@ To fix this follow the procedure below
 
 4. **Save** and **Build** and your code should now compile succesfully.  
 
-### Note
-The code provided this far was only meant for educational purpose - you should not update your code with any of the above!
-
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
+
+### Note
+The code provided this far was only meant for educational purpose and to test some **Native Functions** - you should not update your code with any of the above!
 
 ### The Service  
 
