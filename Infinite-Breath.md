@@ -1,21 +1,6 @@
 Let's **create** a **simple script** that allows the **Player** to **breath underwater** indefinitely!
 
-## Important Note
-If I feel it is necessary or if there are new instructions, I may provide the complete code for each class on occasion. However, going forward, only the necessary code will be provided and not the entire class. For example, if I add a new method to the PlayerService, I will only give the method. The reason for this is that our Wiki is becoming very large, and our code is becoming more complex. It may eventually become too difficult to understand if we include every class each time.  
-
-So this is the new procedure:
-
-* The file to edit is specified at every code piece.  
-* If a change happens to a **method/property/field/etc** that specific feature will be provided.  
-* Step-by-step instructions will still be provided.  
-* If you encounter hiccups, you can always look at the [Source Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei) for that specific feature.  
-
-Alright, feel free to continue.  
-
-## Infinite Breath  
-The Infinite Breath Script allows the Player to basically breath underwater. We'll be using something called ConfigFlags to change this state.  
-
-### The Service
+## The Service
 
 ### The Code
 1. In your **IPlayerService.cs** add a new **BindableProperty<bool> HasInfiniteBreath**  
@@ -35,7 +20,7 @@ BindableProperty<bool> HasInfiniteBreath { get; }
     public BindableProperty<bool> HasInfiniteBreath { get; } = new();
 ```  
 
-### The Menu
+## The Menu
 
 ### The Code
 1. In your **PlayerMenu.cs** inside your **SetInfiniteBreath() method** set the **action** to **change** the **Value** of your newly defined **HasInfiniteBreath Property**  
@@ -49,7 +34,7 @@ BindableProperty<bool> HasInfiniteBreath { get; }
     }
 ```  
 
-### The Script
+## The Script
 
 ### The Code
 1. In your **PlayerScript.cs** inside your **SubScribeToEvents() method** - **Subscribe** to the **HasInfiniteBreath.ValueChanged event**  
