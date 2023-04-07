@@ -218,7 +218,17 @@
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-code-2)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#code-breakdown)  
   * [Conclusion]()  
-    
+
+* [Lock Wanted Level](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level)  
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-service)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-code-1)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#code-breakdown)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#code-breakdown-1)  
+  * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Lock-Wanted-Level#conclusion)      
 
 * [LINQ-Expressions]()  
 * [Reacting to Character Change]()  
