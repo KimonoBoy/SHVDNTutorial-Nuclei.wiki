@@ -45,6 +45,9 @@ In this example, we are calling the SET_TIME_SCALE function and passing a float 
 
 Here is a an example with a return type  
 
+### Referencing the Pointer
+
+
 ```C#
 Blip ADD_​BLIP_​FOR_​COORD(float x, float y, float z)
 ```  
