@@ -19,11 +19,45 @@ The **Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);** is one such **Fun
 The source code contains the definition for the code. Although ScriptHookVDotNet offers numerous pre-built features for convenient modification of common functionalities, it falls short in encompassing all possible ways to alter the game's state. Essentially, it only covers the fundamentals, as you will discover.  
 
 ## How to use Function.Call
-The **Function.Call method** takes a different amount of **parameters** (**inputs**) depending on what **native function** you're trying to call. 
+Function.Call is a method provided by the ScriptHookVDotNet library that allows developers to call functions that are defined in the game's native code.
 
-They all however have one **parameter** in common:
+To use Function.Call, you need to know the hash of the function you want to call and the parameters it requires. You can find this information at [Native Reference](https://nativedb.dotindustries.dev/natives)  
 
-* The first Parameter is always the **Hash** of the **Function** you're trying to call.
+The first parameter of Function.Call is always the hash of the function you want to call, followed by the parameters required by the function.
+
+The parameters you pass to Function.Call must match the types expected by the function you are calling. If you pass the wrong type, an exception will be thrown.
+
+If the function you are calling returns a value, you can capture it by assigning the result of Function.Call to a variable.  
+
+Consider the following **Native Reference**  
+
+```C#
+void SET_​TIME_​SCALE(float timeScale)
+```  
+
+To use it in **ScriptHookVDotNet** we would call it with the following
+
+```C#
+Function.Call(Hash.SET_TIME_SCALE, 0.5f);
+```  
+
+In this example, we are calling the SET_TIME_SCALE function and passing a float value of 0.5 as its parameter. This function controls the speed of the game's clock, so calling it with a value of 0.5 will slow down time by half.  
+
+Here is a an example with a return type  
+
+```C#
+Blip ADD_​BLIP_​FOR_​COORD(float x, float y, float z)
+```  
+
+We would make a Function.Call that would look like the following  
+
+```C#
+Blip blip = Function.Call<Blip>(Hash.ADD_BLIP_FOR_COORD, 0f, 0f, 0f);
+```  
+
+We are calling the ADD_BLIP_FOR_COORD function and passing three float values that represent the X, Y, and Z coordinates of the blip. This function returns a Blip object, which we capture by specifying its type in the angle brackets after the function name **<Blip>**.
+
+Once we have the Blip object, we can set its properties and use it to display a marker on the game's map.  
 
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
