@@ -123,6 +123,23 @@ So the **isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Pla
 
 This means that we can have multiple **return values** by using the **pointer reference**, which can be useful to further control the flow of our software - keep in mind that only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be **pointer-referenced**!  
 
+### Unsafe Error
+You might see the following error message: **Error CS0227 Unsafe code may only appear if compiling with /unsafe** to fix this follow the procedure below  
+
+1. Enter your **Project Properties** - **Right-Click** your **Project**  
+
+2. **Select** the **Properties**  
+
+![image](https://user-images.githubusercontent.com/126190439/230601083-fe27ed70-093d-4c1e-8c4c-c963823c3911.png)  
+
+3. In the **Properties Panel** - Go to **Build** and **Check** the **Allow unsafe code**  
+
+![image](https://user-images.githubusercontent.com/126190439/230601183-1da5d336-b708-4f52-a5ca-ec652322b1cf.png)  
+
+**Note**: You might also need to check it for the **release version** by selecting it in the **Configuration Dropdown** at the top. 
+
+4. **Save** and **Build** and your code should now compile succesfully.  
+
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
 
