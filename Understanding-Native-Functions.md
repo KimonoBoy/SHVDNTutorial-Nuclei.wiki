@@ -117,11 +117,17 @@ Consider the below
 
 ![image](https://user-images.githubusercontent.com/126190439/230600060-6155e488-4ee8-4814-a5c6-eb13470ceab3.png)  
 
-So the **isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Player.Character, &bulletProof,
-                    &fireProof, &explosionProof, &collisionProof, &meleeProof, &steamProof, &smokeProof,
-                    &drownProof); method** returns **true** if **one** of the **proofs** are set - but the pointer can be used to be more specific as to which **proof** is active.
+Meaning that the following code  
 
-This means that we can have multiple **return values** by using the **pointer reference**, which can be useful to further control the flow of our software - keep in mind that only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be **pointer-referenced**!  
+```C#
+isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Player.Character, &bulletProof,
+                    &fireProof, &explosionProof, &collisionProof, &meleeProof, &steamProof, &smokeProof,
+                    &drownProof);
+```  
+
+returns **true** if **one** of the **proofs** are set - but the pointer can be used to be more specific as to which **proof** is active.
+
+To Summarize: We can have multiple **return values** by using the **pointer reference**, which can be useful to further control the flow of our software - keep in mind that only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be **pointer-referenced**!  
 
 ### Unsafe Error
 You might see the following error message:  
