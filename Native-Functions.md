@@ -1,0 +1,203 @@
+The **Function.Call method** in **ScriptHookVDotNet** is used to call **Native GTA V functions** from your **.NET script**. It serves as an **interface** between the **native game functions** and your **custom script**, allowing you to manipulate various aspects of the game world, characters, vehicles, and more.
+
+To use the Function.Call method, you need to pass in a GTA.Native.Hash enumeration value representing the native function's hash, followed by any required arguments. The Hash enumeration contains all available native functions, which are identified by their hash values.  
+
+The **Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);** is one such **Function** - in fact, all the **Classes** we've called through our **ScriptHookVDotNet library** is actually just a **Native Call** behind the scenes - take **Game.Player.WantedLevel** for instance  
+
+```C#
+    public int WantedLevel
+    {
+      get => Function.Call<int>(Hash.GET_PLAYER_WANTED_LEVEL, (InputArgument) this.Handle);
+      set
+      {
+        Function.Call(Hash.SET_PLAYER_WANTED_LEVEL, (InputArgument) this.Handle, (InputArgument) value, (InputArgument) false);
+        Function.Call(Hash.SET_PLAYER_WANTED_LEVEL_NOW, (InputArgument) this.Handle, (InputArgument) false);
+      }
+    }
+```  
+
+The source code contains the definition for the code. Although ScriptHookVDotNet offers numerous pre-built features for convenient modification of common functionalities, it falls short in encompassing all possible ways to alter the game's state. Essentially, it only covers the fundamentals, as you will discover.  
+
+## How to use Function.Call
+The **Function.Call method** takes a different amount of **parameters** (**inputs**) depending on what **native function** you're trying to call. 
+
+(Continue here)
+
+## Infinite Special Ability using Function.Call
+We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
+
+### The Service  
+
+### The Code
+1. **Add** a new **BindableProperty<bool>** **HasInfiniteSpecialAbility** - You can **Copy** and **Paste** the below **code** to your **IPlayerService.cs**  
+
+**IPlayerService.cs**
+```C#
+using System;
+using Nuclei.Helpers.Utilities;
+
+namespace Nuclei.Services.Player;
+
+public interface IPlayerService
+{
+    BindableProperty<bool> IsInvincible { get; }
+    BindableProperty<bool> HasInfiniteSpecialAbility { get; }
+    BindableProperty<bool> HasInfiniteStamina { get; }
+    BindableProperty<int> WantedLevel { get; }
+
+    event EventHandler PlayerFixed;
+    void FixPlayer();
+
+    event EventHandler CashInputRequested;
+    void RequestCashInput();
+}
+```  
+
+2. **Update** your **PlayerService.cs** to reflect these new changes - **Copy** and **Paste** the below **Code** to your **PlayerService.cs**  
+
+**PlayerService.cs**  
+```C#
+using System;
+using Nuclei.Helpers.Utilities;
+
+namespace Nuclei.Services.Player;
+
+/// <summary>
+///     This class represents the PlayerService and serves as a layer between the PlayerMenu and the PlayerScript.
+///     The primary responsibility of this class is state management.
+/// </summary>
+public class PlayerService : IPlayerService
+{
+    /// <summary>
+    ///     A singleton instance of the PlayerService class.
+    /// </summary>
+    public static readonly PlayerService Instance = new();
+
+    /// <summary>
+    ///     A property that defines whether or not the player has infinite special ability.
+    /// </summary>
+    public BindableProperty<bool> HasInfiniteSpecialAbility { get; } = new();
+
+    /// <summary>
+    ///     A property that defines whether or not the player has infinite stamina.
+    /// </summary>
+    public BindableProperty<bool> HasInfiniteStamina { get; } = new();
+
+    /// <summary>
+    ///     A property that determines whether the player is invincible or not.
+    /// </summary>
+    public BindableProperty<bool> IsInvincible { get; } = new();
+
+    /// <summary>
+    ///     A property that represents the wanted level of the player.
+    /// </summary>
+    public BindableProperty<int> WantedLevel { get; } = new();
+
+    /// <summary>
+    ///     An event that is invoked when the player is fixed.
+    /// </summary>
+    public event EventHandler PlayerFixed;
+
+    /// <summary>
+    ///     A method that invokes the `PlayerFixed` event.
+    /// </summary>
+    public void FixPlayer()
+    {
+        PlayerFixed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    ///     An event that is invoked when the RequestCashInput is called.
+    /// </summary>
+    public event EventHandler CashInputRequested;
+
+    /// <summary>
+    ///     A method that invokes the `CashInputRequested` event.
+    /// </summary>
+    public void RequestCashInput()
+    {
+        CashInputRequested?.Invoke(this, EventArgs.Empty);
+    }
+}
+```  
+
+### The Menu
+
+### The Code
+1. **Update** your **SetInfiniteSpecialAbility() method** in your **PlayerMenu.cs** to the following  
+
+**PlayerMenu.cs**  
+```C#
+    private void SetInfiniteSpecialAbility()
+    {
+        var checkBoxInfiniteSpecialAbility = AddCheckbox(PlayerItemTitles.InfiniteSpecialAbility, false,
+            @checked => { _playerService.HasInfiniteSpecialAbility.Value = @checked; });
+    }
+```  
+
+### The Script
+
+### The Code
+1. **Update** your **ProcessFunctions() method** in your **PlayerScript.cs** with the following  
+
+**PlayerScript.cs**  
+```C#
+    /// <summary>
+    ///     Game changes that need to be processed each frame.
+    /// </summary>
+    private void ProcessFunctions()
+    {
+        ProcessInfiniteStamina();
+        ProcessInfiniteSpecialAbility();
+    }
+
+```  
+
+2. **Add** the **ProcessInfiniteSpecialAbility() method** to your **PlayerScript.cs** file with the following content  
+
+```C#
+    /// <summary>
+    ///     Restores Special Ability Meter to full.
+    /// </summary>
+    private void ProcessInfiniteSpecialAbility()
+    {
+        if (!_playerService.HasInfiniteSpecialAbility.Value) return;
+        var isAbilityMeterFull = Function.Call<bool>(Hash.IS_SPECIAL_ABILITY_METER_FULL, Game.Player);
+
+        if (isAbilityMeterFull) return;
+
+        Function.Call(Hash.SPECIAL_ABILITY_FILL_METER, Game.Player, true);
+    }
+```  
+
+3. **Build**, **Reload**, **Check** the **Infinite Special Ability Checkbox** and **Activate** your **Special Ability** you should see it **refill** every frame.  
+
+### Code Breakdown
+```C#
+if (!_playerService.HasInfiniteSpecialAbility.Value) return;
+```
+
+If the **HasInfiniteSpecialAbility** is **not true** do nothing.
+
+```C#
+var isAbilityMeterFull = Function.Call<bool>(Hash.IS_SPECIAL_ABILITY_METER_FULL, Game.Player);
+```  
+
+Creates a **variable** that **stores** the **state** of the **IS_SPECIAL_ABILITY_METER_FULL** which is a **Native Hash** - this **Hash** is of type **bool** and checks whether the **Player's Ability Meter** is currently **full** or **not**.  
+
+The **<bool>** is the **return type** of the **hash** so the **isAbilityMeterFull** is of type **bool**  
+
+```C#
+if (isAbilityMeterFull) return;
+```
+
+If the meter is currently filled, do nothing.  
+
+```C#
+Function.Call(Hash.SPECIAL_ABILITY_FILL_METER, Game.Player, true);
+```  
+
+This **Function.Call** fills the meter back up with the **SPECIAL_ABILITY_FILL_METER Hash**  
+
+## List of all Natives
+You can find all **Natives** at [GTA5 Native Reference](https://nativedb.dotindustries.dev/natives/), this list is constantly updated as new **Natives** are found.  
