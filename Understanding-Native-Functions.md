@@ -117,7 +117,11 @@ Consider the below
 
 ![image](https://user-images.githubusercontent.com/126190439/230600060-6155e488-4ee8-4814-a5c6-eb13470ceab3.png)  
 
-So we can have multiple **return values** by using the **pointer reference**, but only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be pointer-referenced!  
+So the **isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Player.Character, &bulletProof,
+                    &fireProof, &explosionProof, &collisionProof, &meleeProof, &steamProof, &smokeProof,
+                    &drownProof); method** returns **true** if **one** of the **proofs** are set - but the pointer can be used to be more specific as to which **proof** is active.
+
+This means that we can have multiple **return values** by using the **pointer reference**, which can be useful to further control the flow of our software - keep in mind that only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be **pointer-referenced**!  
 
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
