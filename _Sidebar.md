@@ -191,7 +191,22 @@
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#the-code-2)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Stamina#code-breakdown)  
 
-* [Understanding Native Functions]()  
+* [Understanding Native Functions](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions)  
+  * [Note](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#note)  
+  * [How to use Function.Call](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#how-to-use-functioncall)  
+    * [Referencing a Pointer](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#referencing-the-pointer)  
+      * [Unsafe Error Fix](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#unsafe-error)  
+    * [Note](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#note-1)  
+  * [Infinite Special Ability Function.Call](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#infinite-special-ability-using-functioncall)  
+    * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-service)  
+      * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-code)  
+    * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-menu)  
+      * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-code-1)  
+    * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-script)  
+      * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#the-code-2)  
+      * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#code-breakdown)  
+  * [Natives Reference](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#list-of-all-natives)  
+
 
 * [Infinite Breath]()  
   * [The Service]()  
