@@ -124,7 +124,10 @@ So the **isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Pla
 This means that we can have multiple **return values** by using the **pointer reference**, which can be useful to further control the flow of our software - keep in mind that only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be **pointer-referenced**!  
 
 ### Unsafe Error
-You might see the following error message: **Error CS0227 Unsafe code may only appear if compiling with /unsafe** to fix this follow the procedure below  
+You might see the following error message:  
+**Error CS0227 Unsafe code may only appear if compiling with /unsafe**  
+
+To fix this follow the procedure below  
 
 1. Enter your **Project Properties** - **Right-Click** your **Project**  
 
