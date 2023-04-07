@@ -17,7 +17,7 @@ The **Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);** is one such **Fun
 ```  
 
 ## Note
-The source code contains the definition for the code. Although ScriptHookVDotNet offers numerous pre-built features for convenient modification of common functionalities, it falls short in encompassing all possible ways to alter the game's state. Essentially, it only covers the fundamentals, as you will discover.  
+The definition for the code is present in the source code. While ScriptHookVDotNet provides several pre-built features to conveniently modify common functionalities, it doesn't encompass all possible ways to alter the game's state. Essentially, it covers more than just the basics, but you may still need to resort to the Native Database and utilize Function.Call, as you will come to realize.
 
 ## How to use Function.Call
 Function.Call is a method provided by the ScriptHookVDotNet library that allows developers to call functions that are defined in the game's native code.
@@ -46,9 +46,6 @@ In this example, we are calling the SET_TIME_SCALE function and passing a float 
 
 Here is a an example with a return type  
 
-### Referencing the Pointer
-
-
 ```C#
 Blip ADD_​BLIP_​FOR_​COORD(float x, float y, float z)
 ```  
@@ -62,6 +59,65 @@ Blip blip = Function.Call<Blip>(Hash.ADD_BLIP_FOR_COORD, 0f, 0f, 0f);
 We are calling the ADD_BLIP_FOR_COORD function and passing three float values that represent the X, Y, and Z coordinates of the blip. This function returns a Blip object, which we capture by specifying its type in the angle brackets after the function name **<Blip>**.
 
 Once we have the Blip object, we can set its properties and use it to display a marker on the game's map.  
+
+### Referencing the Pointer
+A pointer is a variable that stores the memory address of another variable. In other words, a pointer "points" to a specific memory location where a value is stored.
+
+Pointers are used to reference and manipulate data structures dynamically at runtime. By using pointers, you can pass references to data structures to functions or manipulate data structures directly in memory. This can provide a more efficient and flexible way of working with data than using static variables or arrays.
+
+Pointers can also be used to implement dynamic memory allocation, which allows you to allocate and free memory at runtime as needed. This can be particularly useful when working with data structures that have variable sizes or when you don't know how much memory you will need until runtime.
+
+However, pointers can be complex to work with and require careful handling to avoid memory leaks, null pointer errors, and other issues. As a result, it's important to have a solid understanding of memory management and pointer usage when working with them in C or C++.  
+
+Pointers are specified with an asterix (*) next to the type.
+
+With the above in mind, pointers can still be necessary, we should stray away from them when possible, but they can be required, for instance, consider the below Native Function  
+
+```C#
+BOOL GET_​ENTITY_​PROOFS(Entity entity, BOOL* bulletProof, BOOL* fireProof, BOOL* explosionProof, BOOL* collisionProof, BOOL* meleeProof,BOOL* steamProof, BOOL* smokeProof, BOOL* waterProof)
+```
+
+Let's say we want to get the **boolean value** of each of these **proofs** provided, we can make a **pointer reference** with the **& operator** in **C#**, but this needs to be placed inside an **unsafe-block**  
+
+Consider the below  
+
+```C#
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.KeyCode == Keys.T && e.Control)
+            Game.Player.Character.TeleportToBlip(BlipSprite.Waypoint);
+
+        if (e.KeyCode == Keys.NumPad4)
+            Function.Call(Hash.SET_ENTITY_PROOFS, Game.Player.Character, false, true, true, true, true, true, true,
+                true);
+
+        if (e.KeyCode == Keys.NumPad5)
+        {
+            bool isAnyProofActive;
+            bool bulletProof;
+            bool fireProof;
+            bool explosionProof;
+            bool collisionProof;
+            bool meleeProof;
+            bool steamProof;
+            bool smokeProof;
+            bool drownProof;
+            unsafe
+            {
+                isAnyProofActive = Function.Call<bool>(Hash.GET_ENTITY_PROOFS, Game.Player.Character, &bulletProof,
+                    &fireProof, &explosionProof, &collisionProof, &meleeProof, &steamProof, &smokeProof,
+                    &drownProof);
+            }
+
+            Notification.Show($"isAnyProofActive: {isAnyProofActive}");
+            Notification.Show($"isBulletProof: {bulletProof}");
+        }
+    }
+```  
+
+![image](https://user-images.githubusercontent.com/126190439/230600060-6155e488-4ee8-4814-a5c6-eb13470ceab3.png)  
+
+So we can have multiple **return values** by using the **pointer reference**, but only **Native Functions** that specifically uses the **asterix pointer operator (*)** can be pointer-referenced!  
 
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
