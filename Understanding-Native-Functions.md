@@ -1,3 +1,5 @@
+This topic might seem hard to grasp, but once you've created a few scripts using Native Functions, you'll find that the hardest part is actually finding the **Native** you need.  
+
 The **Function.Call method** in **ScriptHookVDotNet** is used to call **Native GTA V functions** from your **.NET script**. It serves as an **interface** between the **native game functions** and your **custom script**, allowing you to manipulate various aspects of the game world, characters, vehicles, and more.
 
 To use the Function.Call method, you need to pass in a GTA.Native.Hash enumeration value representing the native function's hash, followed by any required arguments. The Hash enumeration contains all available native functions, which are identified by their hash values.  
