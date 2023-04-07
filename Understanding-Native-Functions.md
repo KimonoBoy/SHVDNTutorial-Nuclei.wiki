@@ -16,6 +16,7 @@ The **Function.Call(Hash.RESET_PLAYER_STAMINA, Game.Player);** is one such **Fun
     }
 ```  
 
+## Note
 The source code contains the definition for the code. Although ScriptHookVDotNet offers numerous pre-built features for convenient modification of common functionalities, it falls short in encompassing all possible ways to alter the game's state. Essentially, it only covers the fundamentals, as you will discover.  
 
 ## How to use Function.Call
