@@ -251,6 +251,16 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Ride-On-Cars#code-breakdown)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Ride-On-Cars#conclusion)  
 
+* [Super Jump](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump)  
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-service)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-code-1)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#code-breakdown)  
+  * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Jump#conclusion)  
+
 * [LINQ-Expressions]()  
 * [Reacting to Character Change]()  
 * [Reacting to Vehicle Change]()  
