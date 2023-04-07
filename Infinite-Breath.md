@@ -61,6 +61,9 @@ _playerService.HasInfiniteBreath.ValueChanged += OnInfiniteBreathChanged;
 3. **Build**, **Reload**, **Activate Infinite Breath** and try drowning yourself - your breath meter should stay static.  
 
 ### Code Breakdown
+We're using a new function here, let's have a look  
+
+#### Config Flags
 ```C#
 Game.Player.Character.SetConfigFlag(3, !e.Value);
 ```  
