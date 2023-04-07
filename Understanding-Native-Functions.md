@@ -21,7 +21,9 @@ The source code contains the definition for the code. Although ScriptHookVDotNet
 ## How to use Function.Call
 The **Function.Call method** takes a different amount of **parameters** (**inputs**) depending on what **native function** you're trying to call. 
 
-(Continue here)
+They all however have one **parameter** in common:
+
+* The first Parameter is always the **Hash** of the **Function** you're trying to call.
 
 ## Infinite Special Ability using Function.Call
 We can add another straightforward script to our menu called the InfiniteSpecialAbility Script. Its purpose is to refill the Player's Special Ability Meter when it reaches a specific value. Even though the ScriptHookVDotNet Library offers user-friendly resources for accomplishing this task, we will employ Native Calls instead.  
