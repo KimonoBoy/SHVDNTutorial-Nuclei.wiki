@@ -207,11 +207,17 @@
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#code-breakdown)  
   * [Natives Reference](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Understanding-Native-Functions#list-of-all-natives)  
 
+* [Important Note](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Important-Note)  
 
-* [Infinite Breath]()  
-  * [The Service]()  
-  * [The Menu]()  
-  * [The Script]()  
+* [Infinite Breath](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath)  
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-service)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-code-1)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Infinite-Breath#code-breakdown)  
+  * [Conclusion]()  
     
 
 * [LINQ-Expressions]()  
