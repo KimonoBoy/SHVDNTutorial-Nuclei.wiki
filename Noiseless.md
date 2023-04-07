@@ -53,7 +53,7 @@ BindableProperty<bool> IsNoiseless { get; }
 
 ```C#
     /// <summary>
-    ///     The noise level increases slowly over time. This prevents that.
+    ///     Prevents the player from making any noise.
     /// </summary>
     private void ProcessNoiseless()
     {
