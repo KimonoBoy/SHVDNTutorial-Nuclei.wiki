@@ -24,5 +24,3 @@ I suggest you **open links** to external sites **holding down** the **CTRL Key**
 
 ### Note
 Please note that this is still under development and some of the links may not be functional. The information presented on each **Wiki** page is just a preliminary draft. If you wish to see the complete **Wiki**, please wait for the official release of the **Mod Menu**.
-
-[Next](https://github.com/KimonoBoy/SHVDN-Tutorial/wiki/Installing-ScriptHookV)
