@@ -336,7 +336,7 @@ We can also use multiline-comments, these comments can spand over multiple lines
 ``` 
 
 #### Documentation
-Documentation is used to describe a **class** a **member** of that **class** e.g. a **method** or a **property** - when we then call this **class** or **member** of the **class** the **IDE** will show information about that **member** or **class**. Consider the below **method**    
+Documentation is used to describe a **class** or a **member** of that **class** e.g. a **method** or a **property** - when we then call this **class** or **member** of the **class** the **IDE** will show information about that **member** or **class**. Consider the below **method**    
 
 ```C#
     /// <summary>
