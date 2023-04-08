@@ -1,4 +1,3 @@
-# Introduction
 We've set up a very basic mod menu called **NucleiLite** at [NucleiLite - Creating a Mod Menu](https://github.com/KimonoBoy/SHVDNTutorial-NucleiLite/wiki/NucleiLite---Mod-Menu).  
 
 But as you can probably imagine, **adding more** and more **sub menus**, **with lots** of **items** in each, will make our code **hard to read**, **maintain** and **update**. We need to start **thinking** more **abstract**, and be **more Objected Oriented**, after all **C#** is a **Object-Oriented-Programming language**, meaning that **responsibility** should be **split** into **smaller objects/classes**.   
