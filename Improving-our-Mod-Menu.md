@@ -322,8 +322,43 @@ See how the **naming convention** of the **class**, the **variable** and the **m
 You can learn more about **naming conventions** to follow best practices and help others and the future-you to better understand your code at [Naming Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)  
 
 #### Comments
+Comments are defined by the ```// comment goes here``` and is used to describe a piece of code - it is not compiled and does absolutely nothing except for making it easier for others or your future self understand your code. Don't overuse comments, instead make your methods, classes and properties self-explanatory. Follow good naming conventions, and use the same naming-style consistently within your software.
+
+We can also use multiline-comments, these comments can spand over multiple lines and are defined like so  
+
+```C#
+        /*
+         * This comment spands over
+         *
+         * Multiple lines.
+         * Pretty, don't you think?
+         */
+``` 
 
 #### Documentation
+Documentation is used to describe a **class** a **member** of that **class** e.g. a **method** or a **property** - when we then call this **class** or **member** of the **class** the **IDE** will show information about that **member** or **class**. Consider the below **method**    
+
+```C#
+    /// <summary>
+    ///    A simple method that shows a notification saying "Hello: name" and returns the message.
+    /// </summary>
+    /// <param name="name">The name to say hello to.</param>
+    /// <returns>The entire "Hello: name" message. (string)</returns>
+    private string SayHello(string name)
+    {
+        string message = $"Hello {name}";
+        Notification.Show(message);
+
+        return message;
+    }
+```  
+
+When we now call this **SayHello method** from somewhere else, **Visual Studio** will help you  
+
+![image](https://user-images.githubusercontent.com/126190439/230746033-42671edb-640d-4a82-a54d-766146aa50ce.png)  
+
+![image](https://user-images.githubusercontent.com/126190439/230746050-9bdee771-8f99-49c8-8c26-f3b081c4ad94.png)  
+
 
 **MenuBase.cs**
 ```C#
