@@ -83,6 +83,8 @@ public enum ListItemEventTypes
 ```  
 
 ### Update the MenuBase and Menu
+
+### The Code
 1. Locate your **AddListItem methods** and **Replace** them with the following **code**  
 
 **MenuBase.cs**
@@ -175,18 +177,90 @@ public enum ListItemEventTypes
     }
 ```
 
-
 ### Code Breakdown
 
-## The Menu  
+## The CashHash Enum
 
-### The Code
+## The Code
+1. In your **Enums Folder** create a new **Folder** named **Player** - this folder contains all **Player Related Enums**  
 
-### Code Breakdown
+2. In your **Enums/Player Folder** create a new **Enum** called **CashHash.cs** 
+
+![image](https://user-images.githubusercontent.com/126190439/230719852-a570c9cb-f739-423a-9102-5b38e2593fd9.png)  
+
+3. **Copy** and **Paste** the below **code** to the **CashHash.cs**  
+
+**CashHash.cs** 
+```C#
+using System.ComponentModel;
+
+namespace Nuclei.Enums.Player;
+
+public enum CashHash
+{
+    [Description("$10.000")] TenThousand,
+    [Description("$100.000")] HundredThousand,
+    [Description("$1.000.000")] OneMillion,
+    [Description("$10.000.000")] TenMillion,
+    [Description("$100.000.000")] OneHundredMillion,
+    [Description("$1.000.000.000")] OneBillion
+}
+```
 
 ## The Script
 
 ### The Code
+1. In your **PlayerScript.cs** update your **SubscribeToEvents() method** with the following content  
+
+**PlayerScript.cs**
+```C#
+    private void SubscribeToEvents()
+    {
+        Tick += OnTick;
+        KeyDown += OnKeyDown;
+        _playerService.PlayerFixed += OnPlayerFixed;
+        _playerService.IsInvincible.ValueChanged += OnInvincibleChanged;
+        _playerService.WantedLevel.ValueChanged += OnWantedLevelChanged;
+        _playerService.CashInputRequested += OnCashInputRequested;
+        _playerService.HasInfiniteBreath.ValueChanged += OnInfiniteBreathChanged;
+        _playerService.CanRideOnCars.ValueChanged += OnCanRideOnCarsChanged;
+        _playerService.AddCashRequested += OnAddCashRequested;
+    }
+```  
+
+2. **Create** the **OnAddCashRequested method**  
+
+```C#
+    private void OnAddCashRequested(object sender, CashHash cashHash)
+    {
+        AddCash(cashHash);
+    }
+```  
+
+3. **Create** the **AddCash(CashHash cashHash) method** like so  
+
+```C#
+    /// <summary>
+    ///     Adds the CashHash value to the player's current money amount.
+    /// </summary>
+    /// <param name="cashHash">The cashHash.</param>
+    private static void AddCash(CashHash cashHash)
+    {
+        var descriptionToInt = new string(cashHash.GetDescription().Where(char.IsDigit).ToArray());
+
+        var parseSuccess = int.TryParse(descriptionToInt, out var result);
+
+        if (!parseSuccess)
+            return;
+
+        var newMoney = (long)Game.Player.Money + result;
+
+        if (newMoney > int.MaxValue)
+            Game.Player.Money = int.MaxValue;
+        else
+            Game.Player.Money = (int)newMoney;
+    }
+```
 
 ### Code Breakdown
 
