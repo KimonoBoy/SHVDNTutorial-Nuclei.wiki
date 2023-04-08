@@ -205,11 +205,40 @@ public abstract class MenuBase : NativeMenu
 ```  
 
 ### Code Breakdown  
+In this section we've introduced a few new concepts.  
+
+#### var keyword
+The **var keyword** is short for **variable**, the **main purpose** of the **var keyword** is to make the **code** less cluttered and increase readability. The **var keyword** should only replace **explicit data types** if the **return type** of the **right-hand side** of the **equal sign** is self-explanatory. 
+
+Consider the below:  
+
+```C#
+var myVariable = "Hello World";
+```  
+
+We know the **myVariable** is of type **string** indicated by the **string literal** to the **right**  
+
+```C#
+var myVariable = 500;
+```  
+
+We also know this is an **int**  
+
+The **var keyword** can only be used if the **value** is initialized immediately. For instance  
+
+```C#
+var myVariable;
+myVariable = 10;
+``` 
+
+Would raise a **compiler error** because the **var** cannot be infered, in this case you would have to explicitly define the return type of the variable like so  
+
+```C#
+int myVariable;
+myVariable = 10;
+```
 
 #### Naming Conventions, Comments and Documentation
-**WAIT!** You've probably noticed that I used a certain **"style"** when naming my **methods** and **variables**, I've also started to add some 
-```/// <summary></summary>``` tags above my **properties** and **methods** and this line ```// anonymous method to handle the event```???.
-
 "It's one thing to **write code**, it's a whole nother to **write code other people understand**." This is my **absolute best advice** I ever had through my years as a **developer** and has been my **main** focus-point ever since - the reasoning is not **others** but **myself years later**. 
 
 Let me elaborate.  
