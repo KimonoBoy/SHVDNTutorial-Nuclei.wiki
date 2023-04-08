@@ -35,10 +35,10 @@ Notification.Show(sum.ToString());
 
 You can learn more about LINQ-Expressions here [LINQ](https://learn.microsoft.com/en-us/dotnet/csharp/linq/)  
 
-## Add Cash by CashHash with LINQ
+# Add Cash by CashHash with LINQ
 We'll use a few different LINQ-Expressions in this section, to iterate over an **Enum Array** convert it to a List and perform queries on this List.  
 
-### The Service
+## The Service
 1. **Update** your **IPlayerService.cs Interface** with the following  
 
 ```C#
@@ -46,4 +46,36 @@ We'll use a few different LINQ-Expressions in this section, to iterate over an *
     void RequestCashResult(CashHash cashHash);
 ```  
 
-2. **Implement** 
+2. **Implement** the interface in the **PlayerService.cs**  
+
+```C#
+    /// <summary>
+    ///     An event that is invoked when the RequestCashResult is called.
+    /// </summary>
+    public event EventHandler<CashHash> AddCashRequested;
+
+    /// <summary>
+    ///     A method that invokes the `ÀddCashRequested` event.
+    /// </summary>
+    /// <param name="cashHash">The hash to get the Cash Amount from.</param>
+    public void RequestCashResult(CashHash cashHash)
+    {
+        AddCashRequested?.Invoke(this, cashHash);
+    }
+```  
+
+### Code Breakdown
+
+## The Menu  
+
+### The Code
+
+### Code Breakdown
+
+## The Script
+
+### The Code
+
+### Code Breakdown
+
+## Conclusion
