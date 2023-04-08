@@ -555,7 +555,7 @@ public class InvalidCashInputException : CustomExceptionBase
         }
         catch (CustomExceptionBase cashInputException)
         {
-            ExceptionService.Instance.RaiseError(cashInputException.ToString());
+            ExceptionService.Instance.RaiseError(cashInputException);
         }
         catch (Exception ex)
         {
