@@ -39,3 +39,11 @@ You can learn more about LINQ-Expressions here [LINQ](https://learn.microsoft.co
 We'll use a few different LINQ-Expressions in this section, to iterate over an **Enum Array** convert it to a List and perform queries on this List.  
 
 ### The Service
+1. **Update** your **IPlayerService.cs Interface** with the following  
+
+```C#
+    event EventHandler<CashHash> AddCashRequested;
+    void RequestCashResult(CashHash cashHash);
+```  
+
+2. **Implement** 
