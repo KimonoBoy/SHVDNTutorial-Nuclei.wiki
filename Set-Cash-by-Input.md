@@ -565,8 +565,9 @@ public class InvalidCashInputException : CustomExceptionBase
 ```  
 
 ### Updating the MenuBase with new Message
-1. In your **OnErrorOccured method** change the **Notification.Show() method** to the following  
+1. In your **MenuBase.cs** inside your **OnErrorOccured method** change the **Notification.Show() method** to the following  
 
+**MenuBase.cs**  
 ```C#
     /// <summary>
     ///     Displays a Notification when an error is raised.
