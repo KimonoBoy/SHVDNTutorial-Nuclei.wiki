@@ -564,6 +564,21 @@ public class InvalidCashInputException : CustomExceptionBase
     }
 ```  
 
+### Updating the MenuBase with new Message
+1. In your **OnErrorOccured method** change the **Notification.Show() method** to the following  
+
+```C#
+    /// <summary>
+    ///     Displays a Notification when an error is raised.
+    /// </summary>
+    /// <param name="sender">The caller.</param>
+    /// <param name="exception">The exception that was thrown.</param>
+    private void OnErrorOccurred(object sender, CustomExceptionBase exception)
+    {
+        Notification.Show($"~r~~h~{exception.Prefix}~h~:\n\n~w~{exception.Message}");
+    }
+```
+
 **Set Cash Success**
 ![image](https://user-images.githubusercontent.com/126190439/230193832-7d7c08c3-b294-4803-922c-9b530f668108.png)  
 ![image](https://user-images.githubusercontent.com/126190439/230194131-6234ab3d-d843-480a-bd2f-b269a14bdc74.png)  
