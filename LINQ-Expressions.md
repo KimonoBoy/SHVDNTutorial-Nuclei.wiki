@@ -66,6 +66,118 @@ We'll use a few different LINQ-Expressions in this section, to iterate over an *
 
 ### Code Breakdown
 
+## Updating our MenuBase to be more Generic
+We want our **AddCash** to be called when the **ListItem** is **activated** rather than when the **ValueChanged** - so we'll have to **update** a few things so that we can **select** between these **two** types of **events** when calling the **method**  
+
+### ListItemEventTypes Enum
+1. In your **Enums/UI Folder** create a new **Enum** called **ListItemEventTypes.cs** and **update** it with the following **code**  
+
+```C#
+namespace Nuclei.Enums.UI;
+
+public enum ListItemEventTypes
+{
+    Activated,
+    ValueChanged,
+}
+```  
+
+### Update the MenuBase and Menu
+1. Locate your **AddListItem methods** and **Replace** them with the following **code**  
+
+**MenuBase.cs**
+```C#
+    /// <summary>
+    ///     Adds a new list item to the menu with a given title, description, action, event type, and items.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="title">The 'title' of the item.</param>
+    /// <param name="description">The description when the item is selected (optional).</param>
+    /// <param name="action">The action to perform when the event type is triggered (optional).</param>
+    /// <param name="eventType">The event type that triggers the action (default is ItemChanged).</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(string title, string description = "",
+        Action<T, int> action = null,
+        ListItemEventType eventType = ListItemEventType.ItemChanged, params T[] items)
+    {
+        var item = new NativeListItem<T>(title, description, items);
+
+        if (eventType == ListItemEventType.ItemChanged)
+            item.ItemChanged += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+        else if (eventType == ListItemEventType.Activated)
+            item.Activated += (sender, args) => { action?.Invoke(item.SelectedItem, item.SelectedIndex); };
+
+        Add(item);
+        return item;
+    }
+
+    /// <summary>
+    ///     Adds a new list item to the menu with a given enum, action, event type, and items.
+    /// </summary>
+    /// <typeparam name="T">The object type of the values.</typeparam>
+    /// <param name="enum">The enum to get the Title and the Description from.</param>
+    /// <param name="action">The action to perform when the event type is triggered (optional).</param>
+    /// <param name="eventType">The event type that triggers the action (default is ItemChanged).</param>
+    /// <param name="items">The items array.</param>
+    /// <returns>The list item.</returns>
+    protected NativeListItem<T> AddListItem<T>(Enum @enum, Action<T, int> action = null,
+        ListItemEventType eventType = ListItemEventType.ItemChanged, params T[] items)
+    {
+        return AddListItem(@enum.ToPrettyString(), @enum.GetDescription(), action, eventType, items);
+    }
+```  
+
+2. **Update** the different **ListItems** in the **PlayerMenu.cs** to reflect these changes  
+  * **Update** the **AdjustWantedLevel() method**  
+
+**PlayerMenu.cs**  
+```C#
+    private void AdjustWantedLevel()
+    {
+        var listItemWantedLevel = AddListItem(PlayerItemTitles.WantedLevel,
+            (item, index) =>
+            {
+                _playerService.WantedLevel.Value = item;
+                _playerService.LockedWantedLevel.Value = item;
+            }, ListItemEventType.ItemChanged, 0, 1, 2, 3, 4, 5);
+
+        _playerService.WantedLevel.ValueChanged += (sender, e) =>
+        {
+            if (!_playerService.IsWantedLevelLocked.Value)
+                listItemWantedLevel.SelectedItem = e.Value;
+        };
+    }
+```  
+  * **Update** the **AddCash() method**  
+
+**PlayerMenu.cs**  
+```C#
+    private void AddCash()
+    {
+        var allCashHash = Enum.GetValues(typeof(CashHash)).Cast<CashHash>().ToList();
+
+        var listItemAddCash = AddListItem(PlayerItemTitles.AddCash,
+            (selected, index) => { _playerService.RequestCashResult((CashHash)index); }, ListItemEventType.Activated,
+            allCashHash.Select(c => c.GetDescription()).ToArray());
+    }
+```  
+
+  * **Update** the **SetSuperSpeed() method**  
+
+```C#
+    private void SuperSpeed()
+    {
+        // Will be updated later to use enums instead.
+        var listItemSuperSpeed = AddListItem(PlayerItemTitles.SuperSpeed, (selected, index) => { },
+            ListItemEventType.ItemChanged, "Normal", "Fast",
+            "Faster", "Sonic", "The Flash");
+    }
+```
+
+
+### Code Breakdown
+
 ## The Menu  
 
 ### The Code
