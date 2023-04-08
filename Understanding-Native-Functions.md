@@ -69,7 +69,7 @@ Pointers are used to reference and manipulate data structures dynamically at run
 
 Pointers can also be used to implement dynamic memory allocation, which allows you to allocate and free memory at runtime as needed. This can be particularly useful when working with data structures that have variable sizes or when you don't know how much memory you will need until runtime.
 
-However, pointers can be complex to work with and require careful handling to avoid memory leaks, null pointer errors, and other issues. As a result, it's important to have a solid understanding of memory management and pointer usage when working with them in C or C++.  
+However, pointers can be complex to work with and require careful handling to avoid memory leaks, null pointer errors, and other issues. But if necessary, use them.
 
 Pointers are specified with an asterix (*) next to the type.
 
