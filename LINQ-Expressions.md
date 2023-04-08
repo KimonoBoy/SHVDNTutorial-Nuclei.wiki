@@ -43,6 +43,7 @@ We'll use a few different LINQ-Expressions in this section, to iterate over an *
 ### The Code
 1. **Update** your **IPlayerService.cs Interface** with the following  
 
+**IPlayerService.cs**  
 ```C#
     event EventHandler<CashHash> AddCashRequested;
     void RequestCashResult(CashHash cashHash);
@@ -50,6 +51,7 @@ We'll use a few different LINQ-Expressions in this section, to iterate over an *
 
 2. **Implement** the interface in the **PlayerService.cs**  
 
+**PlayerService.cs**  
 ```C#
     /// <summary>
     ///     An event that is invoked when the RequestCashResult is called.
@@ -72,12 +74,13 @@ We'll use a few different LINQ-Expressions in this section, to iterate over an *
 We want our **AddCash** to be called when the **ListItem** is **activated** rather than when the **ValueChanged** - so we'll have to **update** a few things so that we can **select** between these **two** types of **events** when calling the **method**  
 
 ### ListItemEventTypes Enum
-1. In your **Enums/UI Folder** create a new **Enum** called **ListItemEventTypes.cs** and **update** it with the following **code**  
+1. In your **Enums/UI Folder** create a new **Enum** called **ListItemEventType.cs** and **update** it with the following **code**  
 
+**ListItemEventType.cs**  
 ```C#
 namespace Nuclei.Enums.UI;
 
-public enum ListItemEventTypes
+public enum ListItemEventType
 {
     Activated,
     ValueChanged,
@@ -169,6 +172,7 @@ public enum ListItemEventTypes
 
   * **Update** the **SetSuperSpeed() method**  
 
+**PlayerMenu.cs**  
 ```C#
     private void SuperSpeed()
     {
@@ -232,6 +236,7 @@ public enum CashHash
 
 2. **Create** the **OnAddCashRequested method**  
 
+**PlayerScript.cs**  
 ```C#
     private void OnAddCashRequested(object sender, CashHash cashHash)
     {
@@ -241,6 +246,7 @@ public enum CashHash
 
 3. **Create** the **AddCash(CashHash cashHash) method** like so  
 
+**PlayerScript.cs**  
 ```C#
     /// <summary>
     ///     Adds the CashHash value to the player's current money amount.
