@@ -133,7 +133,10 @@ To Summarize: We can have multiple **return values** by using the **pointer refe
 
 ### Unsafe Error
 You might see the following error message:  
-**Error CS0227 Unsafe code may only appear if compiling with /unsafe**  
+
+```
+Error CS0227 Unsafe code may only appear if compiling with /unsafe
+```  
 
 To fix this follow the procedure below  
 
