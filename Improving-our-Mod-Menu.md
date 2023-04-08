@@ -322,7 +322,7 @@ See how the **naming convention** of the **class**, the **variable** and the **m
 You can learn more about **naming conventions** to follow best practices and help others and the future-you to better understand your code at [Naming Conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)  
 
 #### Comments
-Comments are defined by the ```// comment goes here``` and is used to describe a piece of code - it is not compiled and does absolutely nothing except for making it easier for others or your future self understand your code. Don't overuse comments, instead make your methods, classes and properties self-explanatory. Follow good naming conventions, and use the same naming-style consistently within your software.
+In programming, you can use comments to explain your code. They start with // and are ignored by the computer. Comments help others (and you in the future) understand your code better. But, you should not use comments too much. Instead, use good names for your methods, classes, and variables, so they explain themselves. Also, keep the names consistent throughout your program.
 
 We can also use multiline-comments, these comments can spand over multiple lines and are defined like so  
 
@@ -336,7 +336,15 @@ We can also use multiline-comments, these comments can spand over multiple lines
 ``` 
 
 #### Documentation
-Documentation is used to describe a **class** or a **member** of that **class** e.g. a **method** or a **property** - when we then call this **class** or **member** of the **class** the **IDE** will show information about that **member** or **class**. Consider the below **method**    
+Documentation is a crucial aspect of software development as it aids in understanding the code written by developers. In object-oriented programming, classes are the building blocks of software, and they have members such as methods and properties that define their behavior.
+
+Documentation is used to describe a class or a member of that class, such as a method or property. By documenting classes and members, developers provide detailed information about how they work, what they do, and how they should be used. This information is invaluable to other developers who may use the class or its members in their own projects.
+
+One of the advantages of documenting classes and members is that Integrated Development Environments (IDEs) can use this information to provide useful suggestions and hints to developers while they are coding. When a developer types a class or member name in their IDE, the IDE will show information about that class or member based on its documentation. This can save developers time and effort, as they don't need to remember every detail about a class or its members.
+
+In summary, documenting classes and members is an essential practice in software development. It helps developers understand how the code works, and it enables IDEs to provide helpful suggestions while coding.
+
+Consider the below **method**    
 
 ```C#
     /// <summary>
@@ -358,7 +366,6 @@ When we now call this **SayHello method** from somewhere else, **Visual Studio**
 ![image](https://user-images.githubusercontent.com/126190439/230746033-42671edb-640d-4a82-a54d-766146aa50ce.png)  
 
 ![image](https://user-images.githubusercontent.com/126190439/230746050-9bdee771-8f99-49c8-8c26-f3b081c4ad94.png)  
-
 
 **MenuBase.cs**
 ```C#
