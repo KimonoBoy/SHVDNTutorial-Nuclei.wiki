@@ -1,6 +1,3 @@
-# Important Note
-I'll put the Wiki on a pause until I updated a few more things in the code itself.
-
 # Nuclei
 **Nuclei** is a **modification** or **"mod"** for the video game **Grand Theft Auto V**. It's a continued **mod** from the **basic** version **NucleiLite** - which can be found here [NucleiLite]() 
 
