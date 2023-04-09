@@ -36,7 +36,14 @@ BindableProperty<bool> IsOnePunchMan { get; }
 ## The Script
 
 ### The Code
-1. In your **PlayerScript.cs** inside your **ProcessFunctioncs() method** - **Copy** and **Paste** the below  
+1. Add a **_lastEntityCheck DateTime field**, just below your **PlayerService.Instance field** like so  
+
+```C#
+private readonly PlayerService _playerService = PlayerService.Instance;
+private DateTime _lastEntityCheck = DateTime.UtcNow;
+```  
+
+2. In your **PlayerScript.cs** inside your **ProcessFunctioncs() method** - **Copy** and **Paste** the below  
 
 **PlayerScript.cs**  
 ```C#
@@ -54,36 +61,71 @@ BindableProperty<bool> IsOnePunchMan { get; }
     }
 ```  
 
-2. **Create** the **ProcessOnePunchMan() method** like so  
+3. **Create** the **ProcessOnePunchMan() method** like so  
 
 **PlayerScript.cs**  
 ```C#
     /// <summary>
-    ///     Processes OnePunchMan.
-    ///     Hit an entity with a melee weapon and it will be pushed away with immense force.
+    ///     Processes the OnePunchMan feature. When active, hitting an entity with a melee weapon will apply immense force,
+    ///     pushing it away.
     /// </summary>
     private void ProcessOnePunchMan()
     {
         if (!_playerService.IsOnePunchMan.Value || !Game.Player.Character.IsInMeleeCombat) return;
 
+        // Check for damaged entities only once every 100 milliseconds
+        if ((DateTime.UtcNow - _lastEntityCheck).TotalMilliseconds < 100) return;
+
+        _lastEntityCheck = DateTime.UtcNow;
+
+        var meleeTarget = Game.Player.Character.MeleeTarget;
         var targetedEntity = GetClosestDamagedEntity();
 
-        if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
+        if (meleeTarget != null && Game.Player.Character.IsTouching(meleeTarget))
+        {
+            meleeTarget.Kill();
+            ApplyOnePunchManForce(meleeTarget, 30.0f, 500.0f);
+        }
+        else if (targetedEntity != null)
+        {
+            ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
+        }
     }
 
     /// <summary>
-    ///     Gets the closest damaged entity to the player character.
+    ///     Gets the closest damaged entity to the player character that is in front of the player and within a certain
+    ///     distance.
     /// </summary>
-    /// <returns>The closest damaged Entity object or null if no such entity is found.</returns>
+    /// <returns>The closest damaged Entity object, or null if no such entity is found.</returns>
     private Entity GetClosestDamagedEntity()
     {
         return World.GetAllEntities()
+            .Where(IsEntityInFrontOfPlayer)
             .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity => entity.HasBeenDamagedBy(Game.Player.Character));
+            .FirstOrDefault(entity =>
+                ((entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) ||
+                 (entity.IsTouching(Game.Player.Character) && entity is Ped)) &&
+                entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f);
     }
 
     /// <summary>
-    ///     Applies OnePunchMan force to the target entity.
+    ///     Determines if the specified entity is in front of the player character.
+    /// </summary>
+    /// <param name="entity">The Entity object to check.</param>
+    /// <returns>True if the entity is in front of the player character, false otherwise.</returns>
+    private bool IsEntityInFrontOfPlayer(Entity entity)
+    {
+        var playerToEntityDirection = (entity.Position - Game.Player.Character.Position).Normalized;
+        var dotProduct = playerToEntityDirection.X * Game.Player.Character.ForwardVector.X +
+                         playerToEntityDirection.Y * Game.Player.Character.ForwardVector.Y +
+                         playerToEntityDirection.Z * Game.Player.Character.ForwardVector.Z;
+
+        // If dotProduct is greater than 0, the entity is in front of the player
+        return dotProduct > 0;
+    }
+
+    /// <summary>
+    ///     Applies OnePunchMan force to the target entity, pushing it away with immense force.
     /// </summary>
     /// <param name="target">The Entity object to apply the force to.</param>
     /// <param name="forceUpwards">The upward force to apply to the target.</param>
@@ -99,59 +141,6 @@ BindableProperty<bool> IsOnePunchMan { get; }
 
 ### Code Breakdown  
 
-**ProcessOnePunchMan() method**  
-```C#
-    /// <summary>
-    ///     Processes OnePunchMan.
-    ///     Hit an entity with a melee weapon and it will be pushed away with immense force.
-    /// </summary>
-    private void ProcessOnePunchMan()
-    {
-        if (!_playerService.IsOnePunchMan.Value || !Game.Player.Character.IsInMeleeCombat) return;
 
-        var targetedEntity = GetClosestDamagedEntity();
-
-        if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
-    }
-```  
-
-```C#
-if (!_playerService.IsOnePunchMan.Value || !Game.Player.Character.IsInMeleeCombat) return;
-```  
-
-If the OnePunchMan feature is not enabled or the Player.Character is not in any melee combat - return nothing. The second condition is just as important as the first, as the second condition prevents complex calculations when they're not needed.
-
-```C#
-var targetedEntity = GetClosestDamagedEntity();
-```  
-
-Gets the closest entity that has been damaged by the player and stores it in the targetEntity variable.  
-
-```C#
-if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
-```
-
-If the targetedEntity exists, call the ApplyOnePunchManForce() method.  
-
-```C#
-    private Entity GetClosestDamagedEntity()
-    {
-        return World.GetAllEntities()
-            .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity => entity.HasBeenDamagedBy(Game.Player.Character));
-    }
-```  
-
-Gets all entities currently rendered in the world and order them by the distance to the character position, placing the closest entity first, then it selects the First entity in the list that has been damaged by the character - if none are found returns null.  
-
-```C#
-    private void ApplyOnePunchManForce(Entity target, float forceUpwards, float forceForwards)
-    {
-        target.ApplyForce(Game.Player.Character.UpVector * forceUpwards);
-        target.ApplyForce(Game.Player.Character.ForwardVector * forceForwards);
-    }
-```  
-
-This method applies the One Punch Man force to a target entity, it takes three parameters: the target entity, the upward force, and the forward force.  
 
 ## Conclusion
