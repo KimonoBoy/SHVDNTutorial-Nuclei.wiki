@@ -78,18 +78,9 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
 
         _lastEntityCheck = DateTime.UtcNow;
 
-        var meleeTarget = Game.Player.Character.MeleeTarget;
         var targetedEntity = GetClosestDamagedEntity();
 
-        if (meleeTarget != null && Game.Player.Character.IsTouching(meleeTarget))
-        {
-            meleeTarget.Kill();
-            ApplyOnePunchManForce(meleeTarget, 30.0f, 500.0f);
-        }
-        else if (targetedEntity != null)
-        {
-            ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
-        }
+        if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
     }
 
     /// <summary>
@@ -140,7 +131,102 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
 3. **Build**, **Reload**, **Activate One Punch Man** and try **Attacking** a **vehicle** or a **ped**  
 
 ### Code Breakdown  
+```C#
+    private void ProcessOnePunchMan()
+    {
+        if (!_playerService.IsOnePunchMan.Value || !Game.Player.Character.IsInMeleeCombat) return;
 
+        // Check for damaged entities only once every 100 milliseconds
+        if ((DateTime.UtcNow - _lastEntityCheck).TotalMilliseconds < 100) return;
 
+        _lastEntityCheck = DateTime.UtcNow;
+
+        var targetedEntity = GetClosestDamagedEntity();
+
+        if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
+    }
+```
+
+```C#
+if (!_playerService.IsOnePunchMan.Value || !Game.Player.Character.IsInMeleeCombat) return;
+```  
+
+First, it checks if the OnePunchMan feature is enabled and if the player character is in melee combat. If either of these conditions is not met, the method returns immediatly. The second condition is important to reduce unecessary calculations when they are not needed.  
+
+```C#
+ if ((DateTime.UtcNow - _lastEntityCheck).TotalMilliseconds < 100) return;
+```
+
+Checks the time difference between the current time and the _lastEntityCheck timestamp. If the time difference is less than 100 milliseconds, the method returns immediately without proceeding with the rest of the logic.
+This is done to avoid performance issues caused by checking for damaged entities too frequently.  
+
+You can learn more about the DateTime here [DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.-ctor?view=net-7.0)  
+
+```C#
+_lastEntityCheck = DateTime.UtcNow;
+```
+
+Sets the _lastEntityCheck variable to the current time. This step ensures that the next time the method is called, it checks whether enough time has passed since the last damaged entity check.  
+
+```C#
+var targetedEntity = GetClosestDamagedEntity();
+```
+
+GetClosestDamagedEntity() is called to find the closest damaged entity in front of the player character.
+
+```C#
+if (targetedEntity != null) ApplyOnePunchManForce(targetedEntity, 30.0f, 1000.0f);
+```
+
+if a targetedEntity is found, ApplyOnePunch force to that entity.  
+
+```C#
+    private Entity GetClosestDamagedEntity()
+    {
+        return World.GetAllEntities()
+            .Where(IsEntityInFrontOfPlayer)
+            .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
+            .FirstOrDefault(entity =>
+                ((entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) ||
+                 (entity.IsTouching(Game.Player.Character) && entity is Ped)) &&
+                entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f);
+    }
+```  
+
+Is responsible for finding the closest damaged entity in front of the player character.  
+
+```C#
+World.GetAllEntities()
+```  
+
+Is a **method** that returns all entities currently rendered in the Game World.  
+
+```C#
+.Where(IsEntityInFrontOfPlayer)
+```  
+
+The **Where method** is a part of the **LINQ library** it allows for easy filtering of Enumerables.  
+
+You can learn more about **Where** here [Enumerable Where](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.where?view=net-8.0)  
+
+So the **.Where method** Filters the list of entities that is in front of the player by calling the IsEntityInFrontOfPlayer() method. This method checks if an entity is in front of the player character by calculating the dot product of the direction from the player to the entity and the forward vector of the player character. If the dot product is greater than 0, the entity is considered to be in front of the player character.  
+
+```C#
+.OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
+```  
+
+Sorts the filtered entities by their distance to the player character, placing the closest entity first in the list.  
+
+```C#
+.FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) || (entity.IsTouching(Game.Player.Character) && entity is Ped)) && entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f
+```  
+
+Finds the first entity in the sorted list that fulfills the following conditions:
+* The entity has been damaged by the player character and is either a vehicle or a prop.
+OR
+* The entity is touching the player character and is a ped (non-player character).
+* The entity is within 10.0 units of distance from the player character.  
+
+If no such entity is found, the method will return null.
 
 ## Conclusion
