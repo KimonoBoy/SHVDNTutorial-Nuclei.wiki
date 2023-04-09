@@ -95,9 +95,8 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
             .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
                              IsEntityInFrontOfPlayer(entity))
             .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) &&
-                                       entity is GTA.Vehicle or Prop) ||
-                                      (entity.IsTouching(Game.Player.Character) && entity is Ped));
+            .FirstOrDefault(entity => entity.HasBeenDamagedBy(Game.Player.Character) ||
+                                      entity.IsTouching(Game.Player.Character));
     }
 
     /// <summary>
@@ -189,9 +188,8 @@ if a targetedEntity is found, ApplyOnePunch force to that entity.
             .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
                              IsEntityInFrontOfPlayer(entity))
             .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) &&
-                                       entity is GTA.Vehicle or Prop) ||
-                                      (entity.IsTouching(Game.Player.Character) && entity is Ped));
+            .FirstOrDefault(entity => entity.HasBeenDamagedBy(Game.Player.Character) ||
+                                      entity.IsTouching(Game.Player.Character));
     }
 ```  
 
@@ -204,8 +202,7 @@ World.GetAllEntities()
 Is a **method** that returns all entities currently rendered in the Game World.  
 
 ```C#
-            .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
-                             IsEntityInFrontOfPlayer(entity))
+.Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance && IsEntityInFrontOfPlayer(entity))
 ```  
 
 The **Where method** is a part of the **LINQ library** it allows for easy filtering of Enumerables.  
@@ -221,7 +218,7 @@ So the **.Where method** filters the list of entities within a unit distance of 
 Sorts the filtered entities by their distance to the player character, placing the closest entity first in the list.  
 
 ```C#
-.FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) || (entity.IsTouching(Game.Player.Character) && entity is Ped)) && entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f
+.FirstOrDefault(entity => entity.HasBeenDamagedBy(Game.Player.Character) || entity.IsTouching(Game.Player.Character));
 ```  
 
 Finds the first entity in the sorted list that fulfills the following conditions:
@@ -278,5 +275,15 @@ Draw a line (a vector) connecting the player character to the entity. This is th
 The player character is also facing a certain direction, represented by another vector (the forward vector).  
 The dot product between these two vectors measures how much the player character's forward vector aligns with the direction vector to the entity.  
 When the dot product is positive, it means that the two vectors point in roughly the same direction, so the entity is in front of the player character.   When the dot product is negative, it means that the two vectors point in opposite directions, so the entity is behind the player character. If the dot product is zero, the two vectors are perpendicular, meaning they form a 90-degree angle, and the entity is neither in front nor behind the player character.  
+
+```C#
+    private void ApplyOnePunchManForce(Entity target, float forceUpwards, float forceForwards)
+    {
+        target.ApplyForce(Game.Player.Character.UpVector * forceUpwards);
+        target.ApplyForce(Game.Player.Character.ForwardVector * forceForwards);
+    }
+```  
+
+When all our calculation is done, we call the **ApplyForce method** on the **Entity target** to send it flying when hit.  
 
 ## Conclusion
