@@ -182,5 +182,6 @@ BindableProperty<SuperSpeedHash> SuperSpeed { get; }
 ```
 
 ### Code Breakdown
+Code breakdown will be added when we've reworked the script and finished it.
 
 ## Conclusion
