@@ -288,6 +288,15 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#code-breakdown)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#conclusion)  
 
+* [Super Speed]()  
+  * [The Service]()  
+    * [The Code]()  
+  * [The Menu]()  
+    * [The Code]()  
+  * [The Script]()  
+    * [The Code]()  
+    * [Code Breakdown]()  
+
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
