@@ -153,7 +153,7 @@
       * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Reactive-Menu#code-breakdown-3)  
     * [Conclusion]()  
 
-#### Implementing more Scripts
+#### Implementing all Player Scripts
 [Updating Player Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu)  
   * [Plumbing](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#plumbing)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Updating-Player-Menu#the-code)  
@@ -278,12 +278,13 @@
      * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/LINQ-Expressions#code-breakdown-2)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/LINQ-Expressions#conclusion)  
 
-* [Reacting to Character Change]()  
-* [Reacting to Vehicle Change]()  
-
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
+
+#### Reacting to Game Changes
+* [Reacting to Character Change]()  
+* [Reacting to Vehicle Change]()  
 
 #### Persistancy and State-Management
 Here we'll cover **saving** and **loading**.
