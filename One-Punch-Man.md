@@ -227,6 +227,53 @@ OR
 * The entity is touching the player character and is a ped (non-player character).
 * The entity is within 10.0 units of distance from the player character.  
 
-If no such entity is found, the method will return null.
+If no such entity is found, the method will return null.  
+
+You can see a full list of all available Enumerable methods at [Enumerable](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable?view=net-8.0)  
+
+```C#
+    private bool IsEntityInFrontOfPlayer(Entity entity)
+    {
+        var playerToEntityDirection = (entity.Position - Game.Player.Character.Position).Normalized;
+        var dotProduct = playerToEntityDirection.X * Game.Player.Character.ForwardVector.X +
+                         playerToEntityDirection.Y * Game.Player.Character.ForwardVector.Y +
+                         playerToEntityDirection.Z * Game.Player.Character.ForwardVector.Z;
+
+        // If dotProduct is greater than 0, the entity is in front of the player
+        return dotProduct > 0;
+    }
+```  
+
+Checks if a given entity is in front of the player character. This is done by calculating the dot product between the normalized vector from the player character's position to the entity's position and the player character's forward vector. 
+
+```C#
+var playerToEntityDirection = (entity.Position - Game.Player.Character.Position).Normalized
+```  
+
+Computes the difference between the entity's position and the player character's position, resulting in a vector pointing from the player character to the entity. This vector is then normalized to have a magnitude of 1.  
+
+```C#
+        var dotProduct = playerToEntityDirection.X * Game.Player.Character.ForwardVector.X +
+                         playerToEntityDirection.Y * Game.Player.Character.ForwardVector.Y +
+                         playerToEntityDirection.Z * Game.Player.Character.ForwardVector.Z;
+```
+
+Calculates the dot product by multiplying the corresponding components (X, Y, Z) of the two vectors and summing the results.  
+
+```C#
+return dotProduct > 0;
+```  
+
+Determine if the entity is in front of the player character based on the dot product, by checking if the dot product is greater than 0. If it is, then the entity is in front of the player character, and the method returns true. If the dot product is less than or equal to 0, the entity is not in front of the player character, and the method returns false.  
+
+The dot product is a mathematical operation that takes two vectors and returns a single number (a scalar). It is a measure of how much two vectors are aligned with each other. In simpler terms, it tells us how similar the directions of the two vectors are.
+
+To better understand the dot product consider the below:
+
+Imagine the player character and the entity as two points on a flat surface.  
+Draw a line (a vector) connecting the player character to the entity. This is the direction from the player character to the entity.  
+The player character is also facing a certain direction, represented by another vector (the forward vector).  
+The dot product between these two vectors measures how much the player character's forward vector aligns with the direction vector to the entity.  
+When the dot product is positive, it means that the two vectors point in roughly the same direction, so the entity is in front of the player character.   When the dot product is negative, it means that the two vectors point in opposite directions, so the entity is behind the player character. If the dot product is zero, the two vectors are perpendicular, meaning they form a 90-degree angle, and the entity is neither in front nor behind the player character.  
 
 ## Conclusion
