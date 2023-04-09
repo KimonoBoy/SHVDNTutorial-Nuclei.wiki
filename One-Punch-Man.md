@@ -125,6 +125,7 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
     {
         target.ApplyForce(Game.Player.Character.UpVector * forceUpwards);
         target.ApplyForce(Game.Player.Character.ForwardVector * forceForwards);
+        target.ClearLastWeaponDamage();
     }
 ```  
 
@@ -281,9 +282,12 @@ When the dot product is positive, it means that the two vectors point in roughly
     {
         target.ApplyForce(Game.Player.Character.UpVector * forceUpwards);
         target.ApplyForce(Game.Player.Character.ForwardVector * forceForwards);
+        target.ClearLastWeaponDamage();
     }
 ```  
 
 When all our calculation is done, we call the **ApplyForce method** on the **Entity target** to send it flying when hit.  
+
+Then **clear** our **WeaponDamage** from the **target** so it won't be affected by the **force** before **attacked** again.  
 
 ## Conclusion
