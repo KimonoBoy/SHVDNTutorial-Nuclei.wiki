@@ -90,13 +90,14 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
     /// <returns>The closest damaged Entity object, or null if no such entity is found.</returns>
     private Entity GetClosestDamagedEntity()
     {
+        var maxDistance = 20.0f;
         return World.GetAllEntities()
-            .Where(IsEntityInFrontOfPlayer)
+            .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
+                             IsEntityInFrontOfPlayer(entity))
             .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity =>
-                ((entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) ||
-                 (entity.IsTouching(Game.Player.Character) && entity is Ped)) &&
-                entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f);
+            .FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) &&
+                                       entity is GTA.Vehicle or Prop) ||
+                                      (entity.IsTouching(Game.Player.Character) && entity is Ped));
     }
 
     /// <summary>
@@ -183,13 +184,14 @@ if a targetedEntity is found, ApplyOnePunch force to that entity.
 ```C#
     private Entity GetClosestDamagedEntity()
     {
+        var maxDistance = 20.0f;
         return World.GetAllEntities()
-            .Where(IsEntityInFrontOfPlayer)
+            .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
+                             IsEntityInFrontOfPlayer(entity))
             .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
-            .FirstOrDefault(entity =>
-                ((entity.HasBeenDamagedBy(Game.Player.Character) && entity is GTA.Vehicle or Prop) ||
-                 (entity.IsTouching(Game.Player.Character) && entity is Ped)) &&
-                entity.Position.DistanceTo(Game.Player.Character.Position) <= 10.0f);
+            .FirstOrDefault(entity => (entity.HasBeenDamagedBy(Game.Player.Character) &&
+                                       entity is GTA.Vehicle or Prop) ||
+                                      (entity.IsTouching(Game.Player.Character) && entity is Ped));
     }
 ```  
 
@@ -202,14 +204,15 @@ World.GetAllEntities()
 Is a **method** that returns all entities currently rendered in the Game World.  
 
 ```C#
-.Where(IsEntityInFrontOfPlayer)
+            .Where(entity => entity.Position.DistanceTo(Game.Player.Character.Position) <= maxDistance &&
+                             IsEntityInFrontOfPlayer(entity))
 ```  
 
 The **Where method** is a part of the **LINQ library** it allows for easy filtering of Enumerables.  
 
 You can learn more about **Where** here [Enumerable Where](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.where?view=net-8.0)  
 
-So the **.Where method** Filters the list of entities that is in front of the player by calling the IsEntityInFrontOfPlayer() method. This method checks if an entity is in front of the player character by calculating the dot product of the direction from the player to the entity and the forward vector of the player character. If the dot product is greater than 0, the entity is considered to be in front of the player character.  
+So the **.Where method** filters the list of entities within a unit distance of 20.0f and that is in front of the player. The **IsEntityInFrontOfPlayer(entity)** method checks if an entity is in front of the player character by calculating the dot product of the direction from the player to the entity and the forward vector of the player character. If the dot product is greater than 0, the entity is considered to be in front of the player character.  
 
 ```C#
 .OrderBy(entity => entity.Position.DistanceTo(Game.Player.Character.Position))
