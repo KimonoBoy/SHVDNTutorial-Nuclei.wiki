@@ -278,6 +278,16 @@
      * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/LINQ-Expressions#code-breakdown-2)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/LINQ-Expressions#conclusion)  
 
+* [One Punch Man](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man)  
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-service)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-code-1)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#code-breakdown)  
+  * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/One-Punch-Man#conclusion)  
+
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
