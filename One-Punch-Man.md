@@ -56,7 +56,6 @@ private DateTime _lastEntityCheck = DateTime.UtcNow;
         ProcessInfiniteSpecialAbility();
         ProcessNoiseless();
         ProcessSuperJump();
-        ProcessSuperSpeed();
         ProcessOnePunchMan();
     }
 ```  
