@@ -299,6 +299,16 @@
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#the-code-3)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#code-breakdown)  
 
+* [Invisible](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible)  
+  * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-service)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-code)  
+  * [The Menu](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-menu)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-code-1)  
+  * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-script)  
+    * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-code-2)  
+    * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#code-breakdown)  
+  * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#conclusion)  
+
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
