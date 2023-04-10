@@ -319,6 +319,9 @@
     * [The Code]()  
 * [Using TextElements for Testing]()  
 
+#### Persistancy and State-Management
+Here we'll cover **saving** and **loading**.
+
 #### Completing the Vehicle Spawner Menu
 
 #### Updating Main Menu
@@ -334,6 +337,3 @@
 #### Reacting to Game Changes
 * [Reacting to Character Change]()  
 * [Reacting to Vehicle Change]()  
-
-#### Persistancy and State-Management
-Here we'll cover **saving** and **loading**.
