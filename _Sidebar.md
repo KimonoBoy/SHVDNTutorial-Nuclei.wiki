@@ -298,6 +298,7 @@
   * [The Script](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#the-script)  
     * [The Code](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#the-code-3)  
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#code-breakdown)  
+  * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Super-Speed#conclusion)  
 
 * [Invisible](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible)  
   * [The Service](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#the-service)  
