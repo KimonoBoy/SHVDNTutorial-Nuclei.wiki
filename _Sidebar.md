@@ -310,6 +310,23 @@
     * [Code Breakdown](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#code-breakdown)  
   * [Conclusion](https://github.com/KimonoBoy/SHVDNTutorial-Nuclei/wiki/Invisible#conclusion)  
 
+#### Auto-Notification System and TextElements
+* [Creating a Display Class]()  
+  * [TextElement]()  
+  * [Notification]()  
+* [Implementing Auto-Notification]()  
+  * [The MenuBase]()  
+    * [The Code]()  
+* [Using TextElements for Testing]()  
+
+#### Completing the Vehicle Spawner Menu
+
+#### Updating Main Menu
+
+#### Completing the Vehicle Menu
+
+#### Completing the Weapons Menu
+
 #### Improving Performance
 * [Analyzing Performance]()  
 * [Custom Timers]()  
